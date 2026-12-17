@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O8OS · 首页方向评审</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;--paper:white;--ink:#161818;--sub:#505858;--line:#ccd2d2;--hi:#161818;--cta:white;--panel:#f6f7f7;--wire:#182728;--dot:#dce1e1;--surface:white}
+body[data-mode=B]{--paper:#f8f8f5;--ink:#171918;--sub:#515b56;--line:#ced4d0;--hi:#ff5c00;--cta:#171918;--panel:#103d32;--wire:#c5f9df;--dot:#305649}
+body[data-mode=C]{--paper:#0e1318;--ink:#eff8fa;--sub:#a4b8c4;--line:#32424c;--hi:#7ce5ef;--cta:#062128;--panel:#11242c;--wire:#9feef5;--dot:#24414b;--surface:#172129}
+nav{background:#202325;padding:10px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}button,input{font:inherit;min-height:44px;padding:8px 15px;border:1px solid var(--sub);color:inherit;background:var(--surface);border-radius:5px}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #458bff;outline-offset:3px}
+nav button{color:white;background:transparent;border:1px solid #646b70;font-size:14px}button[aria-pressed=true]{background:var(--hi);color:var(--cta);border-color:var(--hi)}nav button[aria-pressed=true]{background:white;color:#111;border-color:white}
+main{max-width:1190px;margin:auto;padding:0 4% 48px}header,.read,.row,.caption{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:20px 0;border-bottom:1px solid var(--line)}strong{font:900 30px monospace;letter-spacing:-2px}strong:before{content:"";display:inline-block;width:11px;height:23px;background:var(--hi);margin-right:8px;transform:skew(-18deg)}
+small,.num,.caption,output{font:14px/1.5 Consolas,monospace}small,.num,p{color:var(--sub)}.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:5%;align-items:center;padding:50px 0}h1{font-size:clamp(36px,4.3vw,58px);line-height:1.15;letter-spacing:-.05em;margin:15px 0}p{max-width:28em}input{width:100%;padding:15px;margin-top:10px}input::placeholder{color:var(--sub)}
+figure{margin:0;border:1px solid var(--line);background:var(--surface);border-radius:7px;overflow:hidden}.board{background:radial-gradient(var(--dot) 1px,transparent 1px) 0 0/16px 16px,var(--panel);color:var(--wire);padding:16px 20px 0}
+svg{display:block;width:100%;max-height:195px}svg text{font:16px monospace;fill:currentColor}.read{padding:15px;flex-wrap:wrap}output{font-size:24px;font-weight:bold}.read button{font-size:14px;padding:7px 12px}
+h2{font-size:20px;margin:0}section{padding:16px 0;border-bottom:2px solid var(--ink)}.row{display:grid;grid-template-columns:62px 1fr 1fr auto;padding:17px 0;border-bottom:1px solid var(--line)}.row[hidden]{display:none}
+[data-mode=C] h1:before{content:"> ";font-family:monospace;color:var(--hi)}[data-mode=C] figure{border-radius:14px}
+[data-mode=A] .hero{grid-template-columns:1.15fr 1fr}[data-mode=A] figure{border-radius:0}
+[data-mode=B] section{border-color:var(--hi)}[data-mode=B] .num{color:#993700}
+@media(max-width:760px){main{padding:0 16px 32px}.hero,[data-mode=A] .hero{display:flex;flex-direction:column;gap:22px;align-items:stretch;padding:25px 0}.row{grid-template-columns:36px 1fr auto}.row small:first-of-type{grid-column:2;grid-row:2}.row small:last-child{grid-column:3;grid-row:1/3}nav button{font-size:12px;padding:6px 8px}.board{padding:12px 10px 0}.caption,small{font-size:12px}output{font-size:20px}}
+</style></head>
+<body data-mode="B">
+<nav aria-label="切换视觉提案"><button data-id="A" aria-pressed="false">A 极简文档</button><button data-id="B" aria-pressed="true">B 工业仪器</button><button data-id="C" aria-pressed="false">C 深色工具</button></nav>
+<main><header><strong>O8OS</strong><small>电路参考库　/　首页提案</small></header>
+<div class="hero"><div><small>01　/　CIRCUIT LIBRARY</small><h1>电路模块库</h1><p>查看接线，复算参数，把设计条件和限制一起带进你的项目。</p>
+<input type="search" id="search" aria-label="筛选电路" placeholder="搜索模块，如分压、RC、LED"></div>
+<figure><div class="board"><div class="caption"><span>电阻分压 / 计算示例</span><span>BLK–0001</span></div>
+<svg viewBox="0 0 440 185" role="img" aria-label="5 伏经 10 千欧上臂接输出，输出经 20 千欧下臂接地。可并联 20 千欧负载。">
+<g stroke="currentColor" fill="none" stroke-width="2.5"><path d="M33 65H88m68 0H382M221 65V89m0 44v20m-20 0h40m-33 7h26m-18 7h10"/><rect x="88" y="56" width="68" height="18"/><rect x="212" y="89" width="18" height="44"/><circle cx="28" cy="65" r="5"/><circle cx="387" cy="65" r="5"/><circle cx="221" cy="65" r="4" fill="currentColor"/></g>
+<text x="11" y="43">5 V</text><text x="75" y="43">R1 10 kΩ</text><text x="355" y="43">Vout</text><text x="119" y="116">R2 20 kΩ</text>
+<g id="load" visibility="hidden"><path d="M300 65V89h-9v44h18V89h-9m0 44v20h-79" stroke="currentColor" fill="none" stroke-width="2.5"/><text x="318" y="116">RL 20 kΩ</text></g></svg></div>
+<div class="read"><div><button data-v="3.333" aria-pressed="true">空载</button> <button data-v="2.500" aria-pressed="false">接入 20 kΩ</button></div><output aria-live="polite">3.333 V</output></div></figure></div>
+<section class="caption"><h2>基础电路</h2><span id="count" aria-live="polite">03 项</span></section>
+<div class="row"><span class="num">01</span><b>电阻分压</b><small>Voltage Divider</small><small>草稿 · 未实测</small></div>
+<div class="row"><span class="num">02</span><b>RC 低通滤波</b><small>RC Low Pass</small><small>草稿 · 未实测</small></div>
+<div class="row"><span class="num">03</span><b>LED 限流</b><small>LED Resistor</small><small>草稿 · 未实测</small></div>
+</main>
+<script>
+const all=s=>[...document.querySelectorAll(s)]
+function group(selector,change){
+ const buttons=all(selector)
+ for(const b of buttons)b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));change(b.dataset)}
+}
+group('[data-id]',d=>document.body.dataset.mode=d.id)
+group('[data-v]',d=>{
+ document.querySelector('output').textContent=d.v+' V'
+ document.querySelector('#load').setAttribute('visibility',d.v==='2.500'?'visible':'hidden')
+})
+document.querySelector('#search').oninput=e=>{
+ const rows=all('.row')
+ for(const row of rows)row.hidden=!row.textContent.toLowerCase().includes(e.target.value.toLowerCase().trim())
+ const n=rows.filter(r=>!r.hidden).length
+ document.querySelector('#count').textContent=n?'0'+n+' 项':'没有匹配的模块'
+}
+</script></body></html>

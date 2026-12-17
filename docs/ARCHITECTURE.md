@@ -1,0 +1,36 @@
+# 架构与发布
+
+## 运行中的 v0.1
+
+```text
+generate.mjs
+  ├─ src/pages/index.astro
+  └─ public/{divider,lowpass,led}.{json,md,svg} + llms.txt
+         ↓ astro build
+       dist/ → Cloudflare Workers 静态资源 → https://o8os.com/
+```
+
+本机项目位于 D:\Workspace\O8OS。仓库 [iwb5820/O8OS](https://github.com/iwb5820/O8OS) 使用 SHA-256，生产分支 main。Node 24、npm 锁文件、Astro 静态构建。域名在腾讯云注册，Cloudflare 管理站点接入。生产变更前重新确认控制台设置。
+
+| 项目 | 当前记录 |
+| --- | --- |
+| 安装 | npm ci |
+| 本地开发 | npm run dev，修改生成器后重启 |
+| 构建 / 预览 | npm run build / npm run preview |
+| Workers 构建 | npm run build |
+| Workers 部署 | npx wrangler deploy --assets=./dist |
+| Wrangler | wrangler.jsonc 中的 o8os、2026-12-10、./dist |
+| 已知可用的模拟部署 | npx wrangler@4.175.0 deploy --assets=./dist --dry-run |
+
+本地开发命令和构建都会写入已跟踪的生成物。不要将仓库根目录作为静态资源目录。docs、examples、templates、specs、scripts 供协作和验证使用，当前构建不发布这些目录。
+
+## 下一次迁移顺序
+
+1. 先记录现有 11 个公开文件和字段。保留 /、/llms.txt、/divider.*、/lowpass.*、/led.* 的旧链接及 JSON 语义。
+2. 先迁移 divider。计划以 content/blocks/divider/metadata.json 保存结构化事实，以正文和原理图源文件补充说明。构建生成页面、HARDWARE.md 和 JSON，计算器与导出共用同一组参数。示例目录不能直接当作正式库。
+3. 新页面使用 /blocks/divider/，带版本的数据放在独立路径。旧 /divider.json 由适配器输出，不能直接替换为新 Schema。字段冲突时构建失败。
+4. 为旧 URL、默认计算、异常输入、下载、键盘导航与移动布局补测试后再迁移其他模块。保留稳定的 Git 版本作为回退点。生产回退使用经确认的已知良好部署或新建回退提交。
+
+## 排查顺序
+
+克隆失败先检查 Git 连接与对象格式。构建失败查看首条 npm 或 Astro 错误。部署失败检查实际 dist 产物、Worker 名称、兼容日期、资源目录。上线后核实页面内容、JSON 字段和 Markdown 链接，不能只看 HTTP 状态码。

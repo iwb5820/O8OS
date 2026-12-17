@@ -1,7 +1,20 @@
-# O8OS
-Node 24 / Astro
-npm ci
-npm run dev
-Cloudflare Pages build: npm run build
-Output: dist
-Edit generate.mjs. src/pages/index.astro and public module files are generated.
+# O8OS · 开放电路参考库
+
+[线上网站](https://o8os.com/) · [项目记忆](docs/PROJECT_MEMORY.md) · [路线图](docs/ROADMAP.md) · [协作入口](AGENTS.md)
+
+当前站点收录电阻分压、RC 低通与 LED 限流三个未实测的示例，提供计算、图纸和 Markdown / JSON 下载。仓库另含 v0.2 规划与离线样例。
+
+## 从这里开始
+
+| 要做什么 | 入口 |
+| --- | --- |
+| 研究产品与内容 | [定位](docs/VISION.md) · [标准](docs/CONTENT_STANDARD.md) · [证据](docs/VERIFICATION.md) |
+| 决定视觉方向 | [视觉规范](DESIGN.md) · [离线比较说明](docs/design/README.md) |
+| 编写第一份模块 | [硬件规范](specs/HARDWARE.md) · [样例](examples/divider/HARDWARE.md) · [模板](templates/block/HARDWARE.md) |
+| 本地开发或发布 | [架构](docs/ARCHITECTURE.md) · [贡献流程](CONTRIBUTING.md) |
+
+Node 24 环境首次安装运行 `npm ci`。开发使用 `npm run dev`。构建使用 `npm run build`，再执行 `npm run preview`。生成器会重写首页与公开模块文件，请先核对 Git 状态。
+
+Cloudflare Workers 从 GitHub main 自动部署 dist。离线规划与样例不进入 dist。PowerShell 7 中使用 `./scripts/check-planning.ps1` 检查规划资料和分压算例。
+
+仓库许可待定。使用或再分发前请核对具体文件的授权范围。

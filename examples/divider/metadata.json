@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "O8OS-BLK-0001",
+  "slug": "divider",
+  "version": "0.1.0",
+  "title": "电阻分压",
+  "status": "draft",
+  "license": "pending",
+  "connections": [
+    "Vin → R1 → Vout",
+    "Vout → R2 → GND",
+    "可选 RL 接在 Vout 与 GND 之间"
+  ],
+  "assumptions": [
+    "理想直流电源、理想正电阻，RL 为纯电阻负载",
+    "仅当 RL 为 null 时表示空载"
+  ],
+  "limitations": [
+    "未计入容差、温漂、动态采样与输入保护",
+    "未核对具体 ADC 的电压范围、源阻抗与采样时间"
+  ],
+  "parameters": [
+    {
+      "key": "Vin",
+      "unit": "V",
+      "meaning": "输入电压"
+    },
+    {
+      "key": "R1",
+      "unit": "Ω",
+      "meaning": "上臂"
+    },
+    {
+      "key": "R2",
+      "unit": "Ω",
+      "meaning": "下臂"
+    },
+    {
+      "key": "RL",
+      "unit": "Ω",
+      "meaning": "负载"
+    },
+    {
+      "key": "Vout",
+      "unit": "V",
+      "meaning": "输出电压"
+    }
+  ],
+  "formula": "Vout = Vin × Req / (R1 + Req)",
+  "cases": [
+    {
+      "label": "空载",
+      "inputs": {
+        "Vin": 5,
+        "R1": 10000,
+        "R2": 20000,
+        "RL": null
+      },
+      "output": {
+        "key": "Vout",
+        "value": 3.333333,
+        "tolerance": 0.000001
+      }
+    },
+    {
+      "label": "接入 20 kΩ 负载",
+      "inputs": {
+        "Vin": 5,
+        "R1": 10000,
+        "R2": 20000,
+        "RL": 20000
+      },
+      "output": {
+        "key": "Vout",
+        "value": 2.5,
+        "tolerance": 0.000001
+      }
+    }
+  ],
+  "sources": [
+    "HARDWARE.md#derivation"
+  ],
+  "evidence": []
+}
