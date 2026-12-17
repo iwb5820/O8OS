@@ -1,0 +1,17 @@
+{
+  "id": "lowpass",
+  "name": "RC 低通滤波",
+  "status": "unverified",
+  "note": "串联电阻与对地电容组成一阶低通。假设信号源内阻为零，输出端负载阻抗足够高。截止频率处幅值约为通带的 70.7%。",
+  "inputs": [
+    "R (kΩ)",
+    "C (nF)"
+  ],
+  "defaults": [
+    10,
+    100
+  ],
+  "formula": "fc = 1 / (2πRC)",
+  "unit": "Hz",
+  "diagram": "/lowpass.svg"
+}

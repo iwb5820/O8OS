@@ -1,0 +1,19 @@
+{
+  "id": "divider",
+  "name": "电阻分压",
+  "status": "unverified",
+  "note": "空载时，输出电压由两只电阻的比例决定。接入负载后，需将负载电阻与 R2 并联再计算。",
+  "inputs": [
+    "Vin (V)",
+    "R1 (kΩ)",
+    "R2 (kΩ)"
+  ],
+  "defaults": [
+    5,
+    10,
+    20
+  ],
+  "formula": "Vout = Vin × R2 / (R1 + R2)",
+  "unit": "V",
+  "diagram": "/divider.svg"
+}
