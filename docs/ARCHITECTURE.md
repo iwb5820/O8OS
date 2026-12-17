@@ -28,7 +28,7 @@ generate.mjs
 
 - 本地资料流独立运行。local/inbox/ → npm run library:scan → local/inventory.json。生产构建不读取清单、原件或笔记，开发服务排除 local/。升级 Vite 时核对 astro.config.mjs 的默认排除项。
 - 公开路径由 content/resources/**/*.md 的短名决定。src/resources.js 在构建时收集条目与书目。src/catalog.js 使用 Astro 自带的 Zod 校验显式公开的条目，解析引用并生成反向关联。仅被公开条目引用的 content/sources/*.json 字段进入公开索引。
-- 首页显示有内容的组。/resources/ 汇总电路及四类资源，预留位置只显示用途和状态。/resources/index.json 中 blocks 为原电路摘要，items 为新增资源，sections 为栏目表。/resources/短名/ 是公开详情。原三个算例和 /llms.txt 保持兼容。
+- 首页说明工作流。电路库 /blocks/ 提供原首页的搜索和已收录组，首页旧锚点按原 ID 跳转。/agents/ 说明复制工况和读取索引的方法。/resources/ 汇总电路及四类资源，预留位置只显示用途和状态。/resources/index.json 中 blocks 为原电路摘要，items 为新增资源，sections 为栏目表。/resources/短名/ 是公开详情。原三个算例和 /llms.txt 保持兼容。
 - 目前只显示站外链接。第三方嵌入、模型上传、在线调用与下载再托管均未启用。详细流程见 [录入指南](LIBRARY.md)。
 
 ## 下一次数据迁移顺序（详情路由已经就绪）

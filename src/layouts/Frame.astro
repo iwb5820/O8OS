@@ -1,25 +1,47 @@
 ---
 import '../site.css'
 const { title, description, home = false } = Astro.props
+const pages = [
+  ['/', '首页'], ['/blocks/', '电路库'], ['/resources/', '资源目录'], ['/agents/', 'AI 指南']
+]
+const current = Astro.url.pathname
 ---
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>{title} · O8OS</title>
+    <title>{home ? 'O8OS · 电路参考库' : title+' · O8OS'}</title>
     <meta name="description" content={description}/>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
   </head>
-  <body>
-    <header>
-      <a class="brand" href="/" aria-label="O8OS 首页">O8OS</a>
+  <body id="top" class:list={{landing:home}}>
+    <header class="mast">
+      <a class="brand" href="/" aria-label="O8OS 首页">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 16L10 10C5 5 10 1 16 1S27 5 22 10L10 22C5 27 10 31 16 31S27 27 22 22Z" stroke="currentColor" stroke-width="3.4" transform="translate(0 2.4) translate(2.4 0) scale(.85)"/>
+          <circle cx="4.5" cy="16" r="2.5" fill="var(--signal)"/><circle cx="27.5" cy="16" r="2.5" fill="var(--signal)"/>
+        </svg>O8OS
+      </a>
       <nav aria-label="网站导航">
-        <a href="/#library">{home ? '基础电路' : '全部模块'}</a>
-        <a href="/resources/">资源目录</a>
-        <a href="/llms.txt">AI 索引 ↗</a>
+        {pages.map(([href,label])=><a href={href} aria-current={current===href?'page':undefined} class:list={{active:href==='/'?home:current.startsWith(href)}}>{label}</a>)}
       </nav>
+      <a class="jump-search" href="/blocks/#search" aria-label="搜索电路与资料" aria-keyshortcuts="/">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
+        <span>搜索</span><kbd>/</kbd>
+      </a>
     </header>
     <main><slot/></main>
-    <footer><span>O8OS　/　电路参考库</span><a href="#top">回到顶部 ↑</a></footer>
+    <footer><span>O8OS　/　电路参考库</span><a href="/llms.txt">AI 索引 ↗</a><a href="#top">回到顶部 ↑</a></footer>
+    <script is:inline>
+      document.addEventListener('keydown',event=>{
+        if(event.key !== '/' || event.isComposing || event.ctrlKey || event.altKey || event.metaKey ||
+           event.target.isContentEditable || event.target.closest('input,textarea,select')) return
+        event.preventDefault()
+        const search = document.getElementById('search')
+        if(search) search.focus()
+        else location.assign('/blocks/#search')
+      })
+    </script>
   </body>
 </html>

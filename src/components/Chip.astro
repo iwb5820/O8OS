@@ -1,0 +1,195 @@
+---
+/* Orthographic package art. The same board coordinates drive pads, pins and paths. */
+const pins = Array.from({length:18}, (_,i) => (i-8.5)*12)
+const tracks = pins.map((y,i) => {
+  const sign = Math.sign(y)
+  const elbow = 195 + [0,37,84,82,91,118,140,166,120][Math.floor(Math.abs(y)/12)]
+  const rise = sign * [0,16,25,43,43,54,70,74,98][Math.floor(Math.abs(y)/12)]
+  const end = [402,337,390,333,425,288,402,263,390][i%9]
+  const x = Math.max(elbow+Math.abs(rise)+12, end)
+  return {y, x, end:y+rise, d:'M138 '+y+' H'+elbow+' l'+Math.abs(rise)+' '+rise+' H'+x}
+})
+const angles = [0,90,180,270]
+const anchor = 394
+const plane = (dy=0) => 'matrix(.88 .5 -.88 .5 '+anchor+' '+dy+')'
+const indices = Array.from({length:14},(_,i)=>i)
+---
+<div class="silicon" data-motion="off">
+  <svg viewBox="0 0 800 620" aria-hidden="true" class="package" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="carbon" x1="0" y1="0" x2=".98" y2=".86">
+        <stop stop-color="#454850"/><stop offset=".3" stop-color="#2c3038"/>
+        <stop offset=".74" stop-color="#1a1c23"/><stop offset="1" stop-color="#101216"/>
+      </linearGradient>
+      <linearGradient id="rim" x2="1" y2="0">
+        <stop stop-color="#22252c"/><stop offset=".012" stop-color="#4c5059"/>
+        <stop offset=".055" stop-color="#30333c"/><stop offset=".48" stop-color="#272a31"/>
+        <stop offset=".495" stop-color="#50515b"/><stop offset=".505" stop-color="#181a21"/>
+        <stop offset=".54" stop-color="#07090f"/><stop offset=".92" stop-color="#14161b"/>
+        <stop offset=".99" stop-color="#272933"/><stop offset="1" stop-color="#090c10"/>
+      </linearGradient>
+      <linearGradient id="steel" x2="1" y2=".03">
+        <stop stop-color="#656e7f"/><stop offset=".07" stop-color="#f0f3fa"/>
+        <stop offset=".28" stop-color="#a6afbc"/><stop offset=".53" stop-color="#d9dfe8"/>
+        <stop offset=".83" stop-color="#858e9d"/><stop offset=".97" stop-color="#e5e9ee"/>
+        <stop offset="1" stop-color="#7c8594"/>
+      </linearGradient>
+      <linearGradient id="foil" x2=".85" y2=".7">
+        <stop stop-color="#e3e8f0"/><stop offset=".3" stop-color="#fbfcff"/>
+        <stop offset=".68" stop-color="#cfd6e2"/><stop offset="1" stop-color="#f2f3f8"/>
+      </linearGradient>
+      <linearGradient id="silk" x1=".1" x2=".85" y2="1">
+        <stop stop-color="white"/><stop offset=".8" stop-color="#c2c7d2"/><stop offset="1" stop-color="#959dae"/>
+      </linearGradient>
+      <linearGradient id="crystal" x2=".65" y2="1">
+        <stop stop-color="#86beff"/><stop offset=".35" stop-color="#1f4af2"/><stop offset="1" stop-color="#83b1ff"/>
+      </linearGradient>
+      <filter id="noise" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="2" seed="3"/>
+      </filter>
+      <filter id="shade" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+      <filter id="soft" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+      <radialGradient id="falloff"><stop offset=".44" stop-color="white"/><stop offset=".8" stop-color="white" stop-opacity=".72"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+      <mask id="vignette"><ellipse cx="400" cy="320" rx="410" ry="316" fill="url(#falloff)"/></mask>
+      <pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse">
+        <circle cx="1.6" cy="1.6" r="1.15" fill="#c6ccd7"/>
+      </pattern>
+      <pattern id="lattice" width="14" height="14" patternUnits="userSpaceOnUse">
+        <rect x="1" y="1" width="11" height="11" rx="1" fill="#fff" opacity=".16"/>
+      </pattern>
+      <g id="leads">
+        {pins.map(y=><g transform={'translate(0 '+y+')'}>
+          <rect x="127" y="-4.5" width="35" height="9" rx="2" fill="#616a76"/>
+          <rect x="127" y="-4" width="34" height="7.7" rx="1" fill="url(#steel)"/>
+        </g>)}
+      </g>
+      <g id="bonds">
+        {pins.map(y=><g transform={'translate(0 '+y+')'}>
+          <path d="M69 0 H119" stroke="#808c9d" stroke-width="1.2"/>
+          <rect x="99" y="-3.3" width="24" height="6.6" rx=".9" fill="#677285"/>
+          <rect x="100" y="-2.8" width="22" height="5.6" rx=".6" fill="url(#steel)"/>
+        </g>)}
+      </g>
+      <g id="contacts">
+        {pins.map(y=><rect x="102" y={y-3.5} width="9" height="7" fill="url(#steel)" stroke="#414757" stroke-width=".7"/>)}
+      </g>
+      <g id="guides" stroke="#8998b7" stroke-width="1" stroke-dasharray="3 6" fill="none">
+        <path d="M192 236v145M596 236v145M394 351v142"/>
+      </g>
+      <g id="die">
+        <rect x="-115" y="-115" width="230" height="230" rx="6" fill="#12216b" stroke="#283fbe" stroke-width="2"/>
+        <rect x="-111" y="-111" width="222" height="222" rx="3" fill="url(#crystal)" stroke="#bddfff"/>
+        <rect x="-105" y="-105" width="210" height="210" fill="url(#lattice)"/>
+        {angles.map(deg=><g transform={'rotate('+deg+')'}>
+          {indices.map(i=><path d={'M-104 '+(i*13-85)+'h19 l20 '+((7-i)*3)+'h17'} stroke="#daedff" opacity=".7" fill="none" stroke-width=".95"/>)}
+        </g>)}
+        <rect x="-60" y="-60" width="120" height="120" fill="#143aca" stroke="#87ccff"/>
+      </g>
+    </defs>
+
+    <g mask="url(#vignette)">
+      <rect width="800" height="620" fill="url(#dots)" opacity=".65"/>
+      <g transform={plane(381)}>
+        {angles.map((deg,n)=><g transform={'rotate('+deg+')'}>
+          {tracks.map((t,i)=>{
+            const lit = (i+2*n)%5 === 0
+            return <g>
+              <path d={t.d} fill="none" stroke={lit?'#7399ff':'#b8c1d0'} stroke-width={lit?2:1.4}/>
+              {lit && <path class="pulse" d={t.d} pathLength="100" fill="none" stroke="#174aff" stroke-linecap="round" stroke-width="3.4" style={'animation-delay:-'+(i*.43+n*.54)+'s'}/>}
+              <circle cx={t.x} cy={t.end} r="5" fill="white" stroke={lit?'#194fff':'#8e9bae'} stroke-width="2.2"/>
+              <circle cx={t.x} cy={t.end} r="1.5" fill="#8794a7"/>
+            </g>
+          })}
+        </g>)}
+      </g>
+    </g>
+
+    <rect x="-140" y="-140" width="280" height="280" rx="10" transform={plane(401)} opacity=".27" fill="#374875" filter="url(#shade)"/>
+    <g transform={plane(382)}>
+      {angles.map(deg=><use href="#leads" transform={'rotate('+deg+')'}/>)}
+    </g>
+    <path d="M155 358V378L394 514 633 378V358Z" fill="url(#rim)"/>
+    <rect x="-137" y="-137" width="274" height="274" rx="6" fill="#4964a4" transform={plane(370)}/>
+    <rect x="-137" y="-137" width="274" height="274" rx="6" fill="url(#rim)" transform={plane(367)}/>
+    <g transform={plane(358)}>
+      <rect x="-137" y="-137" width="274" height="274" rx="6" fill="url(#steel)" stroke="#4d5568" stroke-width="2"/>
+      <rect x="-134" y="-134" width="268" height="268" rx="5" fill="url(#foil)" stroke="#fff" stroke-width="1.6"/>
+      <rect x="-127" y="-127" width="254" height="254" rx="3" fill="none" stroke="#909bad"/>
+      {angles.map(deg=><use href="#bonds" transform={'rotate('+deg+')'}/>)}
+      <rect x="-96" y="-96" width="192" height="192" fill="url(#carbon)" stroke="#394660"/>
+      {angles.map(deg=><circle cx="119" cy="119" r="4.5" fill="#202933" stroke="#fff" transform={'rotate('+deg+')'}/>)}
+    </g>
+    <use href="#guides"/>
+    <rect transform={plane(353)} x="-111" y="-111" width="222" height="222" fill="#2444d5" opacity=".42" filter="url(#shade)"/>
+    <g class="wafer">
+      <rect transform={plane(310)} x="-115" y="-115" width="230" height="230" fill="#3779ff" filter="url(#soft)"/>
+      <use href="#die" transform={plane(307)}/>
+      <use href="#die" transform={plane(300)}/>
+      <path d="M192 300L394 415 596 300" stroke="#d3f8ff" stroke-width="2" fill="none"/>
+    </g>
+    <g class="cap">
+      <rect x="-108" y="-108" width="216" height="216" fill="#020533" opacity=".24" filter="url(#shade)" transform={plane(251)}/>
+      {[243,239,235,231].map(h=><g transform={plane(h)}>{angles.map(deg=><use href="#contacts" transform={'rotate('+deg+')'}/>)}</g>)}
+      <path d="M189 207V231Q189 234 193 236L389 347Q394 350 399 347L595 236Q599 234 599 231V207Z" fill="url(#rim)"/>
+      <path d="M190 226L394 342 598 226" stroke="#808697" stroke-opacity=".47" fill="none"/>
+      <g transform={plane(207)}>
+        <rect x="-118" y="-118" width="236" height="236" rx="7" fill="#090a0e" stroke="#141722" stroke-width="1"/>
+        <rect x="-116" y="-116" width="232" height="232" rx="6" fill="url(#carbon)" stroke="#696f7c" stroke-width="1.7"/>
+        <rect x="-115" y="-115" width="230" height="230" rx="6" filter="url(#noise)" opacity=".095"/>
+        <path d="M-98 -67V-98H-67M67 98H98V67" stroke="#9a9eaa" stroke-width="1" opacity=".55" fill="none"/>
+        <circle cx="-86" cy="-86" r="6" fill="#14171c" stroke="#626674" stroke-width="1.3"/>
+        <circle cx="-86" cy="-86" r="3.2" fill="#779bff"/>
+        <g fill="url(#silk)" font-family="Arial,sans-serif" font-weight="bold">
+          <text x="0" y="6" text-anchor="middle" font-size="53" letter-spacing="-2">O8OS</text>
+        </g>
+        <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="10" letter-spacing="2" fill="#bdc3d2">HARDWARE</text>
+        {indices.map(i=><path d={'M'+(41+i*3.6)+' 68v16'} stroke="#a6b0c4" stroke-width={i%3===1?2.3:.8} />)}
+        <path d="M-86 82l7-12 7 12Z" fill="#9098a9"/>
+      </g>
+    </g>
+  </svg>
+  <button type="button" class="playback" aria-label="播放动画" title="播放动画" hidden>
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+      <path class="pause" d="M3 2H6V14H3ZM10 2H13V14H10Z"/>
+      <path class="play" d="M3 1L15 8L3 15Z"/>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .silicon{position:relative;isolation:isolate;min-width:0}
+  .package{display:block;width:100%;height:auto;overflow:visible}
+  .playback{position:absolute;right:5%;bottom:6%;width:40px;height:40px;min-height:0;border:1px solid #d6dae2;border-radius:50%;color:#464e61;background:white;display:grid;place-items:center;padding:0;transition:color .2s,border-color .2s}
+  .playback:hover{border-color:#234bff;color:#204cff}
+  [data-motion=on] .play,[data-motion=off] .pause{display:none}
+  .pulse{stroke-dasharray:17 94;animation:flow 3.6s linear infinite}
+  .wafer{animation:align 9s ease-in-out infinite;--amount:49px}
+  .cap{animation:align 9s ease-in-out infinite;--amount:112px}
+  [data-motion=off] :is(.pulse,.wafer,.cap),[data-away] :is(.pulse,.wafer,.cap){animation-play-state:paused}
+  @keyframes flow{from{stroke-dashoffset:17}to{stroke-dashoffset:-94}}
+  @keyframes align{
+    0%,100%{transform:translateY(0)}
+    19%{transform:translateY(-8px)}
+    48%,58%{transform:translateY(var(--amount))}
+    85%{transform:translateY(-4px)}
+  }
+</style>
+<script is:inline>
+  (() => {
+    const scene = document.querySelector('.silicon')
+    const button = scene.querySelector('.playback')
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    function setMotion(enabled) {
+      scene.dataset.motion = enabled ? 'on' : 'off'
+      button.title = enabled ? '暂停动画' : '播放动画'
+      button.setAttribute('aria-label',button.title)
+    }
+    button.hidden = false
+    setMotion(!reduced.matches)
+    button.onclick = () => setMotion(scene.dataset.motion !== 'on')
+    reduced.addEventListener('change', () => setMotion(!reduced.matches))
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => scene.toggleAttribute('data-away',!entry.isIntersecting)).observe(scene)
+    }
+  })()
+</script>

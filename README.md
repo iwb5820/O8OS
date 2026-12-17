@@ -4,6 +4,10 @@
 
 当前站点收录电阻分压、RC 低通与 LED 限流三个未实测的示例，提供计算、图纸和 Markdown / JSON 下载。当前页面采用 A 极简文档风格，提供 /blocks/divider/、/blocks/lowpass/、/blocks/led/ 三个详情页。
 
+## 页面入口
+
+首页 / 用分层芯片插画、使用步骤与问题引导访问。电路与资料搜索在 /blocks/，快捷键为 /。/agents/ 提供参数复制说明、复核问题与旧索引。/resources/ 是资源目录。
+
 ## 批量资料与外部工具
 
 [录入指南](docs/LIBRARY.md) · [资源模板](content/resources/template.md) · [来源模板](templates/resource/source.json)

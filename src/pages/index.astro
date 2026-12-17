@@ -1,90 +1,78 @@
 ---
 import Frame from '../layouts/Frame.astro'
-import Divider from '../components/Divider.astro'
-import {modules} from '../modules.js'
-import { groups as allGroups, resources } from '../resources.js'
-const groups = allGroups.filter(g => g.items.length)
+import Chip from '../components/Chip.astro'
+import '../home.css'
+
+const steps = [
+  {label:'读懂接线', en:'SCHEMATIC', href:'/blocks/',
+   copy:'从电路库选一个模块，对照原理图，弄清每个元件接在哪里、起什么作用。', link:'浏览电路'},
+  {label:'核对参数', en:'CALCULATION', href:'/blocks/divider/#parameters',
+   copy:'输入你的电压和阻值，切换负载，看看计算结果为什么会变。', link:'试一次复算'},
+  {label:'交给 AI 复核', en:'AI CONTEXT', href:'/agents/',
+   copy:'点击「复制给 AI」，把接线、公式、当前读数和适用条件一起带入对话。', link:'查看提问示例'},
+]
 ---
-<Frame title="电路模块库" description="查看电路接线、计算参数，下载 Markdown、JSON 和原理图。" home>
-  <div class="hero">
-    <div>
-      <div class="mono">01　/　CIRCUIT LIBRARY</div>
-      <h1>电路模块库</h1>
-      <p>查看原理图，调整参数，核对电路的适用条件。</p>
-      <label class="search">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
-        <input aria-label="搜索电路与资源" type="search" placeholder="搜索电路与资源，如分压、RC、LED"/>
-      </label>
+<Frame home title="O8OS" description="给工程师与 AI 共用的电路参考库。看图理解接线，按实际条件复算参数，再把公式、假设和设计限制交给 AI 复核。">
+  <section class="opening" aria-labelledby="intro">
+    <div class="front-copy">
+      <div class="eyebrow">
+        <svg width="35" height="18" viewBox="0 0 35 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 10H8L12 3L17 15L22 6L25 10H35"/></svg>
+        O8OS &nbsp;/&nbsp; HARDWARE REFERENCE
+      </div>
+      <h1 id="intro">看懂电路，<br/>也让 <span>AI</span> 读懂。</h1>
+      <p>给工程师和 AI 共用的电路参考库。<br/>从原理图到计算公式，每一步都带上适用条件。</p>
+      <div class="actions">
+        <a class="primary" href="/blocks/">探索电路库 <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
+        <a class="secondary" href="#start">如何使用 <svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 1V16M3 10L9 16L15 10"/></svg></a>
+      </div>
     </div>
-    <figure>
-      <div class="paper">
-        <div class="line mono"><a href="/blocks/divider/">电阻分压 / 计算示例 ↗</a><span>BLK–0001</span></div>
-        <Divider sample/>
-      </div>
-      <div class="line read">
-        <div>
-          <button aria-pressed="true" data-load="0">空载</button>
-          <button aria-pressed="false" data-load="20">接入 20 kΩ</button>
-        </div>
-        <output aria-live="polite">3.333 V</output>
-      </div>
-    </figure>
-  </div>
-  <section id="library">
-    {groups.length > 0 && <nav class="categories" aria-label="栏目"><a href="#basic">基础电路</a>
-      {groups.map(g => <a href={'#'+g.id}>{g.title}</a>)}
-    </nav>}
-    <div class="line heading"><h2 id="circuits">{groups.length ? '电路与资源' : '基础电路'}</h2><span class="mono" id="count" aria-live="polite">{modules.length + resources.length} 项</span></div>
-    {groups.length > 0 && <h2 class="heading" id="basic">基础电路</h2>}
-    {modules.map((m,i)=>
-      <a id={m.id} class="row" href={'/blocks/'+m.id+'/'} data-name={[m.id,m.category,'基础电路'].join(' ')}>
-        <span class="mono">0{i+1}</span><b>{m.name}</b><span class="mono en" lang="en">{m.en}</span>
-        <span class="status">草稿 · 未实测</span><span aria-hidden="true">↗</span>
-      </a>
-    )}
-    {groups.map(g => <section id={g.id} data-group>
-      <h2 class="heading">{g.title}</h2>
-      {g.items.map(r => <a class="row resource-row" href={r.href} data-name={r.keywords}>
-        <b>{r.title}</b><span>{r.summary}</span><span aria-hidden="true">↗</span>
-      </a>)}
-    </section>)}
-    <p hidden id="empty">没有匹配的电路或资源。<button>清除搜索</button></p>
+    <Chip/>
   </section>
+  <section id="start" aria-labelledby="start-heading">
+    <div class="chapter">
+      <h2 id="start-heading">从一张图开始</h2>
+      <span>QUICK START</span>
+    </div>
+    <div class="steps">
+      {steps.map((item,i)=>
+        <a class="way" href={item.href}>
+          <div class="step-top">
+            <svg width="56" height="44" viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              {i===0 && <>
+                <path d="M8 14H16M32 14H48M16 9H32V19H16ZM41 14V26M34 26H48M34 31H48M41 31V39M36 39H46"/>
+                <g stroke="var(--signal)"><circle cx="5" cy="14" r="3"/><circle cx="51" cy="14" r="3"/><circle cx="41" cy="14" r="2" fill="var(--signal)"/></g>
+              </>}
+              {i===1 && <>
+                <path d="M4 9H15M24 9H50M4 22H33M43 22H50M4 35H20M29 35H50"/>
+                <g stroke="var(--signal)"><circle cx="19.5" cy="9" r="4.5"/><circle cx="38" cy="22" r="4.5"/><circle cx="24.5" cy="35" r="4.5"/></g>
+              </>}
+              {i===2 && <>
+                <path d="M32 7H5V36H47V22M11 16L17 21L11 26M22 26H29"/>
+                <path stroke="var(--signal)" d="M43 1C43 8 46 12 54 12C46 12 43 15 43 23C43 15 39 12 32 12C39 12 43 8 43 1Z"/>
+              </>}
+            </svg>
+            <span>0{i+1}　/　{item.en}</span>
+          </div>
+          <h3>{item.label}</h3>
+          <p>{item.copy}</p>
+          <div class="step-link">{item.link} <span aria-hidden="true">↗</span></div>
+        </a>
+      )}
+    </div>
+  </section>
+  <section class="questions" aria-labelledby="questions-heading">
+    <div class="chapter">
+      <h2 id="questions-heading">带着问题找电路</h2>
+      <a href="/resources/">全部资源 ↗</a>
+    </div>
+    <a href="/blocks/divider/"><span>电阻分压</span><b>接上负载后，输出电压为什么变低了？</b><i aria-hidden="true">↗</i></a>
+    <a href="/blocks/lowpass/"><span>RC 低通滤波</span><b>电容加倍，截止频率怎么变？</b><i aria-hidden="true">↗</i></a>
+    <a href="/blocks/led/"><span>LED 限流</span><b>知道供电电压和目标电流，该串多大的电阻？</b><i aria-hidden="true">↗</i></a>
+  </section>
+  <script is:inline>
+    // Preserve links shared before the library got its own page.
+    if (/^#(library|basic|circuits|divider|led|lowpass|guides|simulation|projects|calculators)$/.test(location.hash)) {
+      location.replace('/blocks/' + location.hash)
+    }
+  </script>
 </Frame>
-<script is:inline>
-  const find = s => document.querySelector(s)
-  const options = document.querySelectorAll('[data-load]')
-  for (const button of options) button.onclick = () => {
-    for (const other of options) other.setAttribute('aria-pressed', String(button === other))
-    const load = Number(button.dataset.load)
-    find('#load').setAttribute('visibility', load ? 'visible' : 'hidden')
-    find('output').textContent = (5 / (1 + 10/20 + (load ? 10/load : 0))).toFixed(3) + ' V'
-  }
-  const search = find('input')
-  function filter() {
-    const q = search.value.trim().toLowerCase()
-    const terms = q.split(/\s+/)
-    let count = 0
-    for (const row of document.querySelectorAll('.row')) {
-      const text = (row.textContent + ' ' + row.dataset.name).toLowerCase()
-      row.hidden = !terms.every(term => text.includes(term))
-      if (!row.hidden) count++
-    }
-    find('#count').textContent = count + ' 项'
-    if (find('#basic')) find('#basic').hidden = !find('#library > .row:not([hidden])')
-    for (const group of document.querySelectorAll('[data-group]')) {
-      group.hidden = !group.querySelector('.row:not([hidden])')
-    }
-    const categories = find('.categories')
-    if (categories) categories.hidden = !!q
-    find('#empty').hidden = count !== 0
-  }
-  search.oninput = filter
-  search.onkeydown = e => {
-    if (e.isComposing) return
-    if (e.key === 'Enter') find('.row:not([hidden])')?.focus()
-    if (e.key === 'Escape') { search.value = ''; filter() }
-  }
-  window.addEventListener('pageshow',filter)
-  find('#empty button').onclick = () => { search.value = ''; filter(); search.focus() }
-</script>

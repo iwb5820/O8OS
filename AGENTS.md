@@ -6,7 +6,7 @@
 
 - 资料批次、工具整合与公开边界 → [录入指南](docs/LIBRARY.md)。用户指定来源后再评估复用，暂停扩充内容和自研仿真、计算引擎。原件与清单只留在 local/，不直接发布。
 - 产品与栏目 → [定位](docs/VISION.md)。
-- 页面和交互 → [视觉规范](DESIGN.md) 和 [首页方向比较](docs/design/README.md)。用户已选定 A 极简文档，后续界面遵循 DESIGN.md。
+- 页面和交互 → [视觉规范](DESIGN.md) 和 [首页方向比较](docs/design/README.md)。用户已选定 A 极简文档。首页优先说明用途并引导访问，避免首屏放具体小电路或计算器。动效应保留暂停与减少动态效果支持。
 - 技术资料 → [内容标准](docs/CONTENT_STANDARD.md)、[验证规则](docs/VERIFICATION.md)、[术语](docs/TERMINOLOGY.md)。
 - 结构化数据 → [硬件规范](specs/HARDWARE.md)、[Schema](specs/hardware.schema.json)、[分压样例](examples/divider/HARDWARE.md)。
 - 构建、路径与发布 → [架构](docs/ARCHITECTURE.md)、[贡献流程](CONTRIBUTING.md)。

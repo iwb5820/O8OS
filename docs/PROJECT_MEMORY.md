@@ -49,3 +49,11 @@
 - [录入指南](LIBRARY.md) 为下一轮入口。批量原件放 local/inbox/，npm run library:scan 按完整字节去重，产生忽略的 local/inventory.json。不会自行导出文件内容、清理副本或上传。源码与配置见 scripts/library.mjs、astro.config.mjs 与 .gitignore。
 - 继承工作区的四类资源草案。模板在 content/resources/template.md，来源记录在 content/sources/，元数据校验见 src/catalog.js。资料多对多引用并标明版本、页码或章节。目录 /resources/ 保留状态行，首页只列非空组。索引 /resources/index.json 分 blocks 和 items。空目录默认站点五页，未新增实际条目。
 - 本地验证包括 npm test、构建、隔离样本的来源复用与回链、草稿不入产物、Chrome 320/360/768/1440 和键盘搜索。开发服务 local/inventory.json 和原始读取均返回 403。未推送。下一步等用户指定资料或工具，先列来源、用途、授权和复用方案。
+
+## 2026-12-17 首页改版（取代此前的首页目录方案）
+
+用户要求首页先吸引访客、指引用法、展示能力，具体操作放到点击后的页面。首页以 A 极简文档为基础，加信号蓝、8 字触点标志与原创芯片分层动画。避免默认打开某个简单算例。既有算例、资源和下载保留。未引入新引擎或外部脚本。
+
+- src/pages/index.astro + src/home.css 构成首屏、使用路径和问题入口；src/components/Chip.astro 提供可暂停动效，遵循减少动态偏好。
+- /blocks/ 接管搜索与目录，/#library 等旧锚点重定向。/agents/ 提供 AI 使用指南。Frame.astro 维护全站导航。首页不再承担筛选与计算。
+- 本地构建 7 页。Chrome 检查 35 组页面宽度、内链、键盘过滤、动画播放暂停与位移、原有算例。没有推送 GitHub 或更改线上配置。下次扩展仍按用户提供的真实资料进行。

@@ -13,7 +13,7 @@ const divider = m.id === 'divider'
 ---
 <Frame title={m.name} description={m.intro}>
   <div class="lead">
-    <div class="mono"><a href="/#library">电路模块库</a>　/　{m.category}</div>
+    <div class="mono"><a href="/blocks/">电路模块库</a>　/　{m.category}</div>
     <h1>{m.name}</h1>
     <div class="mono">{m.en}　/　v0.1.0　/　草稿 · 未实测</div>
   </div>
@@ -27,7 +27,7 @@ const divider = m.id === 'divider'
       <h2>适用条件</h2>
       <p id="limit">{m.limit}</p>
     </article>
-    <form data-id={m.id} data-unit={m.unit} data-label={m.label} data-title={m.name}>
+    <form id="parameters" data-id={m.id} data-unit={m.unit} data-label={m.label} data-title={m.name}>
       <div class="line heading"><h2>参数计算</h2><button type="reset">重置</button></div>
       {m.inputs.map((s,i)=><label>{s}<input name={'param'+i} type="number" step="any" min="0" required value={m.defaults[i]}/></label>)}
       {divider && <>
