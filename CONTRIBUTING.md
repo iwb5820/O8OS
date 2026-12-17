@@ -1,5 +1,7 @@
 # 贡献流程
 
+收录资料或链接优先使用 [录入指南](docs/LIBRARY.md)。无需修改 generate.mjs 或新建计算器。执行 npm test 核对目录和清单，再执行 npm run build。
+
 1. 查阅 [项目记忆](docs/PROJECT_MEMORY.md) 与 [路线图](docs/ROADMAP.md)，用 git status -sb 检查现有修改。确定单次交付范围。
 2. 选择 [模块](templates/block/HARDWARE.md)、[整板](templates/design/README.md)、[器件](templates/component/README.md) 或 [指南](templates/guide/README.md) 模板。补充来源、单位、证据、版本和许可。固件参阅 [固件约定](specs/FIRMWARE.md)。
 3. 当前生产内容修改 generate.mjs 后重新构建，复核生成物差异。规划样例在 examples，禁止直接覆盖 public。新增资料先检查第三方授权。

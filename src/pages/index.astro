@@ -2,6 +2,8 @@
 import Frame from '../layouts/Frame.astro'
 import Divider from '../components/Divider.astro'
 import {modules} from '../modules.js'
+import { groups as allGroups, resources } from '../resources.js'
+const groups = allGroups.filter(g => g.items.length)
 ---
 <Frame title="电路模块库" description="查看电路接线、计算参数，下载 Markdown、JSON 和原理图。" home>
   <div class="hero">
@@ -11,7 +13,7 @@ import {modules} from '../modules.js'
       <p>查看原理图，调整参数，核对电路的适用条件。</p>
       <label class="search">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
-        <input aria-label="搜索电路" type="search" placeholder="搜索模块，如分压、RC、LED"/>
+        <input aria-label="搜索电路与资源" type="search" placeholder="搜索电路与资源，如分压、RC、LED"/>
       </label>
     </div>
     <figure>
@@ -29,14 +31,24 @@ import {modules} from '../modules.js'
     </figure>
   </div>
   <section id="library">
-    <div class="line heading"><h2>基础电路</h2><span class="mono" id="count" aria-live="polite">{modules.length} 项</span></div>
+    {groups.length > 0 && <nav class="categories" aria-label="栏目"><a href="#basic">基础电路</a>
+      {groups.map(g => <a href={'#'+g.id}>{g.title}</a>)}
+    </nav>}
+    <div class="line heading"><h2 id="circuits">{groups.length ? '电路与资源' : '基础电路'}</h2><span class="mono" id="count" aria-live="polite">{modules.length + resources.length} 项</span></div>
+    {groups.length > 0 && <h2 class="heading" id="basic">基础电路</h2>}
     {modules.map((m,i)=>
-      <a id={m.id} class="row" href={'/blocks/'+m.id+'/'} data-name={m.id}>
+      <a id={m.id} class="row" href={'/blocks/'+m.id+'/'} data-name={[m.id,m.category,'基础电路'].join(' ')}>
         <span class="mono">0{i+1}</span><b>{m.name}</b><span class="mono en" lang="en">{m.en}</span>
         <span class="status">草稿 · 未实测</span><span aria-hidden="true">↗</span>
       </a>
     )}
-    <p hidden id="empty">没有匹配的模块。<button>清除搜索</button></p>
+    {groups.map(g => <section id={g.id} data-group>
+      <h2 class="heading">{g.title}</h2>
+      {g.items.map(r => <a class="row resource-row" href={r.href} data-name={r.keywords}>
+        <b>{r.title}</b><span>{r.summary}</span><span aria-hidden="true">↗</span>
+      </a>)}
+    </section>)}
+    <p hidden id="empty">没有匹配的电路或资源。<button>清除搜索</button></p>
   </section>
 </Frame>
 <script is:inline>
@@ -51,15 +63,28 @@ import {modules} from '../modules.js'
   const search = find('input')
   function filter() {
     const q = search.value.trim().toLowerCase()
+    const terms = q.split(/\s+/)
     let count = 0
     for (const row of document.querySelectorAll('.row')) {
-      row.hidden = !(row.textContent + row.dataset.name).toLowerCase().includes(q)
+      const text = (row.textContent + ' ' + row.dataset.name).toLowerCase()
+      row.hidden = !terms.every(term => text.includes(term))
       if (!row.hidden) count++
     }
     find('#count').textContent = count + ' 项'
+    if (find('#basic')) find('#basic').hidden = !find('#library > .row:not([hidden])')
+    for (const group of document.querySelectorAll('[data-group]')) {
+      group.hidden = !group.querySelector('.row:not([hidden])')
+    }
+    const categories = find('.categories')
+    if (categories) categories.hidden = !!q
     find('#empty').hidden = count !== 0
   }
   search.oninput = filter
+  search.onkeydown = e => {
+    if (e.isComposing) return
+    if (e.key === 'Enter') find('.row:not([hidden])')?.focus()
+    if (e.key === 'Escape') { search.value = ''; filter() }
+  }
   window.addEventListener('pageshow',filter)
   find('#empty button').onclick = () => { search.value = ''; filter(); search.focus() }
 </script>

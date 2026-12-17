@@ -34,3 +34,18 @@
 - 本地 v0.3 初版已实现可搜索首页、分压负载切换以及三个 /blocks/ 详情页，提供参数复算、复制给 AI 和原始下载。所有模块仍是草稿。生成器保留原下载资料；页面维护入口改为 src/pages、src/components、src/layouts、src/modules.js、src/site.css。
 - 构建生成 4 页，本机 HTTP 200。Chrome 360、768、1440 px 的页面宽度、搜索、示例切换、默认计算及空输入检查通过。public 文件对比未变，文档检查通过。
 - 未推送。下一步本地复核复制权限与键盘导航，统一参数事实来源，再按用户发布安排更新线上版本。
+
+## 2026-12-17 资源框架
+
+此前的未推送记录已过时。改动前 main 与 origin/main 跟踪记录一致，基线 b88039c，线上首页、三个详情和索引已返回 200。
+
+用户决定先搭框架，暂停扩充内容。仿真和计算优先整合已有成果，等用户指定来源再考虑接入。暂定四个栏目，空栏目隐藏。新增 content/resources 模板和说明、src/resources.js、src/pages/resources/[id].astro，修改首页、模块详情、src/site.css 与路线图。只提供外链和说明，未集成引擎。
+
+临时条目构建五页，核对搜索字段、来源、正文和双向链接后移除，默认构建四页。规划检查通过。当时框架未发布，浏览器复核结果见下。收到首个来源后先核对授权和接口。
+
+## 2026-12-17 资料收件与整合策略（当前）
+
+- 用户明确先做可填充的框架，暂停新增内容。现有计算保留。优先整合成熟项目，待用户提供参考来源后再决定如何接入仿真与计算。不要预选平台、重写引擎或自动同步外部资料。
+- [录入指南](LIBRARY.md) 为下一轮入口。批量原件放 local/inbox/，npm run library:scan 按完整字节去重，产生忽略的 local/inventory.json。不会自行导出文件内容、清理副本或上传。源码与配置见 scripts/library.mjs、astro.config.mjs 与 .gitignore。
+- 继承工作区的四类资源草案。模板在 content/resources/template.md，来源记录在 content/sources/，元数据校验见 src/catalog.js。资料多对多引用并标明版本、页码或章节。目录 /resources/ 保留状态行，首页只列非空组。索引 /resources/index.json 分 blocks 和 items。空目录默认站点五页，未新增实际条目。
+- 本地验证包括 npm test、构建、隔离样本的来源复用与回链、草稿不入产物、Chrome 320/360/768/1440 和键盘搜索。开发服务 local/inventory.json 和原始读取均返回 403。未推送。下一步等用户指定资料或工具，先列来源、用途、授权和复用方案。

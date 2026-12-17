@@ -1,0 +1,44 @@
+---
+import Frame from '../../layouts/Frame.astro'
+import { resources, sections } from '../../resources.js'
+import { modules } from '../../modules.js'
+
+export function getStaticPaths() {
+  return resources.map(item => ({ params: { id: item.id }, props: { item } }))
+}
+const { item } = Astro.props
+const { Content } = item
+const related = [
+  ...modules.filter(m => item.blocks.includes(m.id)).map(m => ({
+    title:m.name,href:'/blocks/'+m.id+'/',kind:'基础电路'
+  })),
+  ...resources.filter(r => item.related.includes(r.id)).map(r => ({
+    title:r.title,href:r.href,kind:sections[r.section]
+  })),
+]
+---
+<Frame title={item.title} description={item.summary}>
+  <div class="lead resource">
+    <a class="mono" href={'/resources/#'+item.section}>资源目录　/　{sections[item.section]}</a>
+    <h1>{item.title}</h1>
+    <p>{item.summary}</p>
+    {item.tags.length > 0 && <p class="mono">{item.tags.join('　·　')}</p>}
+    {item.source && <a class="origin" href={item.source} rel="noreferrer">访问原站 · {new URL(item.source).hostname} ↗</a>}
+  </div>
+  <article class="resource">
+    <Content/>
+    {item.citations.length > 0 && <section>
+      <h2 class="heading">资料出处</h2>
+      <ol>{item.citations.map(c =>
+        <li>
+          {c.url ? <a href={c.url} rel="noreferrer">{c.title} ↗</a> : <b>{c.title}</b>}
+          <div class="mono">{[c.publisher,c.edition,c.format,c.locator].filter(Boolean).join(' · ')}</div>
+        </li>
+      )}</ol>
+    </section>}
+    {related.length > 0 && <section>
+      <h2 class="heading">相关电路与资源</h2>
+      {related.map(r => <p><span class="mono">{r.kind}　</span><a href={r.href}>{r.title} ↗</a></p>)}
+    </section>}
+  </article>
+</Frame>

@@ -1,0 +1,42 @@
+---
+import Frame from '../../layouts/Frame.astro'
+import { modules } from '../../modules.js'
+import { groups } from '../../resources.js'
+
+const notes = {
+  guides: '数据手册、应用笔记、技术指南与出处',
+  projects: '参考设计、原理图、PCB 与固件工程',
+  simulation: '仿真平台、器件模型与示例工程',
+  calculators: '参数计算、选型与设计辅助工具',
+}
+const directory = [
+  { id: 'circuits', title: '基础电路', note:'接线、参数与适用条件',
+    items: modules.map(m => ({href:'/blocks/'+m.id+'/',title:m.name,summary:m.intro})) },
+  ...groups.map(group => ({...group,note:notes[group.id]})),
+]
+---
+<Frame title="资源目录" description="按类别查找电路、技术资料、工程文件与第三方工具。">
+  <div class="lead">
+    <div class="mono">02　/　RESOURCE INDEX</div>
+    <h1>资源目录</h1>
+  </div>
+  <div class="line heading">
+    <h2>按用途浏览</h2>
+    <a class="mono" href="/resources/index.json">资源 JSON ↗</a>
+  </div>
+  {directory.map((group,i) =>
+    <section class="directory" id={group.id}>
+      <div class="directory-title">
+        <span class="mono">{String(i+1).padStart(2,'0')}</span>
+        <h2>{group.title}</h2>
+        <p>{group.note}</p>
+        <span class="mono">{group.items.length ? group.items.length+' 项' : '暂未收录'}</span>
+      </div>
+      {group.items.length > 0 && <div class="directory-items">
+        {group.items.map(item =>
+          <a href={item.href}><b>{item.title}</b><span>{item.summary}</span><span aria-hidden="true">↗</span></a>
+        )}
+      </div>}
+    </section>
+  )}
+</Frame>

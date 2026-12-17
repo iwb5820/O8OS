@@ -4,6 +4,7 @@
 
 ## 按任务查阅
 
+- 资料批次、工具整合与公开边界 → [录入指南](docs/LIBRARY.md)。用户指定来源后再评估复用，暂停扩充内容和自研仿真、计算引擎。原件与清单只留在 local/，不直接发布。
 - 产品与栏目 → [定位](docs/VISION.md)。
 - 页面和交互 → [视觉规范](DESIGN.md) 和 [首页方向比较](docs/design/README.md)。用户已选定 A 极简文档，后续界面遵循 DESIGN.md。
 - 技术资料 → [内容标准](docs/CONTENT_STANDARD.md)、[验证规则](docs/VERIFICATION.md)、[术语](docs/TERMINOLOGY.md)。

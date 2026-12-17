@@ -2,11 +2,13 @@
 import Frame from '../../layouts/Frame.astro'
 import Divider from '../../components/Divider.astro'
 import { modules } from '../../modules.js'
+import { resources } from '../../resources.js'
 
 export function getStaticPaths(){
   return modules.map(m => ({params:{id:m.id},props:{m}}))
 }
 const {m} = Astro.props
+const related = resources.filter(r => r.blocks.includes(m.id))
 const divider = m.id === 'divider'
 ---
 <Frame title={m.name} description={m.intro}>
@@ -45,6 +47,10 @@ const divider = m.id === 'divider'
       <p>下载文件保留默认示例。复制给 AI 可带上当前参数与限制。</p>
       <div class="downloads">{['Markdown','JSON','SVG'].map((name,i)=>
         <a download href={'/'+m.id+'.'+['md','json','svg'][i]}>{name} ↓</a>)}</div>
+      {related.length > 0 && <>
+        <h2>相关资源</h2>
+        {related.map(r => <p><a href={r.href}>{r.title} ↗</a></p>)}
+      </>}
     </section>
   </div>
 </Frame>

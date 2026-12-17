@@ -1,6 +1,6 @@
 # 架构与发布
 
-## 本地 v0.3 · 线上基线 v0.1
+## v0.4 资源框架 · Git 基线 b88039c
 
 ```text
 generate.mjs
@@ -23,6 +23,13 @@ generate.mjs
 | 已知可用的模拟部署 | npx wrangler@4.175.0 deploy --assets=./dist --dry-run |
 
 首页 src/pages/index.astro 和详情页 src/pages/blocks/[id].astro 由 Astro 渲染。开发和构建仅重写 public 下的生成物。不要将仓库根目录作为静态资源目录。docs、examples、templates、specs、scripts 供协作和验证使用，当前构建不发布这些目录。
+
+## 资源站点的构建边界
+
+- 本地资料流独立运行。local/inbox/ → npm run library:scan → local/inventory.json。生产构建不读取清单、原件或笔记，开发服务排除 local/。升级 Vite 时核对 astro.config.mjs 的默认排除项。
+- 公开路径由 content/resources/**/*.md 的短名决定。src/resources.js 在构建时收集条目与书目。src/catalog.js 使用 Astro 自带的 Zod 校验显式公开的条目，解析引用并生成反向关联。仅被公开条目引用的 content/sources/*.json 字段进入公开索引。
+- 首页显示有内容的组。/resources/ 汇总电路及四类资源，预留位置只显示用途和状态。/resources/index.json 中 blocks 为原电路摘要，items 为新增资源，sections 为栏目表。/resources/短名/ 是公开详情。原三个算例和 /llms.txt 保持兼容。
+- 目前只显示站外链接。第三方嵌入、模型上传、在线调用与下载再托管均未启用。详细流程见 [录入指南](LIBRARY.md)。
 
 ## 下一次数据迁移顺序（详情路由已经就绪）
 

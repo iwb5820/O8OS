@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
+    "library:scan": "node scripts/library.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "build": "node generate.mjs && astro build",
     "dev": "node generate.mjs && astro dev",
     "preview": "astro preview"

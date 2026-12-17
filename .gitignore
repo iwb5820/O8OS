@@ -3,3 +3,13 @@ dist/
 .astro/
 .env*
 fallback.html
+
+# Private originals and machine-generated inventories
+/local/
+/content/resources/**
+!/content/resources/**/
+!/content/resources/**/*.md
+!/content/resources/README.txt
+/content/sources/*
+!/content/sources/*.json
+!/content/sources/README.txt

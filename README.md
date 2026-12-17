@@ -2,7 +2,13 @@
 
 [线上网站](https://o8os.com/) · [项目记忆](docs/PROJECT_MEMORY.md) · [路线图](docs/ROADMAP.md) · [协作入口](AGENTS.md)
 
-当前站点收录电阻分压、RC 低通与 LED 限流三个未实测的示例，提供计算、图纸和 Markdown / JSON 下载。本地 v0.3 采用 A 极简文档风格，提供 /blocks/divider/、/blocks/lowpass/、/blocks/led/ 三个详情页。
+当前站点收录电阻分压、RC 低通与 LED 限流三个未实测的示例，提供计算、图纸和 Markdown / JSON 下载。当前页面采用 A 极简文档风格，提供 /blocks/divider/、/blocks/lowpass/、/blocks/led/ 三个详情页。
+
+## 批量资料与外部工具
+
+[录入指南](docs/LIBRARY.md) · [资源模板](content/resources/template.md) · [来源模板](templates/resource/source.json)
+
+原件放在本机 local/inbox/，执行 `npm run library:scan` 可生成本机去重清单。资料不会因此发布。网站从 content/resources/ 读取明确公开的条目，/resources/ 展示目录，/resources/index.json 提供结构化索引。运行 `npm test` 检查清单和目录规则。
 
 ## 从这里开始
 
