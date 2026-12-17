@@ -1,7 +1,7 @@
 ---
 import Frame from '../../layouts/Frame.astro'
 import { modules } from '../../modules.js'
-import { groups } from '../../resources.js'
+import { groups,references } from '../../resources.js'
 
 const notes = {
   guides: '数据手册、应用笔记、技术指南与出处',
@@ -12,6 +12,7 @@ const notes = {
 const directory = [
   { id: 'circuits', title: '基础电路', note:'接线、参数与适用条件',
     items: modules.map(m => ({href:'/blocks/'+m.id+'/',title:m.name,summary:m.intro})) },
+  ...(references.length?[{id:"sources",title:"文献索引",note:"按手册版本和引用位置反查相关条目",items:references}]:[]),
   ...groups.map(group => ({...group,note:notes[group.id]})),
 ]
 ---

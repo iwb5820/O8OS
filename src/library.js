@@ -1,9 +1,10 @@
+import { loadIndex, searchRecords, splitQuery } from './search.js'
+
 const el = id => document.getElementById(id)
 const search = el('search')
 const size = Number(el('library').dataset.size)
 const titles = JSON.parse(el('library').dataset.titles)
 const facets = [...document.querySelectorAll('[data-key]')]
-const normalize = v => v.normalize('NFKC').toLowerCase().replace(/\s+/g,' ')
 let page=1, linked='', records
 function restore(){
   const params = new URLSearchParams(location.search)
@@ -33,13 +34,13 @@ function row(item){
 }
 function render(sync=true,move=false){
   if(!records) return
-  const terms=normalize(search.value.trim()).split(' ').filter(Boolean)
+  const terms=splitQuery(search.value)
   const filters=facets.filter(f=>f.value)
   for(const f of facets) f.classList.toggle('active',!!f.value)
-  const hits=records.filter(item=>
+  const filtered=records.filter(item=>
     (!linked||item.neighbors.includes(linked)) &&
-    filters.every(f=>f.dataset.key==='section'? item.section===f.value : item[f.dataset.key]?.includes(f.value)) &&
-    terms.every(t=>item.search.includes(t)))
+    filters.every(f=>f.dataset.key==='section'? item.section===f.value : item[f.dataset.key]?.includes(f.value)))
+  const hits=searchRecords(filtered,terms)
   const pages=Math.max(1,Math.ceil(hits.length/size))
   page=Math.min(pages,Math.max(1,page))
   el('results').replaceChildren(...hits.slice((page-1)*size,page*size).map(row))
@@ -83,11 +84,8 @@ search.onkeydown=e=>{
 }
 window.addEventListener('popstate',()=>{restore();render(false)})
 window.addEventListener('hashchange',()=>{if(location.hash==='#search')search.focus()})
-fetch('/knowledge/search.json').then(response=>{
-  if(!response.ok)throw Error('Index unavailable')
-  return response.json()
-}).then(data=>{
-  records=data.map(item=>({...item,search:normalize([item.title,item.summary,item.terms,titles[item.section]].join(' '))}))
+loadIndex(titles).then(data=>{
+  records=data
   document.querySelector('.facets').hidden=false
   render(false)
   const target=location.hash.slice(1)

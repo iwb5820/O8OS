@@ -13,8 +13,8 @@ const {item}=Astro.props
     <h1>{item.title}</h1>
     <p>{item.summary}</p>
     {item.kind && <p>{item.kind==='family'?'器件类别 · 不指定具体型号':'具体型号'}</p>}
-    {item.url && <a href={item.url} rel="noreferrer">查看原站 ↗</a>}
+    {item.url && <a class="original" href={item.url} target="_blank" rel="noreferrer">{item.section==='sources'?'打开原文':'查看原站'} · {new URL(item.url).hostname} ↗</a>}
   </div>
   <Relations item={item}/>
 </Frame>
-<style>.lead{overflow-wrap:anywhere}</style>
+<style>.lead{overflow-wrap:anywhere}.original{color:var(--signal)}</style>

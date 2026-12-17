@@ -57,18 +57,18 @@ export function buildCatalog(files, sources, modules) {
     for (const block of data.blocks) {
       if (!blocks.has(block)) throw new Error(path + '：未知电路 ' + block)
     }
-    const citations = data.citations.map(({id, locator}) => {
+    const citations = data.citations.map(({id, ...location}) => {
       const record = sources[id]
       if (!Object.hasOwn(sources,id)) throw new Error(path + '：找不到来源 ' + id)
       if (!bySource.has(id)) bySource.set(id, read(reference, record, 'content/sources/'+id+'.json'))
-      return {id, locator, ...bySource.get(id)}
+      return {id, ...location, ...bySource.get(id)}
     })
     published.set(key, {
       ...data, id:key, href:'/resources/'+key+'/', citations,
       Content:page.Content, body:page.rawContent?.().trim() ?? "",
       keywords:[sections[data.section], key, ...data.tags, ...data.blocks,
         ...data.blocks.map(b=>blocks.get(b)), ...citations.flatMap(c=>
-          [c.id,c.title,c.format,c.publisher,c.edition,c.locator])].join(' '),
+          [c.id,c.title,c.format,c.publisher,c.edition,c.locator,c.purpose])].join(' '),
     })
   }
   // Cross-links resolve in a second pass so file order has no meaning.

@@ -1,5 +1,6 @@
 ---
 import Frame from '../layouts/Frame.astro'
+import HomeSearch from '../components/HomeSearch.astro'
 import Chip from '../components/Chip.astro'
 import '../home.css'
 
@@ -13,6 +14,7 @@ const steps = [
 ]
 ---
 <Frame home title="O8OS" description="给工程师与 AI 共用的电路参考库。看图理解接线，按实际条件复算参数，再把公式、假设和设计限制交给 AI 复核。">
+  <HomeSearch/>
   <section class="opening" aria-labelledby="intro">
     <div class="front-copy">
       <div class="eyebrow">

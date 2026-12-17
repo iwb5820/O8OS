@@ -53,10 +53,10 @@ export function buildParts(records){
 export function resolveCitations(items,sources){
   const records=new Map()
   for(const item of items){
-    item.citations=item.citations.map(({id,locator})=>{
+    item.citations=item.citations.map(({id,locator,page,purpose})=>{
       if(!Object.hasOwn(sources,id))throw Error(item.href+'：缺失文献 '+id)
       if(!records.has(id))records.set(id,{id,...read(reference,sources[id],'content/sources/'+id+'.json')})
-      return {...records.get(id),locator}
+      return {...records.get(id),locator,page,purpose}
     })
   }
   return [...records.values()].map(s=>({...s,section:'sources',href:'/knowledge/sources/'+s.id+'/',

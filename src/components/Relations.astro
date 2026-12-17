@@ -1,24 +1,23 @@
 ---
+import Citations from './Citations.astro'
+import CitationLocations from './CitationLocations.astro'
 import { graph,sectionTitles } from '../resources.js'
 import { taxonomy,labels,termName } from '../terms.js'
 const {item} = Astro.props
-const links=graph.links(item)
+const links=graph.links(item).filter(l=>l.section!=='sources')
 const terms=Object.entries(labels(item)).filter(([k])=>k!=='components').flatMap(([k,values])=>values.map(value=>({
   label:termName(k,value),title:taxonomy.labels[k],href:'/blocks/?'+new URLSearchParams({[k]:value})
 })))
 ---
 <div class="relations">
   {terms.length>0 && <div class="chips">{terms.map(t=><a href={t.href} title={t.title}>{t.label}</a>)}</div>}
-  {item.citations?.length>0 && <>
-    <h2>资料出处</h2>
-    <ol>{item.citations.map(c=><li>
-      <a href={'/knowledge/sources/'+c.id+'/'}>{c.title}</a> · {[c.edition,c.locator].filter(Boolean).join(' · ')}
-      {c.url && <a href={c.url} rel="noreferrer">　原站 ↗</a>}
-    </li>)}</ol>
-  </>}
+  {item.citations?.length>0 && <Citations citations={item.citations}/>}
   {links.length>0 && <>
-    <h2>关联条目 <span class="mono">{links.length}</span></h2>
-    {links.slice(0,12).map(l=><a class="edge" href={l.href}><small>{sectionTitles[l.section]}</small>{l.title} ↗</a>)}
+    <h2>{item.section==='sources'?'引用此文献的条目':'关联条目'} <span class="mono">{links.length}</span></h2>
+    {links.slice(0,12).map(l=><div class="linked">
+      <a class="edge" href={l.href}><small>{sectionTitles[l.section]}</small>{l.title} ↗</a>
+      {l.locations && <CitationLocations source={item} locations={l.locations}/>}
+    </div>)}
     {links.length>12 && <a class="edge" href={'/blocks/?linked='+encodeURIComponent(item.key)}>查看全部关联 →</a>}
   </>}
 </div>
@@ -27,8 +26,8 @@ const terms=Object.entries(labels(item)).filter(([k])=>k!=='components').flatMap
  .chips{display:flex;flex-wrap:wrap;gap:8px}
  .chips a{padding:4px 10px;background:var(--soft);font-size:14px;border-radius:4px;color:#354361}
  h2{margin:24px 0 10px}
- ol{padding-left:20px}
- .edge{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+ .linked{border-bottom:1px solid var(--line)}
+ .edge{display:block;padding:12px 0}
  small{color:var(--muted);margin-right:20px}
  a:hover{color:var(--signal)}
 </style>

@@ -1,0 +1,41 @@
+---
+import CitationLocations from './CitationLocations.astro'
+const {citations}=Astro.props
+const groups=Map.groupBy(citations,c=>c.id)
+---
+<section class="citations" aria-label="资料出处">
+  <h2>资料出处 <span class="mono">{groups.size}</span></h2>
+  {Array.from(groups,([id,locations])=>{
+    const c=locations[0]
+    return <div class="reference">
+      <div class="citation-head">
+        <span class="format">{c.format}</span>
+        <div>
+          <a class="name" href={'/knowledge/sources/'+id+'/'}>{c.title}</a>
+          <div class="meta">{[c.publisher,c.edition].filter(Boolean).join(' · ')}</div>
+        </div>
+        {c.url && <a class="original" href={c.url} target="_blank" rel="noreferrer">打开原文 ↗</a>}
+      </div>
+      <CitationLocations source={c} locations={locations}/>
+    </div>
+  })}
+</section>
+<style>
+ .citations{margin-top:28px}
+ h2{margin:0 0 12px}
+ .reference{border:1px solid #d5dbe4;border-radius:6px;padding:0 18px;margin-bottom:14px}
+ .citation-head{display:flex;align-items:center;gap:12px;padding:16px 0}
+ .citation-head>div{flex:1;min-width:0}
+ .format{font:600 13px/1.4 var(--mono);color:var(--signal);padding:6px 8px;background:#edf2ff;border-radius:4px;max-width:7em}
+ .name{font-weight:650}
+ .name:hover,.original:hover{color:var(--signal)}
+ .meta,.original{font-size:14px;color:var(--muted)}
+ .meta:not(:empty){margin-top:3px}
+ .original{display:flex;align-items:center;min-height:44px}
+ @media(max-width:500px){
+  .reference{padding:0 12px}
+  .citation-head{flex-wrap:wrap;gap:0 10px;padding-bottom:4px}
+  .citation-head>div{flex:1 1 65%}
+  .original{width:100%}
+ }
+</style>

@@ -26,10 +26,14 @@ const current = Astro.url.pathname
       <nav aria-label="网站导航">
         {pages.map(([href,label])=><a href={href} aria-current={current===href?'page':undefined} class:list={{active:href==='/'?home:current.startsWith(href)}}>{label}</a>)}
       </nav>
-      <a class="jump-search" href="/blocks/#search" aria-label="搜索电路与资料" aria-keyshortcuts="/">
+      {home ? <a class="jump-search" href="/knowledge/" aria-label="知识分类">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/>
+        </svg><span>知识分类</span>
+      </a> : <a class="jump-search" href="/blocks/#search" aria-label="搜索电路与资料" aria-keyshortcuts="/">
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
         <span>搜索</span><kbd>/</kbd>
-      </a>
+      </a>}
     </header>
     <main><slot/></main>
     <footer><span>O8OS　/　电路参考库</span><a href="/knowledge/">知识分类</a><a href="/llms.txt">AI 索引 ↗</a><a href="#top">回到顶部 ↑</a></footer>

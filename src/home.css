@@ -1,6 +1,6 @@
 /* The home page explains the workflow. Calculators live on individual block pages. */
 .landing{width:min(1220px,88%);--ink:#121419;--muted:#535965}
-.opening{display:grid;grid-template-columns:46% 54%;align-items:center;position:relative;min-height:clamp(510px,44vw,645px);padding:16px 0 12px}
+.opening{display:grid;grid-template-columns:46% 54%;align-items:center;position:relative;min-height:clamp(470px,39vw,570px);padding:16px 0 12px}
 .opening .silicon{margin:0 -9% 0 -4%}
 .front-copy{position:relative;z-index:1;padding:44px 0}
 .eyebrow,.chapter>span,.step-top span{
@@ -21,7 +21,7 @@
 .actions svg,.way .step-link span,.questions i{transition:transform .22s}
 .primary:hover svg{transform:translateX(3px)}
 .secondary:hover svg{transform:translateY(3px)}
-#start,.questions{border-top:1px solid var(--line);scroll-margin-top:20px;padding-top:32px}
+#start,.questions{border-top:1px solid var(--line);scroll-margin-top:86px;padding-top:32px}
 .chapter,.step-top,.step-link{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .chapter h2{font-size:clamp(24px,2.14vw,32px);letter-spacing:-.04em}
 .chapter a{font-size:14px;padding:10px 0}
@@ -69,7 +69,7 @@
  .opening{display:block;padding:0}
  .opening .silicon{width:min(108%,510px);margin:-12px auto 0;left:50%;transform:translateX(-50%);margin-left:0}
  .opening h1{font-size:clamp(40px,10.8vw,62px);margin:17px 0;line-height:1.2}
- .front-copy{padding:42px 0 8px}
+ .front-copy{padding:26px 0 8px}
  .front-copy p{line-height:1.8;margin:12px 0;font-size:15px;max-width:26em}
  .actions{margin-top:24px}
  .actions a{gap:14px;padding:0 18px}
@@ -91,4 +91,33 @@
  .actions a{gap:8px;padding:0 12px}
  .eyebrow{font-size:10px}
  .front-copy p{font-size:14px}
+}
+/* Keep the search available as the reader scrolls past the opening. */
+.search-dock{position:sticky;top:0;z-index:5;padding:18px 0 10px;background:rgba(255,255,255,.96)}
+.quick-search{position:relative;width:min(740px,100%);margin:auto}
+.query-box{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 18px;border:1px solid #a9b2c1;border-radius:9px;background:white;box-shadow:0 3px 10px #1c32550a}
+.query-box:focus-within{border-color:var(--signal);box-shadow:0 0 0 3px #2452f316}
+.query-box svg{color:var(--signal);flex:none}
+.query-box input{flex:1;min-width:0;width:100%;padding:0;border:0;outline:none;font-size:17px}
+.query-box kbd{font:14px/22px var(--mono);color:var(--muted);background:#fafbfc;border:1px solid #d7dce3;text-align:center;width:24px;border-radius:4px}
+.query-box button{background:var(--signal);color:white;border:0;border-radius:5px;min-width:92px;font-size:16px;font-weight:600}
+.query-box button:hover{background:#163cc4}
+#suggestions{position:absolute;top:calc(100% + 8px);width:100%;background:white;border:1px solid #d6dce6;border-radius:8px;box-shadow:0 15px 36px #0d224319;max-height:min(54dvh,440px);overflow:auto;overscroll-behavior:contain}
+.match-info{color:var(--muted);font-size:14px;padding:12px 18px 6px}
+.matches a{display:grid;grid-template-columns:70px minmax(110px,36%) minmax(0,1fr);gap:14px;align-items:center;padding:11px 18px;outline-offset:-3px}
+.matches a:hover,.matches a:focus-visible{background:#f1f5ff;text-decoration:none}
+.matches small{color:var(--signal)}
+.matches b,.matches span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.matches span{font-size:14px;color:var(--muted)}
+#suggestions button{width:100%;text-align:left;padding:12px 18px;color:var(--signal);border:0;border-radius:0;border-top:1px solid #e1e6ef;outline-offset:-3px}
+@media(max-width:740px){
+ .search-dock{padding:12px 0 6px}
+ .query-box{gap:9px;padding:3px 3px 3px 12px}
+ .query-box input{font-size:16px}
+ .query-box input::placeholder{font-size:14px}
+ .query-box svg{width:18px}
+ .query-box button{min-width:56px;font-size:14px}
+ .query-box kbd{display:none}
+ .matches a{grid-template-columns:64px minmax(0,1fr);gap:3px 8px;padding:8px 12px}
+ .matches span{grid-column:1/-1;font-size:13px}
 }

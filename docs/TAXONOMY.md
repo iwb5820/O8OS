@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 可独立说明的电路 | content/blocks/短名/index.md，可选同目录 schematic.svg | blocks 使用短名，编号是稳定身份 |
 | 器件类别或具体订货号 | content/components/短名.json | components 使用短名 |
-| 文献的某个版本 | content/sources/短名.json | citations 中写 id 和 locator |
+| 文献的某个版本 | content/sources/短名.json | citations 中写 id 和 locator，可选 page 和 purpose |
 | 资料介绍、整板工程、仿真、工具 | content/resources/主题/短名.md | related 使用其他资源短名 |
 | 未整理原件与内部笔记 | local/inbox/ 和 local/notes/ | 不写入公开记录 |
 
@@ -102,9 +102,13 @@ blocks: [block-id]
 citations:
   - id: manual-revb
     locator: "第 17 页，表 3"
+    page: 19
+    purpose: "核对模拟输入范围"
 related: []
 ---
 ```
+
+page 仅用于已确认的 PDF 文件页序。印刷页码和章节写入 locator。详见[同一份手册的多处引用](LIBRARY.md)。
 
 ## 目录与数据接口
 

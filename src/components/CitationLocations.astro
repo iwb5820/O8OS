@@ -1,0 +1,23 @@
+---
+import { pageLink } from '../citations.js'
+const {source,locations}=Astro.props
+---
+<ul class="locations">
+  {locations.map(location=>{
+    const href=pageLink(source,location)
+    return <li>
+      <div>
+        <strong>{location.locator}</strong>
+        {location.purpose && <div>{location.purpose}</div>}
+      </div>
+      {href && <a href={href} target="_blank" rel="noreferrer">PDF 第 {location.page} 页 ↗</a>}
+    </li>
+  })}
+</ul>
+<style>
+ .locations{list-style:none;padding:0;margin:0}
+ .locations li{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;justify-content:space-between;padding:10px 0;margin:0;border-top:1px solid #e0e5ec;font-size:14px;color:var(--muted)}
+ .locations li>div{flex:1 1 200px;min-width:0}
+ strong{font-weight:600;color:var(--ink)}
+ .locations a{display:inline-flex;align-items:center;min-height:44px;color:var(--signal);font-weight:550}
+</style>

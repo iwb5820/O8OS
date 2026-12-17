@@ -1,4 +1,5 @@
 // Static response formatters. No file writes: retired items disappear on the next Astro build.
+import { pageLink } from './src/citations.js'
 import { labels, termName } from './src/terms.js'
 
 export function jsonRecord(item,links) {
@@ -21,7 +22,7 @@ export function markdown(item,links,defaults=true) {
   if(formula)lines.push('## 计算依据',formula+(item.calculator==='divider'?'（空载）':''))
   if(defaults&&item.inputs?.length)lines.push('默认算例 · '+item.inputs.map((key,i)=>key+' = '+item.defaults[i]).join('，'))
   lines.push(method||body)
-  if(item.citations?.length)lines.push('## 出处',...item.citations.map(c=>[c.title,c.publisher,c.edition,c.locator,c.url].filter(Boolean).join(' · ')))
+  if(item.citations?.length)lines.push('## 出处',...item.citations.map(c=>[c.title,c.publisher,c.edition,c.locator,c.purpose,pageLink(c)??c.url].filter(Boolean).join(' · ')))
   if(links.length)lines.push('## 关联',...links.map(l=>'- ['+l.title+'](https://o8os.com'+l.href+')'))
   return lines.filter(Boolean).join('\n\n')+'\n'
 }

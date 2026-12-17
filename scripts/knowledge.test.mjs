@@ -1,5 +1,7 @@
 import {buildGraph} from '../src/graph.js'
-import {buildBlocks} from '../src/records.js'
+import {buildBlocks,resolveCitations} from '../src/records.js'
+import {pageLink} from '../src/citations.js'
+import {searchRecords,splitQuery} from '../src/search.js'
 import {buildCatalog} from '../src/catalog.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
@@ -23,4 +25,26 @@ test('1,000 project records can share one source, part and circuit',()=>{
   assert.equal(graph.edges.length,3001)
   assert.equal(graph.links(modules[0]).length,1001)
   assert.equal(graph.counts.analog,1001)
+})
+
+test('a document groups backlinks and keeps print locators separate from PDF file pages',()=>{
+  const item=make({...sheet,components:[],citations:[
+    {id:'doc',locator:'第 17 页',page:19,purpose:'核对范围'},
+    {id:'doc',locator:'表 2'}
+  ]})[0]
+  const [source]=resolveCitations([item],{doc:{title:'手册',format:'PDF',url:'https://example.org/test.pdf?rev=2'}})
+  const graph=buildGraph([item,source],{})
+  assert.equal(graph.links(source).length,1)
+  assert.deepEqual(graph.links(source)[0].locations.map(l=>l.locator),['第 17 页','表 2'])
+  assert.equal(graph.edges[0].purpose,'核对范围')
+  assert.equal(pageLink(item.citations[0]),'https://example.org/test.pdf?rev=2#page=19')
+  assert.equal(pageLink(item.citations[1]),undefined)
+  assert.equal(pageLink({...source,format:'HTML'},{page:19}),undefined)
+  assert.equal(pageLink({...source,url:''},{page:19}),undefined)
+})
+
+test('an exact title precedes other title matches and citation text',()=>{
+  const records=[{title:'示例',search:'示例 rc'},{title:'RC 低通',search:'rc 低通'},{title:'RC',search:'rc'}]
+  assert.deepEqual(searchRecords(records,splitQuery('ＲＣ')).map(x=>x.title),['RC','RC 低通','示例'])
+  assert.deepEqual(searchRecords(records,splitQuery('rc  低通')),[records[1]])
 })

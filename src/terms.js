@@ -11,7 +11,7 @@ export const dimensions={
   ])),
   tags:list(text.max(60)), components:list(slug),
 }
-export const citation=z.object({id:slug,locator:text}).strict()
+export const citation=z.object({id:slug,locator:text,page:z.number().int().positive().optional(),purpose:text.optional()}).strict()
 export const termName=(key,value)=>dictionaries[key]?.[value]?.label ?? value
 export function labels(item){
   return Object.fromEntries(Object.keys(taxonomy.labels).map(k=>[k,item[k]??[]]))
