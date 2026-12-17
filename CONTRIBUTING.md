@@ -4,7 +4,7 @@
 
 1. 查阅 [项目记忆](docs/PROJECT_MEMORY.md) 与 [路线图](docs/ROADMAP.md)，用 git status -sb 检查现有修改。确定单次交付范围。
 2. 选择 [模块](templates/block/HARDWARE.md)、[整板](templates/design/README.md)、[器件](templates/component/README.md) 或 [指南](templates/guide/README.md) 模板。补充来源、单位、证据、版本和许可。固件参阅 [固件约定](specs/FIRMWARE.md)。
-3. 当前生产内容修改 generate.mjs 后重新构建，复核生成物差异。规划样例在 examples，禁止直接覆盖 public。新增资料先检查第三方授权。
+3. 按 [分类规范](docs/TAXONOMY.md) 编辑 content/ 中的条目。规划样例在 examples/，禁止直接覆盖 public。新增资料先检查第三方授权。
 4. 运行 PowerShell 7 的 ./scripts/check-planning.ps1。它检查本地 Markdown 文件路径、样例结构和两个算例，不检查外部链接、锚点、网页渲染或物理性能。
 5. 如有网页改动，执行 npm run build 并检查移动端、键盘、错误输入和下载。提交说明列明影响范围、验证方法、未验证项及回退办法。
 6. 审查 git diff --cached，排除凭据、个人信息和无关文件。重要决策记入项目记忆。合并或推送 main 前确认发布意图。

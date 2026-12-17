@@ -13,3 +13,10 @@ fallback.html
 /content/sources/*
 !/content/sources/*.json
 !/content/sources/README.txt
+
+/content/blocks/**
+!/content/blocks/**/
+!/content/blocks/**/index.md
+!/content/blocks/**/schematic.svg
+/content/components/*
+!/content/components/*.json

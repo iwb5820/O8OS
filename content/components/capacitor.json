@@ -1,0 +1,4 @@
+{
+  "draft": false, "name": "电容", "en": "Capacitor", "kind": "family",
+  "domains": ["electronics"], "tags": ["容值"]
+}

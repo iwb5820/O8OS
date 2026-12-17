@@ -9,6 +9,8 @@
 | 可公开的文献、器件手册或项目出处 | content/sources/ 下的 JSON | 文件可进 Git，引用到的字段会随条目公开 |
 | 已整理的说明、工具入口、项目介绍 | content/resources/ 下的 Markdown | 文件可进 Git，仅 draft 为布尔值 false 的条目进入网站 |
 
+模块、器件、领域、标签和引用参见 [分类与录入规范](TAXONOMY.md)。
+
 ## 1　先收件
 
 可按批次建子目录。例如将多种文件直接放进 D:\Workspace\O8OS\local\inbox\第一批。保持原件和文件名不动。这里不会自动上传或发布。新环境首次运行下列命令也会自动建收件箱。
@@ -41,7 +43,7 @@ citations: []
 ```
 
 - section 有四种选择。guides 参考资料，projects 工程资源，simulation 电路仿真，calculators 计算工具。
-- tags 是主题词或型号。blocks 关联电路短名，可选 divider、lowpass、led。related 写其他已公开资源短名，填写一方即可双向显示。没有关联留空数组。
+- tags 是主题词或型号。blocks 关联电路短名，使用已收录的短名，如 divider、lowpass、led。related 写其他已公开资源短名，填写一方即可双向显示。没有关联留空数组。
 - 仿真与计算工具的 source 必须是用户指定的原站 HTTPS 地址。其他条目也可使用该字段。不要放带登录信息、临时签名或个人信息的链接。
 - 第二条分隔线后可写自己的 Markdown 说明。只录入适用条件和可公开资料，不把外部 HTML、脚本、宏或未知文档内容直接作为站点代码。
 - 电路库 /blocks/ 按标题、摘要、分类、标签、短名、电路与出处查找，多关键词用空格分隔。筛选后可复制浏览器地址分享搜索条件。搜索词会进入网址，请不要输入私密信息。回车聚焦首个匹配项，Esc 清空。搜索范围限公开字段，不检索原始 PDF 正文。
@@ -75,7 +77,7 @@ citations:
 ## 4　审核与发布
 
 1. 核对来源、版本、授权和公开边界。可访问的网页与可再分发的原件是两项独立判断。
-2. 仅把准备公开的条目改为 draft: false。本机执行 npm run build 与 npm run preview。检查控制台打印的预览地址及 /resources/、/resources/index.json、详情页、首页搜索、电路回链。保留草稿时改回 true，再构建。
+2. 仅把准备公开的条目改为 draft: false。本机执行 npm run build 与 npm run preview。检查控制台打印的预览地址及 /resources/、/resources/index.json、详情页、电路库搜索、电路回链。保留草稿时改回 true，再构建。
 3. 执行 npm test 并检查 git status -sb。GitHub main 的推送会触发生产部署。私有资料始终保留在 local/。draft 只控制网页生成，不能保护 Git 中的文件。
 4. 所有条目都可从站内入口撤回。先删除其他已公开条目对它的 related 引用，再改回草稿、重新构建并按计划发布。已进入 Git 的文件仍可能存在历史中。
 

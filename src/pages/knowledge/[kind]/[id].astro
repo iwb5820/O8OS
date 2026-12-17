@@ -1,0 +1,20 @@
+---
+import Frame from '../../../layouts/Frame.astro'
+import Relations from '../../../components/Relations.astro'
+import {components,references,sectionTitles} from '../../../resources.js'
+export function getStaticPaths(){
+  return [...components,...references].map(item=>({params:{kind:item.section,id:item.id},props:{item}}))
+}
+const {item}=Astro.props
+---
+<Frame title={item.title} description={item.summary||item.title}>
+  <div class="lead">
+    <a class="mono" href="/knowledge/">知识分类　/　{sectionTitles[item.section]}</a>
+    <h1>{item.title}</h1>
+    <p>{item.summary}</p>
+    {item.kind && <p>{item.kind==='family'?'器件类别 · 不指定具体型号':'具体型号'}</p>}
+    {item.url && <a href={item.url} rel="noreferrer">查看原站 ↗</a>}
+  </div>
+  <Relations item={item}/>
+</Frame>
+<style>.lead{overflow-wrap:anywhere}</style>

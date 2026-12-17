@@ -1,0 +1,47 @@
+---
+import Frame from '../../layouts/Frame.astro'
+import {taxonomy} from '../../terms.js'
+import {graph,components,references} from '../../resources.js'
+const domains=Object.entries(taxonomy.domains)
+---
+<Frame title="工程知识分类" description="按技术领域、器件和文献浏览电路与工程资料。">
+  <div class="lead">
+    <div class="mono">O8OS　/　KNOWLEDGE INDEX</div>
+    <h1>工程知识分类</h1>
+    <p>同一设计可以跨越多个领域。选一个领域，再按接口、器件或主题缩小范围。</p>
+    <div class="downloads">
+      <a href="/blocks/">浏览全部 →</a>
+      {components.length>0 && <a href="/blocks/?section=components">器件　{components.length} ↗</a>}
+      {references.length>0 && <a href="/blocks/?section=sources">文献　{references.length} ↗</a>}
+      <a href="/knowledge/index.json">分类与关联 JSON ↗</a>
+    </div>
+  </div>
+  {Object.entries(taxonomy.groups).map(([group,title],i)=>
+    <section>
+      <h2><span>0{i+1}</span>{title}</h2>
+      <div class="domain-grid">{domains.filter(([,t])=>t.group===group).map(([id,t])=>{
+        const count=graph.counts[id]
+        const Tag=count?'a':'div'
+        return <Tag class="topic" href={count?'/blocks/?domains='+id:undefined}>
+          <div class="mono">{t.en}</div>
+          <h3>{t.label} {count>0 && <span>{count} ↗</span>}</h3>
+          <p>{t.scope}</p>
+        </Tag>
+      })}</div>
+    </section>
+  )}
+</Frame>
+<style>
+ section{border-top:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:20% 1fr}
+ h2 span{display:block;color:var(--signal);font:14px var(--mono);margin:0 0 10px}
+ .domain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
+ .topic{padding:16px;border:1px solid var(--line);border-radius:5px}
+ div.topic{border-color:transparent;background:var(--soft);color:var(--muted)}
+ a.topic{border-top:2px solid var(--signal)}
+ a.topic:hover{border-color:var(--signal);text-decoration:none}
+ h3{display:flex;justify-content:space-between;font-size:18px;margin:6px 0 8px}
+ h3 span{font:15px var(--mono);color:var(--signal)}
+ p{font-size:14px;margin:0}
+ .lead p{font-size:16px;margin:12px 0 24px}
+ @media(max-width:760px){section{display:block}h2{margin-bottom:16px}h2 span{display:inline;margin-right:12px}}
+</style>

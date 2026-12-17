@@ -1,13 +1,18 @@
 import { modules } from './modules.js'
 import { buildCatalog, sections } from './catalog.js'
+import { buildParts, resolveCitations } from './records.js'
+import { buildGraph } from './graph.js'
 
-const files = import.meta.glob('../content/resources/**/*.md', {eager:true})
-const sources = import.meta.glob('../content/sources/*.json', {eager:true,import:'default'})
-const references = Object.fromEntries(Object.entries(sources).map(([path, record]) =>
-  [path.split('/').pop().slice(0,-5), record]))
-
-export { sections }
-export const resources = buildCatalog(files, references, modules)
-export const groups = Object.entries(sections).map(([id,title]) => ({
-  id,title,items:resources.filter(item => item.section === id)
-}))
+const files=import.meta.glob('../content/resources/**/*.md',{eager:true})
+const sources=import.meta.glob('../content/sources/*.json',{eager:true,import:'default'})
+const parts=import.meta.glob('../content/components/*.json',{eager:true,import:'default'})
+const named=files=>Object.fromEntries(Object.entries(files).map(([path,record])=>[path.split('/').pop().slice(0,-5),record]))
+const refs=named(sources)
+export {sections}
+export const sectionTitles={circuits:'基础电路',...sections,components:'器件',sources:'文献'}
+export const resources=buildCatalog(files,refs,modules)
+export const components=buildParts(named(parts))
+export const references=resolveCitations([...modules,...resources,...components],refs)
+export const entries=[...modules,...resources,...components,...references]
+export const graph=buildGraph(entries,sectionTitles)
+export const groups=Object.entries(sections).map(([id,title])=>({id,title,items:resources.filter(item=>item.section===id)}))

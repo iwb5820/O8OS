@@ -1,0 +1,31 @@
+import { modules } from '../modules.js'
+import { graph,resources,components,references } from '../resources.js'
+import { taxonomy } from '../terms.js'
+import { markdown,jsonRecord } from '../../generate.mjs'
+
+export function getStaticPaths(){
+  const paths=[]
+  const add=(artifact,body,type='application/json')=>{
+    paths.push({params:{artifact},props:{body:typeof body==='string'?body:JSON.stringify(body),type}})
+  }
+  const llms=['# O8OS','','[资源目录](/resources/index.json) · [分类和关联](/knowledge/index.json)','']
+  for(const m of [...modules,...resources]){
+    const base=m.section==='circuits'?m.id:'resources/'+m.id
+    if(base==='resources/index')throw Error('资源短名 index 与目录冲突')
+    const links=graph.links(m)
+    const md=markdown(m,links)
+    add(base+'.json',jsonRecord(m,links))
+    add(base+'.md',md,'text/markdown')
+    if(m.section==='circuits')add('blocks/'+m.id+'/HARDWARE.md',md,'text/markdown')
+    if(m.svg)add(base+'.svg',m.svg,'image/svg+xml')
+    llms.push('- ['+m.title+'](/'+base+'.md)')
+  }
+  add('llms.txt',llms.join('\n')+'\n','text/plain')
+  add('knowledge/index.json',{version:1,taxonomy,nodes:graph.nodes,edges:graph.edges,components,references})
+  add('knowledge/search.json',graph.results)
+  return paths
+}
+
+export function GET({props}){
+  return new Response(props.body,{headers:{'Content-Type':props.type+'; charset=utf-8'}})
+}

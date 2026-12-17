@@ -1,0 +1,434 @@
+{
+  "version": "0.5.0",
+  "groups": {
+    "fundamentals": "电路基础",
+    "devices": "处理与互联",
+    "physical": "感知与执行",
+    "delivery": "实现与交付"
+  },
+  "labels": {
+    "domains": "技术领域",
+    "components": "器件",
+    "vendors": "厂商",
+    "interfaces": "接口",
+    "protocols": "协议",
+    "eda": "EDA 工具",
+    "frameworks": "软件框架",
+    "languages": "资料语言",
+    "tags": "主题词"
+  },
+  "domains": {
+    "electronics": {
+      "label": "基础电子",
+      "en": "Electronics",
+      "group": "fundamentals",
+      "scope": "电阻网络、基本元件、欧姆定律和读图。",
+      "aliases": [
+        "电路基础"
+      ]
+    },
+    "analog": {
+      "label": "模拟电路",
+      "en": "Analog",
+      "group": "fundamentals",
+      "scope": "增益、偏置、信号调理与模拟前端。",
+      "aliases": [
+        "运放"
+      ]
+    },
+    "digital": {
+      "label": "数字电路",
+      "en": "Digital",
+      "group": "fundamentals",
+      "scope": "逻辑电平、组合逻辑、时序与可编程逻辑。",
+      "aliases": [
+        "FPGA"
+      ]
+    },
+    "power": {
+      "label": "电源设计",
+      "en": "Power",
+      "group": "fundamentals",
+      "scope": "稳压、电源转换、供电树、电池与能量管理。",
+      "aliases": [
+        "PMIC"
+      ]
+    },
+    "mcu": {
+      "label": "微控制器",
+      "en": "Microcontrollers",
+      "group": "devices",
+      "scope": "片上外设、时钟、复位和最小系统。",
+      "aliases": [
+        "MCU",
+        "单片机"
+      ]
+    },
+    "soc": {
+      "label": "处理器与 SoC",
+      "en": "Processors & SoC",
+      "group": "devices",
+      "scope": "处理器、系统芯片、外部存储及启动链路。",
+      "aliases": [
+        "MPU",
+        "片上系统"
+      ]
+    },
+    "interfaces": {
+      "label": "通信接口",
+      "en": "Interfaces",
+      "group": "devices",
+      "scope": "有线物理接口、总线连接与通信协议。",
+      "aliases": [
+        "总线"
+      ]
+    },
+    "wireless": {
+      "label": "无线通信",
+      "en": "Wireless",
+      "group": "devices",
+      "scope": "无线链路、网络接入和无线协议。射频匹配另标射频与天线。",
+      "aliases": [
+        "无线网络"
+      ]
+    },
+    "sensors": {
+      "label": "传感器",
+      "en": "Sensors",
+      "group": "physical",
+      "scope": "传感原理、采集、校准与误差补偿。",
+      "aliases": [
+        "传感"
+      ]
+    },
+    "drives": {
+      "label": "电机与驱动",
+      "en": "Motors & Drivers",
+      "group": "physical",
+      "scope": "电机控制、负载驱动、功率开关与执行器。",
+      "aliases": [
+        "驱动电路"
+      ]
+    },
+    "signal": {
+      "label": "信号处理",
+      "en": "Signal Processing",
+      "group": "physical",
+      "scope": "采样、滤波、频域分析与数字信号算法。",
+      "aliases": [
+        "DSP"
+      ]
+    },
+    "rf": {
+      "label": "射频与天线",
+      "en": "RF & Antennas",
+      "group": "physical",
+      "scope": "阻抗匹配、射频前端、馈线与天线。",
+      "aliases": [
+        "RF"
+      ]
+    },
+    "pcb": {
+      "label": "PCB 设计",
+      "en": "PCB Design",
+      "group": "delivery",
+      "scope": "层叠、布局布线、回流和信号完整性。",
+      "aliases": [
+        "印制电路板"
+      ]
+    },
+    "emc": {
+      "label": "EMC 与 ESD",
+      "en": "EMC & ESD",
+      "group": "delivery",
+      "scope": "辐射、传导、抗扰度、瞬态与静电防护。",
+      "aliases": [
+        "电磁兼容",
+        "静电防护"
+      ]
+    },
+    "firmware": {
+      "label": "嵌入式软件",
+      "en": "Firmware",
+      "group": "delivery",
+      "scope": "驱动程序、启动代码、固件升级和外设配置。",
+      "aliases": [
+        "固件"
+      ]
+    },
+    "rtos": {
+      "label": "实时操作系统",
+      "en": "RTOS",
+      "group": "delivery",
+      "scope": "任务调度、同步、实时约束和中断协作。",
+      "aliases": [
+        "实时系统"
+      ]
+    },
+    "test": {
+      "label": "测试与测量",
+      "en": "Test & Measurement",
+      "group": "delivery",
+      "scope": "量测方法、仪器、调试、工装和验证流程。",
+      "aliases": [
+        "仪器仪表"
+      ]
+    },
+    "dfm": {
+      "label": "生产制造",
+      "en": "Manufacturing",
+      "group": "delivery",
+      "scope": "可制造性、装配、焊接、良率与生产测试。",
+      "aliases": [
+        "DFM",
+        "SMT"
+      ]
+    },
+    "edge-ai": {
+      "label": "AI 硬件与边缘计算",
+      "en": "Edge AI",
+      "group": "devices",
+      "scope": "推理硬件、端侧模型部署和算力约束。仅使用 AI 写作时不标。",
+      "aliases": [
+        "TinyML",
+        "端侧推理"
+      ]
+    }
+  },
+  "terms": {
+    "interfaces": {
+      "i2c": {
+        "label": "I²C",
+        "aliases": [
+          "I2C",
+          "IIC"
+        ]
+      },
+      "spi": {
+        "label": "SPI",
+        "aliases": []
+      },
+      "uart": {
+        "label": "UART",
+        "aliases": [
+          "串口"
+        ]
+      },
+      "rs485": {
+        "label": "RS-485",
+        "aliases": [
+          "RS485",
+          "EIA-485"
+        ]
+      },
+      "rs232": {
+        "label": "RS-232",
+        "aliases": [
+          "RS232"
+        ]
+      },
+      "can": {
+        "label": "CAN",
+        "aliases": []
+      },
+      "usb": {
+        "label": "USB",
+        "aliases": []
+      },
+      "usb-c": {
+        "label": "USB Type-C",
+        "aliases": [
+          "USB-C",
+          "Type-C"
+        ]
+      },
+      "ethernet": {
+        "label": "Ethernet",
+        "aliases": [
+          "以太网"
+        ]
+      },
+      "i2s": {
+        "label": "I²S",
+        "aliases": [
+          "I2S"
+        ]
+      },
+      "swd": {
+        "label": "SWD",
+        "aliases": []
+      },
+      "jtag": {
+        "label": "JTAG",
+        "aliases": []
+      },
+      "gpio": {
+        "label": "GPIO",
+        "aliases": []
+      }
+    },
+    "protocols": {
+      "modbus-rtu": {
+        "label": "Modbus RTU",
+        "aliases": []
+      },
+      "modbus-tcp": {
+        "label": "Modbus TCP",
+        "aliases": []
+      },
+      "canopen": {
+        "label": "CANopen",
+        "aliases": []
+      },
+      "mqtt": {
+        "label": "MQTT",
+        "aliases": []
+      },
+      "ble": {
+        "label": "Bluetooth LE",
+        "aliases": [
+          "低功耗蓝牙"
+        ]
+      },
+      "wifi": {
+        "label": "Wi-Fi",
+        "aliases": []
+      },
+      "usb-pd": {
+        "label": "USB PD",
+        "aliases": []
+      },
+      "lorawan": {
+        "label": "LoRaWAN",
+        "aliases": []
+      }
+    },
+    "eda": {
+      "kicad": {
+        "label": "KiCad",
+        "aliases": []
+      },
+      "easyeda": {
+        "label": "嘉立创 EDA",
+        "aliases": [
+          "EasyEDA"
+        ]
+      },
+      "altium": {
+        "label": "Altium Designer",
+        "aliases": []
+      },
+      "ltspice": {
+        "label": "LTspice",
+        "aliases": []
+      },
+      "ngspice": {
+        "label": "ngspice",
+        "aliases": []
+      }
+    },
+    "frameworks": {
+      "esp-idf": {
+        "label": "ESP-IDF",
+        "aliases": []
+      },
+      "arduino": {
+        "label": "Arduino",
+        "aliases": []
+      },
+      "freertos": {
+        "label": "FreeRTOS",
+        "aliases": []
+      },
+      "zephyr": {
+        "label": "Zephyr",
+        "aliases": []
+      },
+      "rt-thread": {
+        "label": "RT-Thread",
+        "aliases": []
+      },
+      "stm32cube": {
+        "label": "STM32Cube",
+        "aliases": []
+      },
+      "micropython": {
+        "label": "MicroPython",
+        "aliases": []
+      }
+    },
+    "vendors": {
+      "espressif": {
+        "label": "Espressif",
+        "aliases": [
+          "乐鑫"
+        ]
+      },
+      "st": {
+        "label": "STMicroelectronics",
+        "aliases": [
+          "意法半导体"
+        ]
+      },
+      "ti": {
+        "label": "Texas Instruments",
+        "aliases": [
+          "德州仪器"
+        ]
+      },
+      "adi": {
+        "label": "Analog Devices",
+        "aliases": [
+          "亚德诺"
+        ]
+      },
+      "nxp": {
+        "label": "NXP",
+        "aliases": [
+          "恩智浦"
+        ]
+      },
+      "microchip": {
+        "label": "Microchip",
+        "aliases": []
+      },
+      "infineon": {
+        "label": "Infineon",
+        "aliases": [
+          "英飞凌"
+        ]
+      }
+    },
+    "languages": {
+      "zh-cn": {
+        "label": "简体中文",
+        "aliases": [
+          "中文"
+        ]
+      },
+      "zh-tw": {
+        "label": "繁體中文",
+        "aliases": []
+      },
+      "en": {
+        "label": "English",
+        "aliases": [
+          "英语",
+          "英文"
+        ]
+      },
+      "ja": {
+        "label": "日本語",
+        "aliases": [
+          "日文"
+        ]
+      },
+      "de": {
+        "label": "Deutsch",
+        "aliases": [
+          "德文"
+        ]
+      }
+    }
+  }
+}

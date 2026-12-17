@@ -1,43 +1,37 @@
-# 架构与发布
+# O8OS 知识库与部署 · V0.5
 
-## v0.4 资源框架 · Git 基线 b88039c
+## 数据流
 
 ```text
-generate.mjs
-  ├─ 生成下载资料，供 src/modules.js 读取
-  └─ public/{divider,lowpass,led}.{json,md,svg} + llms.txt
-         ↓ src/pages + src/components + src/site.css → astro build
-       dist/ → Cloudflare Workers 静态资源 → https://o8os.com/
+local/inbox/ ── 手动清点 ── local/inventory.json （不上站）
+          人工整理、确认出处与公开范围
+content/taxonomy.json                分类与规范词
+content/blocks/**/index.md           电路与可选 schematic.svg
+content/components/*.json            器件类别或具体订货号
+content/sources/*.json               书目及版次
+content/resources/**/*.md            工程、资料和外部工具
+       ↓
+src/terms.js + records.js + catalog.js       校验与归一化
+src/modules.js + resources.js + graph.js     汇总、正反向关联、检索摘要
+       ↓
+src/pages/ + generate.mjs                    HTML、JSON、Markdown、SVG、AI 索引
+       ↓
+dist/ → Cloudflare Workers 静态资源
 ```
 
-本机项目位于 D:\Workspace\O8OS。仓库 [iwb5820/O8OS](https://github.com/iwb5820/O8OS) 使用 SHA-256，生产分支 main。Node 24、npm 锁文件、Astro 静态构建。域名在腾讯云注册，Cloudflare 管理站点接入。生产变更前重新确认控制台设置。
+每个实体独立建档。关联用命名空间和稳定短名解决同名冲突。一次构建建立邻接表，避免每个详情页遍历全库。引用页码属于关系。文献只在被公开记录引用后进入索引。一个模块只在指定已有计算器时显示参数面板。
 
-| 项目 | 当前记录 |
-| --- | --- |
-| 安装 | npm ci |
-| 本地开发 | npm run dev，修改生成器后重启 |
-| 构建 / 预览 | npm run build / npm run preview |
-| Workers 构建 | npm run build |
-| Workers 部署 | npx wrangler deploy --assets=./dist |
-| Wrangler | wrangler.jsonc 中的 o8os、2026-12-10、./dist |
-| 已知可用的模拟部署 | npx wrangler@4.175.0 deploy --assets=./dist --dry-run |
+## 浏览与数据
 
-首页 src/pages/index.astro 和详情页 src/pages/blocks/[id].astro 由 Astro 渲染。开发和构建仅重写 public 下的生成物。不要将仓库根目录作为静态资源目录。docs、examples、templates、specs、scripts 供协作和验证使用，当前构建不发布这些目录。
+- / 是使用引导，/blocks/ 从 /knowledge/search.json 获得可公开摘要，在浏览器组合筛选，每页最多 24 条。详情最多直接显示 12 条关联，更多走 linked 筛选。/resources/ 每类预览 6 条。
+- /knowledge/ 为领域入口。/knowledge/index.json 提供机器字典、节点、关系、器件和文献。/resources/index.json 保留旧字段。/agents/ 提供使用说明。
+- 网址由文件短名派生。src/pages/[...artifact].js 输出静态文件。generate.mjs 现在是格式化函数，构建不再修改 public。tests/legacy/ 是旧版导出回归基准。不得把旧文件复制回 public 与新路由冲突。
+- 数量级验证限内存中 1,000 个合成工程关联。生产站仍为静态构建，检索为浏览器线性筛选。大规模正文检索与分片待真实需求再选型。
 
-## 资源站点的构建边界
+## 环境
 
-- 本地资料流独立运行。local/inbox/ → npm run library:scan → local/inventory.json。生产构建不读取清单、原件或笔记，开发服务排除 local/。升级 Vite 时核对 astro.config.mjs 的默认排除项。
-- 公开路径由 content/resources/**/*.md 的短名决定。src/resources.js 在构建时收集条目与书目。src/catalog.js 使用 Astro 自带的 Zod 校验显式公开的条目，解析引用并生成反向关联。仅被公开条目引用的 content/sources/*.json 字段进入公开索引。
-- 首页说明工作流。电路库 /blocks/ 提供原首页的搜索和已收录组，首页旧锚点按原 ID 跳转。/agents/ 说明复制工况和读取索引的方法。/resources/ 汇总电路及四类资源，预留位置只显示用途和状态。/resources/index.json 中 blocks 为原电路摘要，items 为新增资源，sections 为栏目表。/resources/短名/ 是公开详情。原三个算例和 /llms.txt 保持兼容。
-- 目前只显示站外链接。第三方嵌入、模型上传、在线调用与下载再托管均未启用。详细流程见 [录入指南](LIBRARY.md)。
+项目 D:\Workspace\O8OS，GitHub iwb5820/O8OS，SHA-256，Node 24，Astro。npm ci 安装，npm run dev 开发，npm test 与 npm run check:site 验证，npm run preview 预览。使用 PowerShell 7 运行 ./scripts/check-planning.ps1 检查文档与独立算例。
 
-## 下一次数据迁移顺序（详情路由已经就绪）
+GitHub main 自动触发 Cloudflare Workers，构建 npm run build，部署 npx wrangler deploy --assets=./dist。wrangler.jsonc 保留 o8os、2026-12-10 和 ./dist。腾讯云注册域名，Cloudflare 接入。仅发布 dist。不要把原件或未获许可的文件放在 public、content 或 Git。开发文件访问和监听排除 local/。
 
-1. 先记录现有 11 个公开文件和字段。保留 /、/llms.txt、/divider.*、/lowpass.*、/led.* 的旧链接及 JSON 语义。
-2. 先迁移 divider。计划以 content/blocks/divider/metadata.json 保存结构化事实，以正文和原理图源文件补充说明。构建生成页面、HARDWARE.md 和 JSON，计算器与导出共用同一组参数。示例目录不能直接当作正式库。
-3. 新页面使用 /blocks/divider/，带版本的数据放在独立路径。旧 /divider.json 由适配器输出，不能直接替换为新 Schema。字段冲突时构建失败。
-4. 为旧 URL、默认计算、异常输入、下载、键盘导航与移动布局补测试后再迁移其他模块。保留稳定的 Git 版本作为回退点。生产回退使用经确认的已知良好部署或新建回退提交。
-
-## 排查顺序
-
-克隆失败先检查 Git 连接与对象格式。构建失败查看首条 npm 或 Astro 错误。部署失败检查实际 dist 产物、Worker 名称、兼容日期、资源目录。上线后核实页面内容、JSON 字段和 Markdown 链接，不能只看 HTTP 状态码。
+参阅 [录入规范](TAXONOMY.md)、[管理选型](CMS.md)、[批量收件](LIBRARY.md)。

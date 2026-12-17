@@ -8,10 +8,8 @@ export const sections = {
   calculators: '计算工具',
 }
 
-const text = z.string().trim().min(1)
-const id = text.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, '请用小写英文、数字和短横线命名')
-const list = item => z.array(item).refine(xs => new Set(xs).size === xs.length, '请去除重复项').default([])
-const external = z.union([z.literal(''), text.refine(value => {
+import { dimensions, text, slug as id, list, labels, citation } from './terms.js'
+export const external = z.union([z.literal(''), text.refine(value => {
   if (!/^https:\/\//i.test(value) || !URL.canParse(value)) return false
   const url = new URL(value)
   return url.protocol === 'https:' && !url.username && !url.password
@@ -24,13 +22,13 @@ const entry = z.object({
   summary: text,
   source: external,
   blocks: list(id),
-  tags: list(text),
+  ...dimensions,
   related: list(id),
-  citations: z.array(z.object({ id, locator: text }).strict()).default([]),
+  citations: z.array(citation).default([]),
 }).strict().refine(r => r.source || !['simulation','calculators'].includes(r.section),
   '仿真和计算工具需填写原站 source')
 
-const reference = z.object({
+export const reference = z.object({
   title: text,
   format: text,
   publisher: text.optional(),
@@ -38,7 +36,7 @@ const reference = z.object({
   url: external,
 }).strict()
 
-function read(schema, value, path) {
+export function read(schema, value, path) {
   const result = schema.safeParse(value)
   if (result.success) return result.data
   const issues = result.error.issues.map(i => i.path.join('.') + ' ' + i.message)
@@ -53,6 +51,7 @@ export function buildCatalog(files, sources, modules) {
     const meta = page.frontmatter
     if (path.endsWith('/template.md') || meta?.draft === true || meta?.draft === undefined) continue
     const key = read(id, path.split('/').pop().slice(0, -3), path)
+    if (key==='index') throw new Error('资源短名 index 已保留')
     if (published.has(key)) throw new Error(path + '：条目短名重复 ' + key)
     const { draft, ...data } = read(entry, meta, path)
     for (const block of data.blocks) {
@@ -66,7 +65,7 @@ export function buildCatalog(files, sources, modules) {
     })
     published.set(key, {
       ...data, id:key, href:'/resources/'+key+'/', citations,
-      Content:page.Content,
+      Content:page.Content, body:page.rawContent?.().trim() ?? "",
       keywords:[sections[data.section], key, ...data.tags, ...data.blocks,
         ...data.blocks.map(b=>blocks.get(b)), ...citations.flatMap(c=>
           [c.id,c.title,c.format,c.publisher,c.edition,c.locator])].join(' '),
@@ -84,6 +83,7 @@ export function buildCatalog(files, sources, modules) {
 }
 
 // Explicit public fields keep compiled components and private working data out of the index.
-export function indexEntry({id,href,section,title,summary,source,blocks,tags,citations,related}) {
-  return {id,href,section,title,summary,source,blocks,tags,citations,related}
+export function indexEntry(item) {
+  const {id,href,section,title,summary,source,blocks,citations,related}=item
+  return {id,href,section,title,summary,source,blocks,...labels(item),citations,related}
 }

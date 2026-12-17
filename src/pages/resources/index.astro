@@ -22,6 +22,7 @@ const directory = [
   </div>
   <div class="line heading">
     <h2>按用途浏览</h2>
+    <a class="mono" href="/knowledge/">知识分类 →</a>
     <a class="mono" href="/resources/index.json">资源 JSON ↗</a>
   </div>
   {directory.map((group,i) =>
@@ -33,10 +34,11 @@ const directory = [
         <span class="mono">{group.items.length ? group.items.length+' 项' : '暂未收录'}</span>
       </div>
       {group.items.length > 0 && <div class="directory-items">
-        {group.items.map(item =>
+        {group.items.slice(0,6).map(item =>
           <a href={item.href}><b>{item.title}</b><span>{item.summary}</span><span aria-hidden="true">↗</span></a>
         )}
       </div>}
+      {group.items.length>6 && <a href={'/blocks/?section='+group.id}>查看本组全部 {group.items.length} 项 →</a>}
     </section>
   )}
 </Frame>

@@ -6,8 +6,8 @@
     "check:site": "npm run build && node scripts/check-site.mjs",
     "library:scan": "node scripts/library.mjs",
     "test": "node --test scripts/*.test.mjs",
-    "build": "node generate.mjs && astro build",
-    "dev": "node generate.mjs && astro dev",
+    "build": "astro build",
+    "dev": "astro dev",
     "preview": "astro preview"
   },
   "keywords": [],

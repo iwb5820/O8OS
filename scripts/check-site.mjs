@@ -10,8 +10,21 @@ const library = read('blocks/index.html')
 const home = read('index.html')
 assert.ok(home.includes('href="/blocks/"') && !home.includes('<form'), '首页必须引导访问电路库')
 assert.ok(library.includes('id="search"'), '缺少检索入口')
-for (const item of [...index.blocks,...index.items]) {
-  assert.ok(library.includes('href="'+item.href+'"'), '未收录 '+item.href)
+const search = JSON.parse(read('knowledge/search.json'))
+const graph = JSON.parse(read('knowledge/index.json'))
+const keys = new Set(search.map(item=>item.key))
+const routes = new Set(search.map(item=>item.href))
+assert.equal(keys.size,graph.nodes.length)
+for(const node of graph.nodes){
+  assert.ok(keys.has(node.key),node.key)
+  assert.ok(read(node.href.slice(1)+'index.html').includes('<h1'),node.href)
+}
+for(const edge of graph.edges)assert.ok(keys.has(edge.from)&&keys.has(edge.to),edge.from)
+for(const item of [...index.blocks,...index.items])assert.ok(routes.has(item.href),item.href)
+for(const slug of ['divider','led','lowpass']){
+  const before=JSON.parse(readFileSync('tests/legacy/'+slug+'.json','utf8'))
+  const after=JSON.parse(read(slug+'.json'))
+  for(const [key,value] of Object.entries(before))assert.deepEqual(after[key],value,slug+' '+key)
 }
 for(const block of index.blocks){
   const data = JSON.parse(read(block.data.slice(1)))

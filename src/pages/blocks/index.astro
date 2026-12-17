@@ -1,123 +1,70 @@
 ---
 import Frame from '../../layouts/Frame.astro'
-import { modules } from '../../modules.js'
-import { groups as allGroups, resources } from '../../resources.js'
-const groups = allGroups.filter(g=>g.items.length)
-const tabs = [
-  {id:'all',title:'全部',count:modules.length+resources.length},
-  {id:'circuits',title:'基础电路',count:modules.length},
-  ...groups.map(g=>({id:g.id,title:g.title,count:g.items.length}))
-]
+import { graph,sectionTitles,components } from '../../resources.js'
+import { taxonomy,termName } from '../../terms.js'
+const all=graph.results
+const pageSize=24
+const parts=new Map(components.map(item=>[item.id,item.name]))
+const facets=Object.entries({section:'内容类型',...taxonomy.labels}).map(([key,label])=>{
+  const ids=new Set(all.flatMap(item=>item[key]??[]))
+  const options=[...ids].map(value=>({
+    value,title:key==='section'?sectionTitles[value]:key==='components'?parts.get(value):termName(key,value)
+  }))
+  return {key,label,options}
+}).filter(f=>f.options.length)
 ---
-<Frame title="电路库" description="按名称、用途和出处检索电路与资料，核对接线、计算和使用条件。">
+<Frame title="电路库" description="按用途、技术领域、接口、器件与出处查找电路和参考工程。">
   <div class="lead">
     <div class="mono">01　/　CIRCUIT LIBRARY</div>
     <h1>电路库</h1>
-    <p>按名称、用途或出处查找。用空格组合关键词，例如「RC 截止频率」。</p>
+    <p>按名称、用途或出处查找，用空格组合关键词。也可以<a href="/knowledge/">从技术领域开始 ↗</a></p>
     <label class="search">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
       <input id="search" aria-label="搜索电路与资源" type="search" placeholder="搜索电路、用途、型号或资料"/>
     </label>
+    <div class="facets" hidden>
+      {facets.map(f=>
+        <select data-key={f.key} aria-label={f.label}>
+          <option value="">{f.label} · 全部</option>
+          {f.options.map(opt=><option value={opt.value}>{opt.title}</option>)}
+        </select>
+      )}
+      <button id="clear" hidden>清除筛选</button>
+    </div>
+    <p id="relation" hidden></p>
+    <p id="failure" role="alert" hidden>检索索引未载入。请刷新，或前往<a href="/resources/">资源目录</a>。</p>
   </div>
-  <section id="library">
-    {groups.length>0 && <div class="filters" role="group" aria-label="筛选栏目" hidden>
-      {tabs.map(t=><button data-section={t.id} aria-pressed={t.id==='all'?'true':'false'}>{t.title} <small>{t.count}</small></button>)}
-    </div>}
-    <div class="line heading"><h2 id="circuits">{groups.length?'电路与资源':'基础电路'}</h2><span class="mono" id="count" aria-live="polite">{tabs[0].count} 项</span></div>
-    <section id="basic" data-group="circuits">
-      {groups.length>0 && <h2 class="heading">基础电路</h2>}
-      {modules.map((m,i)=>
-        <a id={m.id} class="row circuit-item" href={'/blocks/'+m.id+'/'} data-name={[m.id,m.category,'基础电路',m.note,m.wiring,m.method,m.limit,m.formula,...m.inputs].join(' ')}>
-          <span class="mono">{String(i+1).padStart(2,'0')}</span>
-          <div><b>{m.name}</b><div class="mono" lang="en">{m.en}</div></div>
-          <span class="purpose">{m.intro}</span>
-          <span class="status">草稿 · 未实测</span><span aria-hidden="true">↗</span>
+  <section id="library" data-size={pageSize} data-titles={JSON.stringify(sectionTitles)}>
+    <div class="line heading" id="circuits"><h2 id="basic">电路与资料</h2><span class="mono" id="count" aria-live="polite">{all.length} 项</span></div>
+    <div id="results">
+      {all.slice(0,pageSize).map(item=>
+        <a class="row" href={item.href} id={item.section==='circuits'?item.key.split(':')[1]:undefined}>
+          <small>{sectionTitles[item.section]}</small><b>{item.title}</b><span>{item.summary}</span><small>{item.section==='circuits'?'草稿 · 未实测':''}</small><span aria-hidden="true">↗</span>
         </a>
       )}
-    </section>
-    {groups.map(g => <section id={g.id} data-group={g.id}>
-      <h2 class="heading">{g.title}</h2>
-      {g.items.map(r => <a class="row resource-row" href={r.href} data-name={r.keywords}>
-        <b>{r.title}</b><span>{r.summary}</span><span aria-hidden="true">↗</span>
-      </a>)}
-    </section>)}
-    <p hidden id="empty">没有匹配项，试试更短的关键词或其他栏目。 <button>清除筛选</button></p>
+    </div>
+    <p id="empty" hidden>没有匹配项。请更换关键词或清除筛选。</p>
+    <div class="pager" hidden><button id="prev">上一页</button><span class="mono" id="page"></span><button id="next">下一页</button></div>
   </section>
 </Frame>
 <style>
-  .search{max-width:680px}
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-  .filters small{margin-left:5px}
-  .circuit-item{grid-template-columns:44px 1fr 2fr auto 24px;padding:21px 0}
-  .purpose{color:var(--muted);font-size:15px}
-  .circuit-item:hover b,.resource-row:hover b{color:var(--signal)}
-  @media(max-width:760px){
-    .circuit-item{grid-template-columns:22px 1fr auto 14px;gap:8px}
-    .purpose{grid-area:2/2/3/5;font-size:14px}
-    .circuit-item .status{font-size:11px}
-  }
+ .lead a{color:var(--signal)}
+ .search{max-width:680px}
+ .facets,.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+ .pager{justify-content:center}
+ select{font:14px system-ui;color:var(--muted);border:1px solid #b9bec8;background:white;border-radius:5px;padding:10px 14px;min-height:44px;max-width:min(100%,240px)}
+ select.active{border-color:var(--signal);color:var(--signal)}
+ #clear{font-size:14px;border:none;color:var(--signal)}
+ #results :global(.row){grid-template-columns:90px 1fr 2fr 105px 20px;padding:18px 0;overflow-wrap:anywhere}
+ #results :global(small),#results :global(span){font-size:14px;color:var(--muted)}
+ #results :global(.row:hover b){color:var(--signal)}
+ @media(max-width:760px){
+  #results :global(.row){grid-template-columns:1fr auto 18px;gap:6px 10px}
+  #results :global(b){grid-area:2/1/3/4}
+  #results :global(span:first-of-type){grid-area:3/1/4/4}
+  select{max-width:100%;flex:1 1 134px}
+ }
 </style>
-<script is:inline>
-  const find = s => document.querySelector(s)
-  const search = find('#search')
-  const buttons = [...document.querySelectorAll('[data-section]')]
-  const normalize = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ')
-  const rows = [...document.querySelectorAll('#library .row')].map(el=>({
-    el, group:el.closest('[data-group]').dataset.group,
-    text:normalize(el.textContent+' '+el.dataset.name)
-  }))
-  let section = 'all'
-  if(find('.filters')) find('.filters').hidden=false
-  function filter(sync=true) {
-    const terms=normalize(search.value.trim()).split(' ')
-    const counts=new Map()
-    let total=0, visible=0
-    for (const row of rows) {
-      const match=terms.every(term=>row.text.includes(term))
-      if(match){
-        total++
-        counts.set(row.group,(counts.get(row.group)||0)+1)
-      }
-      row.el.hidden=!match || (section!=='all' && row.group!==section)
-      if(!row.el.hidden) visible++
-    }
-    for(const btn of buttons){
-      const key=btn.dataset.section
-      btn.setAttribute('aria-pressed',String(key===section))
-      btn.querySelector('small').textContent=key==='all'?total:counts.get(key)||0
-    }
-    for(const group of document.querySelectorAll('[data-group]')){
-      group.hidden=!group.querySelector('.row:not([hidden])')
-    }
-    find('#count').textContent=visible+' 项'
-    find('#empty').hidden=visible!==0
-    if(sync && location.protocol.startsWith('http')){
-      const url=new URL(location.href)
-      for (const [key,value] of [['q',search.value.trim()],['section',section==='all'?'':section]]) {
-        if(value) url.searchParams.set(key,value)
-        else url.searchParams.delete(key)
-      }
-      url.hash=''
-      if(url.href!==location.href) history.replaceState(history.state,'',url)
-    }
-  }
-  function restore(){
-    const params=new URLSearchParams(location.search)
-    search.value=params.get('q')||''
-    section=buttons.some(b=>b.dataset.section===params.get('section'))?params.get('section'):'all'
-    filter(false)
-    if(location.hash==='#search')search.focus()
-  }
-  buttons.forEach(btn=>btn.onclick=()=>{section=btn.dataset.section;filter()})
-  search.oninput=e=>{if(!e.isComposing)filter()}
-  search.oncompositionend=()=>filter()
-  search.onkeydown=e=>{
-    if(e.isComposing)return
-    if(e.key==='Enter')find('.row:not([hidden])')?.focus()
-    if(e.key==='Escape'){search.value='';filter()}
-  }
-  find('#empty button').onclick=()=>{section='all';search.value='';filter();search.focus()}
-  window.addEventListener('pageshow',restore)
-  window.addEventListener('popstate',restore)
-  restore()
+<script>
+  import '../../library.js'
 </script>
