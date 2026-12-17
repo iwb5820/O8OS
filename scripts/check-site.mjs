@@ -1,0 +1,40 @@
+import { readFileSync, readdirSync, statSync } from 'node:fs'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+
+const dist = path.resolve('dist')
+const read = file => readFileSync(path.join(dist,file),'utf8')
+const pages = readdirSync(dist,{recursive:true}).filter(f=>f.endsWith('.html'))
+const index = JSON.parse(read('resources/index.json'))
+const library = read('blocks/index.html')
+const home = read('index.html')
+assert.ok(home.includes('href="/blocks/"') && !home.includes('<form'), '首页必须引导访问电路库')
+assert.ok(library.includes('id="search"'), '缺少检索入口')
+for (const item of [...index.blocks,...index.items]) {
+  assert.ok(library.includes('href="'+item.href+'"'), '未收录 '+item.href)
+}
+for(const block of index.blocks){
+  const data = JSON.parse(read(block.data.slice(1)))
+  assert.equal(data.id,block.id)
+  assert.equal(data.status,block.status)
+  assert.ok(read('llms.txt').includes('/'+block.id+'.md'))
+}
+const root = 'https://o8os.com'
+let checked = 0
+for(const file of pages){
+  const base = new URL('/'+file.replaceAll('\\','/'),root)
+  for(const [,href] of read(file).matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)){
+    const url = new URL(href,base)
+    if(url.origin!==root) continue
+    const name = decodeURIComponent(url.pathname.slice(1))
+    const target = path.resolve(dist,name)
+    assert.ok(target.startsWith(dist+path.sep)||target===dist,'路径越界')
+    const dest = statSync(target).isDirectory()?path.join(name,'index.html'):name
+    assert.ok(statSync(path.join(dist,dest)).isFile(),file+' → '+href)
+    if(url.hash && dest.endsWith('.html')){
+      assert.ok(read(dest).includes('id="'+decodeURIComponent(url.hash.slice(1))+'"'),file+' → '+href)
+    }
+    checked++
+  }
+}
+console.log('OK · '+pages.length+' 页 · '+checked+' 个内部链接 · '+index.blocks.length+' 个模块')

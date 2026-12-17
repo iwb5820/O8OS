@@ -57,3 +57,7 @@
 - src/pages/index.astro + src/home.css 构成首屏、使用路径和问题入口；src/components/Chip.astro 提供可暂停动效，遵循减少动态偏好。
 - /blocks/ 接管搜索与目录，/#library 等旧锚点重定向。/agents/ 提供 AI 使用指南。Frame.astro 维护全站导航。首页不再承担筛选与计算。
 - 本地构建 7 页。Chrome 检查 35 组页面宽度、内链、键盘过滤、动画播放暂停与位移、原有算例。没有推送 GitHub 或更改线上配置。下次扩展仍按用户提供的真实资料进行。
+
+## 首页发布后的下一轮
+
+用户已推送 8bb59d7，开始工作时 main 与 origin/main 跟踪记录一致。保留首页。电路库增加用途摘要、条件搜索、非空栏目筛选和 q / section 链接，新增 npm run check:site。隔离样本与 320、360、768、1440 宽度测试通过。近期计划见 ROADMAP.md，优先解决无需计算器的资料录入。未接入新工具或新增公开资料。
