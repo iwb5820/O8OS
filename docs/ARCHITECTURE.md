@@ -1,12 +1,12 @@
 # 架构与发布
 
-## 运行中的 v0.1
+## 本地 v0.3 · 线上基线 v0.1
 
 ```text
 generate.mjs
-  ├─ src/pages/index.astro
+  ├─ 生成下载资料，供 src/modules.js 读取
   └─ public/{divider,lowpass,led}.{json,md,svg} + llms.txt
-         ↓ astro build
+         ↓ src/pages + src/components + src/site.css → astro build
        dist/ → Cloudflare Workers 静态资源 → https://o8os.com/
 ```
 
@@ -22,9 +22,9 @@ generate.mjs
 | Wrangler | wrangler.jsonc 中的 o8os、2026-12-10、./dist |
 | 已知可用的模拟部署 | npx wrangler@4.175.0 deploy --assets=./dist --dry-run |
 
-本地开发命令和构建都会写入已跟踪的生成物。不要将仓库根目录作为静态资源目录。docs、examples、templates、specs、scripts 供协作和验证使用，当前构建不发布这些目录。
+首页 src/pages/index.astro 和详情页 src/pages/blocks/[id].astro 由 Astro 渲染。开发和构建仅重写 public 下的生成物。不要将仓库根目录作为静态资源目录。docs、examples、templates、specs、scripts 供协作和验证使用，当前构建不发布这些目录。
 
-## 下一次迁移顺序
+## 下一次数据迁移顺序（详情路由已经就绪）
 
 1. 先记录现有 11 个公开文件和字段。保留 /、/llms.txt、/divider.*、/lowpass.*、/led.* 的旧链接及 JSON 语义。
 2. 先迁移 divider。计划以 content/blocks/divider/metadata.json 保存结构化事实，以正文和原理图源文件补充说明。构建生成页面、HARDWARE.md 和 JSON，计算器与导出共用同一组参数。示例目录不能直接当作正式库。

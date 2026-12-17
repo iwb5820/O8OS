@@ -1,10 +1,65 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O8OS · 电路模块库</title><style is:global>
-*{box-sizing:border-box}body{margin:auto;width:min(1120px,90%);background:#f6f7f2;color:#122e29;font:16px system-ui}nav,footer,label{display:flex;align-items:center;gap:22px}nav{padding:22px 0;border-bottom:1px solid #ccd6cf}b{font:bold 30px monospace;letter-spacing:-2px;margin-right:auto}a{color:inherit;text-decoration:none;font-size:14px}a:hover,summary{color:#00755b}header{padding:64px 0 38px}small,code,output{font:14px monospace;color:#00755b}h1{font-size:clamp(36px,5vw,62px);letter-spacing:-2px;margin:14px 0}p{color:#52635d;line-height:1.8;font-size:15px}input{padding:13px;border:1px solid #bacac2;border-radius:7px;font:inherit;width:100%}#q{max-width:520px;margin-top:12px;padding:16px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:20px;align-items:start;margin:18px 0 60px}article{background:white;border:1px solid #dae1dc;border-radius:14px;overflow:hidden}.grid{background:radial-gradient(#366057 1px,transparent 1px) 0 0/16px 16px,#0c322d;color:#92ffd1;padding:16px}section{padding:24px}h2{margin:10px 0}section p{min-height:110px}summary{cursor:pointer;font-weight:bold}footer{border-top:1px solid #dee6df;padding-top:18px;margin-top:22px}label{justify-content:space-between;margin:8px 0}label input{width:50%;padding:6px}code,output{display:block;margin:18px 0}output{font-size:22px}
-</style><nav><b>O8OS</b><a href="#library">电路模块</a><a href="/llms.txt">AI 索引 ↗</a></nav><header><small>O8OS　/　CIRCUIT LIBRARY</small><h1>电路模块库</h1><p>查看原理图，调整参数，下载工程师和 AI 都能读取的设计资料。</p><input id="q" type="search" placeholder="搜索模块，例如 RC、分压、LED" aria-label="搜索模块"></header><small id="library">基础电路　/　设计草稿 · 均未实测</small><main><article id="divider"><div class="grid"><svg viewBox="0 0 340 155" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 48H95l5 -9 10 18 10 -18 10 18 10 -18 10 18 5 -9H305"/><circle cx="224" cy="48" r="3" fill="currentColor"/><path d="M224 48V72 l-8 4 16 8 -16 8 16 8 -8 4V120 M209 120H239 M214 126H234 M220 132H228"/><circle cx="28" cy="48" r="4"/><circle cx="309" cy="48" r="4"/><g stroke="none" fill="currentColor" font-family="monospace" font-size="13"><text x="16" y="73">VIN</text><text x="110" y="25">R1</text><text x="285" y="73">OUT</text><text x="245" y="95">R2</text></g></svg></div><section><small>01　/　电平转换</small><h2>电阻分压</h2><p>空载时，输出电压由两只电阻的比例决定。接入负载后，需将负载电阻与 R2 并联再计算。</p><details><summary>参数计算　＋</summary><code>Vout = Vin × R2 / (R1 + R2)</code><label>Vin (V)<input type="number" step="any" value="5"></label><label>R1 (kΩ)<input type="number" step="any" value="10"></label><label>R2 (kΩ)<input type="number" step="any" value="20"></label><output data-unit="V"></output></details><footer><a href="/divider.md" download>Markdown ↓</a><a href="/divider.json">JSON ↗</a><a href="/divider.svg" download>SVG ↓</a></footer></section></article><article id="lowpass"><div class="grid"><svg viewBox="0 0 340 155" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 48H95l5 -9 10 18 10 -18 10 18 10 -18 10 18 5 -9H305"/><circle cx="224" cy="48" r="3" fill="currentColor"/><path d="M224 48V72 M207 72H241 M207 81H241 M224 81V120 M209 120H239 M214 126H234 M220 132H228"/><circle cx="28" cy="48" r="4"/><circle cx="309" cy="48" r="4"/><g stroke="none" fill="currentColor" font-family="monospace" font-size="13"><text x="16" y="73">VIN</text><text x="110" y="25">R</text><text x="285" y="73">OUT</text><text x="245" y="95">C</text></g></svg></div><section><small>02　/　信号调理</small><h2>RC 低通滤波</h2><p>串联电阻与对地电容组成一阶低通。假设信号源内阻为零，输出端负载阻抗足够高。截止频率处幅值约为通带的 70.7%。</p><details><summary>参数计算　＋</summary><code>fc = 1 / (2πRC)</code><label>R (kΩ)<input type="number" step="any" value="10"></label><label>C (nF)<input type="number" step="any" value="100"></label><output data-unit="Hz"></output></details><footer><a href="/lowpass.md" download>Markdown ↓</a><a href="/lowpass.json">JSON ↗</a><a href="/lowpass.svg" download>SVG ↓</a></footer></section></article><article id="led"><div class="grid"><svg viewBox="0 0 340 155" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 48H95l5 -9 10 18 10 -18 10 18 10 -18 10 18 5 -9H209"/><path d="M209 35L231 48 209 61Z M231 35V61 M231 48H304 M226 30l15 -15h-7m7 0v7 M241 35l15 -15h-7m7 0v7"/><circle cx="28" cy="48" r="4"/><circle cx="309" cy="48" r="4"/><g stroke="none" fill="currentColor" font-family="monospace" font-size="13"><text x="16" y="73">VIN</text><text x="110" y="25">R</text><text x="285" y="73">GND</text><text x="245" y="95">LED</text></g></svg></div><section><small>03　/　指示电路</small><h2>LED 限流</h2><p>按给定正向压降估算串联电阻。选型时检查供电上限、最低正向压降和电阻功耗。</p><details><summary>参数计算　＋</summary><code>R = (Vin − Vf) / I</code><label>Vin (V)<input type="number" step="any" value="3.3"></label><label>Vf (V)<input type="number" step="any" value="2"></label><label>I (mA)<input type="number" step="any" value="5"></label><output data-unit="Ω"></output></details><footer><a href="/led.md" download>Markdown ↓</a><a href="/led.json">JSON ↗</a><a href="/led.svg" download>SVG ↓</a></footer></section></article></main><p id="empty" hidden>未找到匹配的模块，请换个关键词。</p><script is:inline>
-const cards=[...document.querySelectorAll('article')]
-q.oninput=()=>{for(const el of cards)el.hidden=!(el.id+el.textContent).toLowerCase().includes(q.value.trim().toLowerCase());document.querySelector('#empty').hidden=cards.some(x=>!x.hidden)}
-cards.forEach((el,i)=>{
-const out=el.querySelector('output')
-el.oninput=()=>{const v=[...el.querySelectorAll('input')].map(x=>x.valueAsNumber),[a,b,c]=v,r=[a*c/(b+c),1e6/(2*Math.PI*a*b),1000*(a-b)/c][i];out.value=v.every(x=>x>0)&&r>0&&isFinite(r)?Number(r.toPrecision(5))+' '+out.dataset.unit:'请输入正数，LED 需 Vin > Vf'}
-el.oninput()})
-</script></html>
+---
+import Frame from '../layouts/Frame.astro'
+import Divider from '../components/Divider.astro'
+import {modules} from '../modules.js'
+---
+<Frame title="电路模块库" description="查看电路接线、计算参数，下载 Markdown、JSON 和原理图。" home>
+  <div class="hero">
+    <div>
+      <div class="mono">01　/　CIRCUIT LIBRARY</div>
+      <h1>电路模块库</h1>
+      <p>查看原理图，调整参数，核对电路的适用条件。</p>
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
+        <input aria-label="搜索电路" type="search" placeholder="搜索模块，如分压、RC、LED"/>
+      </label>
+    </div>
+    <figure>
+      <div class="paper">
+        <div class="line mono"><a href="/blocks/divider/">电阻分压 / 计算示例 ↗</a><span>BLK–0001</span></div>
+        <Divider sample/>
+      </div>
+      <div class="line read">
+        <div>
+          <button aria-pressed="true" data-load="0">空载</button>
+          <button aria-pressed="false" data-load="20">接入 20 kΩ</button>
+        </div>
+        <output aria-live="polite">3.333 V</output>
+      </div>
+    </figure>
+  </div>
+  <section id="library">
+    <div class="line heading"><h2>基础电路</h2><span class="mono" id="count" aria-live="polite">{modules.length} 项</span></div>
+    {modules.map((m,i)=>
+      <a id={m.id} class="row" href={'/blocks/'+m.id+'/'} data-name={m.id}>
+        <span class="mono">0{i+1}</span><b>{m.name}</b><span class="mono en" lang="en">{m.en}</span>
+        <span class="status">草稿 · 未实测</span><span aria-hidden="true">↗</span>
+      </a>
+    )}
+    <p hidden id="empty">没有匹配的模块。<button>清除搜索</button></p>
+  </section>
+</Frame>
+<script is:inline>
+  const find = s => document.querySelector(s)
+  const options = document.querySelectorAll('[data-load]')
+  for (const button of options) button.onclick = () => {
+    for (const other of options) other.setAttribute('aria-pressed', String(button === other))
+    const load = Number(button.dataset.load)
+    find('#load').setAttribute('visibility', load ? 'visible' : 'hidden')
+    find('output').textContent = (5 / (1 + 10/20 + (load ? 10/load : 0))).toFixed(3) + ' V'
+  }
+  const search = find('input')
+  function filter() {
+    const q = search.value.trim().toLowerCase()
+    let count = 0
+    for (const row of document.querySelectorAll('.row')) {
+      row.hidden = !(row.textContent + row.dataset.name).toLowerCase().includes(q)
+      if (!row.hidden) count++
+    }
+    find('#count').textContent = count + ' 项'
+    find('#empty').hidden = count !== 0
+  }
+  search.oninput = filter
+  window.addEventListener('pageshow',filter)
+  find('#empty button').onclick = () => { search.value = ''; filter(); search.focus() }
+</script>

@@ -1,0 +1,21 @@
+---
+const {sample=false} = Astro.props
+---
+<svg class="diagram" viewBox="0 0 440 185" role="img" aria-label="输入经 R1 接输出，输出经 R2 接地。外接负载 RL 与 R2 并联。">
+  <g stroke="currentColor" fill="none" stroke-width="2.3">
+    <path d="M33 65H88m68 0H398M221 65V89m0 44v20m-20 0h40m-33 7h26m-18 7h10"/>
+    <rect x="88" y="56" width="68" height="18"/>
+    <rect x="212" y="89" width="18" height="44"/>
+    <circle cx="28" cy="65" r="5"/><circle cx="403" cy="65" r="5"/>
+    <circle cx="221" cy="65" r="4" fill="currentColor"/>
+  </g>
+  <text x="10" y="43">{sample?'5 V':'Vin'}</text>
+  <text x="122" y="43" text-anchor="middle">{sample?'R1 10 kΩ':'R1'}</text>
+  <text x="377" y="43">Vout</text>
+  <text x="197" y="116" text-anchor="end">{sample?'R2 20 kΩ':'R2'}</text>
+  <g id="load" visibility="hidden">
+    <circle cx="300" cy="65" r="4" fill="currentColor"/>
+    <path d="M300 65V89h-9v44h18V89h-9m0 44v20h-79" stroke="currentColor" fill="none" stroke-width="2.3"/>
+    <text x="318" y="116">{sample?'RL 20 kΩ':'RL'}</text>
+  </g>
+</svg>

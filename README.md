@@ -2,7 +2,7 @@
 
 [线上网站](https://o8os.com/) · [项目记忆](docs/PROJECT_MEMORY.md) · [路线图](docs/ROADMAP.md) · [协作入口](AGENTS.md)
 
-当前站点收录电阻分压、RC 低通与 LED 限流三个未实测的示例，提供计算、图纸和 Markdown / JSON 下载。仓库另含 v0.2 规划与离线样例。
+当前站点收录电阻分压、RC 低通与 LED 限流三个未实测的示例，提供计算、图纸和 Markdown / JSON 下载。本地 v0.3 采用 A 极简文档风格，提供 /blocks/divider/、/blocks/lowpass/、/blocks/led/ 三个详情页。
 
 ## 从这里开始
 
@@ -13,7 +13,7 @@
 | 编写第一份模块 | [硬件规范](specs/HARDWARE.md) · [样例](examples/divider/HARDWARE.md) · [模板](templates/block/HARDWARE.md) |
 | 本地开发或发布 | [架构](docs/ARCHITECTURE.md) · [贡献流程](CONTRIBUTING.md) |
 
-Node 24 环境首次安装运行 `npm ci`。开发使用 `npm run dev`。构建使用 `npm run build`，再执行 `npm run preview`。生成器会重写首页与公开模块文件，请先核对 Git 状态。
+Node 24 环境首次安装运行 `npm ci`。开发使用 `npm run dev`。构建使用 `npm run build`，再执行 `npm run preview`。生成器会重写公开模块文件，首页与详情页在 src/pages 维护，请先核对 Git 状态。
 
 Cloudflare Workers 从 GitHub main 自动部署 dist。离线规划与样例不进入 dist。PowerShell 7 中使用 `./scripts/check-planning.ps1` 检查规划资料和分压算例。
 

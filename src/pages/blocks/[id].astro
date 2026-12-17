@@ -1,0 +1,104 @@
+---
+import Frame from '../../layouts/Frame.astro'
+import Divider from '../../components/Divider.astro'
+import { modules } from '../../modules.js'
+
+export function getStaticPaths(){
+  return modules.map(m => ({params:{id:m.id},props:{m}}))
+}
+const {m} = Astro.props
+const divider = m.id === 'divider'
+---
+<Frame title={m.name} description={m.intro}>
+  <div class="lead">
+    <div class="mono"><a href="/#library">电路模块库</a>　/　{m.category}</div>
+    <h1>{m.name}</h1>
+    <div class="mono">{m.en}　/　v0.1.0　/　草稿 · 未实测</div>
+  </div>
+  <div class="detail">
+    <article>
+      <figure class="paper">
+        <div class="line mono"><span>01　/　接线示意</span><a href={m.diagram} target="_blank" rel="noopener">原图 ↗</a></div>
+        {divider ? <Divider/> : <img src={m.diagram} alt={m.wiring}/>}
+      </figure>
+      <p id="wiring">{m.wiring}</p>
+      <h2>适用条件</h2>
+      <p id="limit">{m.limit}</p>
+    </article>
+    <form data-id={m.id} data-unit={m.unit} data-label={m.label} data-title={m.name}>
+      <div class="line heading"><h2>参数计算</h2><button type="reset">重置</button></div>
+      {m.inputs.map((s,i)=><label>{s}<input name={'param'+i} type="number" step="any" min="0" required value={m.defaults[i]}/></label>)}
+      {divider && <>
+        <label class="check"><input type="checkbox" id="loaded"/>接入负载</label>
+        <label id="rl" hidden>RL (kΩ)<input type="number" name="rl" step="any" value="20" min="0" disabled/></label>
+      </>}
+      <div class="line result"><span>{m.label}</span><output aria-live="polite"></output></div>
+      <button id="copy" type="button">复制给 AI</button>
+      <p id="feedback" role="status"></p>
+      <textarea hidden aria-label="手动复制计算摘要" readonly rows="8"></textarea>
+    </form>
+    <section class="notes">
+      <h2>计算依据</h2>
+      <code>{m.formula}{divider?'（空载）':''}</code>
+      <p id="method">{m.method}</p>
+      <h2>原始资料</h2>
+      <p>下载文件保留默认示例。复制给 AI 可带上当前参数与限制。</p>
+      <div class="downloads">{['Markdown','JSON','SVG'].map((name,i)=>
+        <a download href={'/'+m.id+'.'+['md','json','svg'][i]}>{name} ↓</a>)}</div>
+    </section>
+  </div>
+</Frame>
+<script is:inline>
+  const $ = selector => document.querySelector(selector)
+  const form = $('form')
+  const {id,unit,label,title} = form.dataset
+  const load = $('#loaded')
+  const text = selector => $(selector).textContent.trim()
+  const inputs = [...form.querySelectorAll('input[type="number"]')]
+  function update(){
+    if (load) {
+      $('#rl').hidden = !load.checked
+      $('#rl input').disabled = !load.checked
+      $('#load').setAttribute('visibility',load.checked?'visible':'hidden')
+    }
+    $('#feedback').textContent = ''
+    $('textarea').hidden = true
+    $('textarea').value = ''
+    const values = inputs.filter(x=>!x.disabled).map(x=>x.valueAsNumber)
+    const [a,b,c,r] = values
+    let error = values.every(x=>x>0 && Number.isFinite(x)) ? '' : '请填写大于零的数值'
+    if (!error && id==='led' && a<=b) error = 'Vin 需大于 Vf'
+    const value = id==='divider' ? a/(1+b/c+(r?b/r:0))
+      : id==='lowpass' ? 1e6/(2*Math.PI*a*b) : (a-b)*1000/c
+    if (!error && (!Number.isFinite(value)||value<=0)) error = '结果超出计算范围'
+    $('output').value = error || Number(value.toPrecision(6)) + ' ' + unit
+    $('#copy').disabled = !!error
+  }
+  form.oninput = update
+  form.onreset = () => setTimeout(update,0)
+  form.onsubmit = event => event.preventDefault()
+  window.addEventListener('pageshow',update)
+  update()
+  $('#copy').onclick = async () => {
+    const summary = [
+      '# '+title+' · O8OS / '+id+' · v0.1.0 · 草稿，未实测',
+      'https://o8os.com/blocks/'+id+'/',
+      text('#wiring'),
+      '当前输入（用户算例）',
+      ...inputs.filter(x=>!x.disabled).map(x=>x.parentNode.textContent.trim()+' = '+x.value),
+      load && !load.checked ? 'RL 空载' : '',
+      text('code'),text('#method'),
+      '理论计算值 '+label+' = '+$('output').value,
+      '适用条件：'+text('#limit')
+    ].filter(Boolean).join('\n')
+    try {
+      await navigator.clipboard.writeText(summary)
+      $('#feedback').textContent='已复制参数、计算结果和限制。'
+    } catch {
+      $('textarea').value=summary
+      $('textarea').hidden=false
+      $('textarea').select()
+      $('#feedback').textContent='请手动复制下方文字。'
+    }
+  }
+</script>

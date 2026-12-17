@@ -7,18 +7,18 @@
 - 用户指定 D:\Workspace\O8OS 为本地操作目录，仓库 iwb5820/O8OS。优先使用中文沟通，围绕 AI、硬件、嵌入式和电路设计积累资料。
 - 网站 [o8os.com](https://o8os.com/) 和 www 已在此前会话验证。GitHub main 自动触发 Cloudflare Workers 静态部署。已知基线 55f88b4。Node 24，Astro，详情见 [架构](ARCHITECTURE.md)。
 - 远端使用 SHA-256，本地已迁移成功。此前直连不稳定，项目在本机使用代理。遇到网络问题先区分连通性、读取和推送，避免记录个人网络配置。
-- 线上 v0.1 为三个草稿算例，已有 /llms.txt 和模块的 Markdown、JSON、SVG。没有实测、电路工程下载、MCP 或正式 API。首页及资源由 generate.mjs 生成。
+- 线上 v0.1 为三个草稿算例，已有 /llms.txt 和模块的 Markdown、JSON、SVG。没有实测、电路工程下载、MCP 或正式 API。线上基线的首页及资源由 generate.mjs 生成。本地变更见下。
 
 ## 2026-12-17 规划轮
 
 用户要求先创建目录、依次形成规划和记忆。新增 docs、specs、templates、examples、scripts 和根目录协作文件，纠正了 README 中的托管方式。初始资料只用于本地开发，未发布。后续从 [路线图](ROADMAP.md) 继续。
 
-建议先做可复算的模块库，用分压作为端到端样例。品牌提案为 Open Hardware Intelligence，建议 B 工业仪器视觉配文档排版。HARDWARE.md 是内部草案，首个 Schema 只支持未实测资料。以上为工作提案。
+建议先做可复算的模块库，用分压作为端到端样例。品牌提案为 Open Hardware Intelligence，原 B 视觉提案已由用户选定的 A 替代。HARDWARE.md 是内部草案，首个 Schema 只支持未实测资料。以上为工作提案。
 
 ## 待定和下一步
 
-1. 在浏览器打开 [本地比较页](design/compare.html)。同一内容比较 A/B/C，收集用户选择后修订 DESIGN.md。品牌英文名、字标、颜色、开放许可、双语节奏尚未定稿。
-2. 做分压详情与旧格式兼容测试。示例不直接替换生产 JSON，分压加载与单位换算见 [算例](../examples/divider/HARDWARE.md)。
+1. 视觉方向已定为 A。品牌英文名、开放许可、双语节奏另行确认。
+2. 复核本地详情与旧格式兼容，下一步统一算例、Schema 和导出来源。示例不直接替换生产 JSON，分压加载与单位换算见 [算例](../examples/divider/HARDWARE.md)。
 3. 发布前复核历史 npm 提示和默认 workers.dev 地址的隐私设置。未经核实不声称已处理。
 4. 下一次重要工作结束后记录决定、原因、测试和遗留事项。保留最近状态，将长篇历史交给 Git。
 
@@ -27,3 +27,10 @@
 - PowerShell 7 运行 scripts/check-planning.ps1 通过，检查 20 份 Markdown 的本地文件链接、样例 Schema、空载 3.333333 V 和接入 20 kΩ 后的 2.500000 V。
 - 离线比较页经 Chrome 的 360、768、1440 px 宽度测试，三个主题切换无页面横向溢出；读数切换、RC 筛选、空结果和清除筛选均通过。尚待人眼评审和无障碍复核。
 - 本次只新增本地规划、示例和检查工具并更新 README。未更改生产代码、依赖、DNS 或自动部署配置，未推送。
+
+## 2026-12-17 用户确定 A 极简文档
+
+- 用户明确选择 A。已写入 DESIGN.md；比较页默认选 A。沿用白底、浅灰点阵、黑白按钮、表格式模块列表。B/C 仅作历史参考。
+- 本地 v0.3 初版已实现可搜索首页、分压负载切换以及三个 /blocks/ 详情页，提供参数复算、复制给 AI 和原始下载。所有模块仍是草稿。生成器保留原下载资料；页面维护入口改为 src/pages、src/components、src/layouts、src/modules.js、src/site.css。
+- 构建生成 4 页，本机 HTTP 200。Chrome 360、768、1440 px 的页面宽度、搜索、示例切换、默认计算及空输入检查通过。public 文件对比未变，文档检查通过。
+- 未推送。下一步本地复核复制权限与键盘导航，统一参数事实来源，再按用户发布安排更新线上版本。
