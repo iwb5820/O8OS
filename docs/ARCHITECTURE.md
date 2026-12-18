@@ -11,10 +11,10 @@ content/components/*.json            器件类别或具体订货号
 content/sources/*.json               书目及版次
 content/resources/**/*.md            工程、资料和外部工具
        ↓
-src/terms.js + records.js + catalog.js       校验与归一化
-src/modules.js + resources.js + graph.js     汇总、正反向关联、检索摘要
+src/data/terms.js + records.js + catalog.js    校验与归一化
+src/data/modules.js + resources.js + graph.js  汇总、正反向关联、检索摘要
        ↓
-src/pages/ + generate.mjs                    HTML、JSON、Markdown、SVG、AI 索引
+src/pages/ + src/data/exports.js               HTML、JSON、Markdown、SVG、AI 索引
        ↓
 dist/ → Cloudflare Workers 静态资源
 ```
@@ -23,10 +23,16 @@ dist/ → Cloudflare Workers 静态资源
 
 ## 浏览与数据
 
-- / 是使用引导，/blocks/ 从 /knowledge/search.json 获得可公开摘要，在浏览器组合筛选，每页最多 24 条。详情最多直接显示 12 条关联，更多走 linked 筛选。/resources/ 每类预览 6 条。
+- 首页和 /blocks/ 通过 src/client/search.js 共用 /knowledge/search.json 的公开摘要。首页用 suggestions.js 预览前 5 项，电路库用 library.js 组合筛选，每页最多 24 条。详情最多直接显示 12 条关联，更多走 linked 筛选。/resources/ 每类预览 6 条。
 - /knowledge/ 为领域入口。/knowledge/index.json 提供机器字典、节点、关系、器件和文献。/resources/index.json 保留旧字段。/agents/ 提供使用说明。
-- 网址由文件短名派生。src/pages/[...artifact].js 输出静态文件。generate.mjs 现在是格式化函数，构建不再修改 public。tests/legacy/ 是旧版导出回归基准。不得把旧文件复制回 public 与新路由冲突。
+- 网址由文件短名派生。src/pages/[...artifact].js 输出静态文件。src/data/exports.js 提供格式化函数。构建不修改 public。tests/legacy/ 是旧版导出回归基准。不得把旧文件复制回 public 与新路由冲突。
 - 数量级验证限内存中 1,000 个合成工程关联。生产站仍为静态构建，检索为浏览器线性筛选。大规模正文检索与分片待真实需求再选型。
+
+## 工作目录
+
+- src/pages/ 定义路由，src/layouts/ 维护外壳，src/components/ 放复用组件，src/styles/ 放全局及首页样式。src/data/ 是构建时的数据处理，src/client/ 是浏览器脚本。
+- templates/ 放[录入模板与写作提纲](../templates/README.md)。specs/ 放规范，examples/ 放独立算例。scripts/ 放工具，tests/ 放测试和旧版导出基准。
+- local/ 放本机收件、笔记与归档。node_modules/、.astro/、.wrangler/ 和 dist/ 由工具管理，不作为内容来源。
 
 ## 环境
 

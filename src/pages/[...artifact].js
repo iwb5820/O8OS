@@ -1,7 +1,7 @@
-import { modules } from '../modules.js'
-import { graph,resources,components,references } from '../resources.js'
-import { taxonomy } from '../terms.js'
-import { markdown,jsonRecord } from '../../generate.mjs'
+import { modules } from '../data/modules.js'
+import { graph,resources,components,references } from '../data/resources.js'
+import { taxonomy } from '../data/terms.js'
+import { markdown,jsonRecord } from '../data/exports.js'
 
 export function getStaticPaths(){
   const paths=[]

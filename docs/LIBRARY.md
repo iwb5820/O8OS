@@ -5,7 +5,7 @@
 | 你手上有什么 | 现在放哪里 | 公开范围 |
 | --- | --- | --- |
 | 整批 PDF、扫描件、表格、压缩包、工程目录 | local/inbox/，保留现有目录层级即可 | 本机，不进 Git 或网站 |
-| 工作笔记、待核对的摘录 | local/notes/，需要时自建 | 本机 |
+| 工作笔记、待核对的摘录 | local/notes/ | 本机 |
 | 可公开的文献、器件手册或项目出处 | content/sources/ 下的 JSON | 文件可进 Git，引用到的字段会随条目公开 |
 | 已整理的说明、工具入口、项目介绍 | content/resources/ 下的 Markdown | 文件可进 Git，仅 draft 为布尔值 false 的条目进入网站 |
 
@@ -26,7 +26,7 @@ npm run library:scan
 
 ## 2　收录一个已选定的资源
 
-在 content/resources/ 复制 template.md，用英文小写、数字和单个短横线命名。允许按主题建子目录，全站文件短名必须唯一。文件名决定 /resources/短名/ 地址，已发布后不要随意重命名。示例仅说明格式，保留 draft 为 true。
+将 [资源模板](../templates/resource/entry.md) 复制到 content/resources/，用英文小写、数字和单个短横线命名。允许按主题建子目录，全站文件短名必须唯一。文件名决定 /resources/短名/ 地址，已发布后不要随意重命名。示例仅说明格式，保留 draft 为 true。
 
 ```yaml
 ---
@@ -52,7 +52,7 @@ citations: []
 
 ## 3　同一份手册，多处引用
 
-有需要时从 templates/resource/source.json 复制至 content/sources/，按版本使用独立的文件名，例如 manual-revb.json。仅填可以公开的书目信息。下例展示全部字段，其中 title 和 format 必填。
+有需要时将 [来源模板](../templates/resource/source.json) 复制至 content/sources/，按版本使用独立的文件名，例如 manual-revb.json。仅填可以公开的书目信息。下例展示全部字段，其中 title 和 format 必填。
 
 ```json
 {

@@ -1,36 +1,46 @@
-# O8OS · 开放电路参考库
+# O8OS · 电子工程参考库
 
-[线上网站](https://o8os.com/) · [项目记忆](docs/PROJECT_MEMORY.md) · [路线图](docs/ROADMAP.md) · [协作入口](AGENTS.md)
+[网站](https://o8os.com/) · [录入指南](docs/LIBRARY.md) · [分类与标签](docs/TAXONOMY.md) · [项目进度](docs/ROADMAP.md) · [协作入口](AGENTS.md)
 
-当前站点收录电阻分压、RC 低通与 LED 限流三个未实测的示例，提供计算、图纸和 Markdown / JSON 下载。当前页面采用 A 极简文档风格，提供 /blocks/divider/、/blocks/lowpass/、/blocks/led/ 三个详情页。
+O8OS 为工程师和 AI 整理电路、器件、参考工程和文献。首页可直接搜索，电路库支持组合筛选，文献页可反查引用位置。现有分压、RC 低通、LED 限流三个算例均未实测。
 
-## V0.5 知识库
+## 资料放在哪里
 
-[电子工程领域与标签规范](docs/TAXONOMY.md) · [架构](docs/ARCHITECTURE.md) · [开源 CMS 选型](docs/CMS.md)
+| 手里的资料 | 存放位置 | 起点 |
+| --- | --- | --- |
+| 原始 PDF、压缩包、工程文件 | `local/inbox/批次/` | 保留文件名和原目录，暂存即可 |
+| 私人笔记、待确认的链接 | `local/notes/` | 留在本机 |
+| 手册或数据表的公开书目 | `content/sources/短名.json` | [来源模板](templates/resource/source.json)，每个版本一份 |
+| 参考工程、指南、仿真和计算工具入口 | `content/resources/主题/短名.md` | [资源模板](templates/resource/entry.md) |
+| 电路模块 | `content/blocks/短名/index.md` | [电路模板](templates/block/index.md)，可附同目录 `schematic.svg` |
+| 器件类别或具体型号 | `content/components/短名.json` | [器件模板](templates/component/record.json) |
 
-从 /knowledge/ 浏览 19 个领域和关联。新增模块参照 templates/block/index.md。每次发布前运行 npm test 与 npm run check:site。
+**原件留在 `local/`。** 该目录不进 Git 和网站。进入 `content/` 的草稿也可能被提交。只有可公开的信息才放在这里。网站从标记为 `draft: false` 的条目及其引用的书目生成页面。放在 `public/` 的文件会原样发布。
 
-## 页面入口
+## 本地运行
 
-首页 / 用分层芯片插画、使用步骤与问题引导访问。电路与资料搜索在 /blocks/，快捷键为 /。/agents/ 提供参数复制说明、复核问题与旧索引。/resources/ 是资源目录。
+在仓库根目录使用 Node 24。首次安装依赖运行 `npm ci`。
 
-## 批量资料与外部工具
-
-[录入指南](docs/LIBRARY.md) · [资源模板](content/resources/template.md) · [来源模板](templates/resource/source.json)
-
-原件放在本机 local/inbox/，执行 `npm run library:scan` 可生成本机去重清单。资料不会因此发布。网站从 content/resources/ 读取明确公开的条目，/resources/ 展示目录，/resources/index.json 提供结构化索引。运行 `npm test` 检查清单和目录规则。
-
-## 从这里开始
-
-| 要做什么 | 入口 |
+| 操作 | 命令 |
 | --- | --- |
-| 研究产品与内容 | [定位](docs/VISION.md) · [标准](docs/CONTENT_STANDARD.md) · [证据](docs/VERIFICATION.md) |
-| 决定视觉方向 | [视觉规范](DESIGN.md) · [离线比较说明](docs/design/README.md) |
-| 编写第一份模块 | [硬件规范](specs/HARDWARE.md) · [样例](examples/divider/HARDWARE.md) · [模板](templates/block/HARDWARE.md) |
-| 本地开发或发布 | [架构](docs/ARCHITECTURE.md) · [贡献流程](CONTRIBUTING.md) |
+| 启动开发网站 | `npm run dev`，打开终端显示的地址 |
+| 清点原件，可选 | `npm run library:scan`，清单写到 `local/inventory.json` |
+| 检查数据和关联 | `npm test` |
+| 构建并检查页面、下载和内链 | `npm run check:site` |
+| 预览上次构建 | `npm run preview` |
+| 检查文档链接、硬件规范和算例 | PowerShell 7 中运行 `./scripts/check-planning.ps1` |
 
-Node 24 环境首次安装运行 `npm ci`。开发使用 `npm run dev`。构建使用 `npm run build`，再执行 `npm run preview`。模块通过静态路由导出，首页与详情页在 src/pages 维护，请先核对 Git 状态。
+单独构建用 `npm run build`。推送 GitHub `main` 会触发 Cloudflare Workers 部署 `dist/`。发布流程见 [贡献说明](CONTRIBUTING.md)。
 
-Cloudflare Workers 从 GitHub main 自动部署 dist。离线规划与样例不进入 dist。PowerShell 7 中使用 `./scripts/check-planning.ps1` 检查规划资料和分压算例。
+## 修改项目
+
+| 目标 | 入口 |
+| --- | --- |
+| 首页、导航与详情 | [页面](src/pages/) · [布局](src/layouts/) · [组件](src/components/) · [样式](src/styles/) · [视觉规范](DESIGN.md) |
+| 搜索、分类、引用和导出 | [浏览器交互](src/client/) · [数据处理](src/data/) · [分类字典](content/taxonomy.json) · [架构](docs/ARCHITECTURE.md) |
+| 脚本与回归检查 | [工具脚本](scripts/) · [测试与旧版基准](tests/) |
+| 产品和内容标准 | [定位](docs/VISION.md) · [内容标准](docs/CONTENT_STANDARD.md) · [验证规则](docs/VERIFICATION.md) · [术语](docs/TERMINOLOGY.md) |
+| 编写工程文档 | [模板说明](templates/README.md) · [硬件规范](specs/HARDWARE.md) · [固件约定](specs/FIRMWARE.md) · [分压样例](examples/divider/HARDWARE.md) |
+| 查看项目决定 | [当前记录](docs/PROJECT_MEMORY.md) · [设计比较](docs/design/README.md) · [CMS 选型](docs/CMS.md) |
 
 仓库许可待定。使用或再分发前请核对具体文件的授权范围。

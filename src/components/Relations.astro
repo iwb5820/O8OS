@@ -1,8 +1,8 @@
 ---
 import Citations from './Citations.astro'
 import CitationLocations from './CitationLocations.astro'
-import { graph,sectionTitles } from '../resources.js'
-import { taxonomy,labels,termName } from '../terms.js'
+import { graph,sectionTitles } from '../data/resources.js'
+import { taxonomy,labels,termName } from '../data/terms.js'
 const {item} = Astro.props
 const links=graph.links(item).filter(l=>l.section!=='sources')
 const terms=Object.entries(labels(item)).filter(([k])=>k!=='components').flatMap(([k,values])=>values.map(value=>({

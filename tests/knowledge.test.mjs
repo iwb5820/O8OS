@@ -1,8 +1,8 @@
-import {buildGraph} from '../src/graph.js'
-import {buildBlocks,resolveCitations} from '../src/records.js'
-import {pageLink} from '../src/citations.js'
-import {searchRecords,splitQuery} from '../src/search.js'
-import {buildCatalog} from '../src/catalog.js'
+import {buildGraph} from '../src/data/graph.js'
+import {buildBlocks,resolveCitations} from '../src/data/records.js'
+import {pageLink} from '../src/data/citations.js'
+import {searchRecords,splitQuery} from '../src/client/search.js'
+import {buildCatalog} from '../src/data/catalog.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 const sheet={draft:false,code:'O8OS-BLK-9000',name:'测试',version:'0.1.0',domains:['analog'],intro:'仅用于测试',wiring:'接线',limit:'限制',components:['part']}

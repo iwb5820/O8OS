@@ -2,10 +2,10 @@
 import Frame from '../../layouts/Frame.astro'
 import Divider from '../../components/Divider.astro'
 import Relations from '../../components/Relations.astro'
-import { modules } from '../../modules.js'
-import { graph } from '../../resources.js'
-import { termName } from '../../terms.js'
-import { markdown } from '../../../generate.mjs'
+import { modules } from '../../data/modules.js'
+import { graph } from '../../data/resources.js'
+import { termName } from '../../data/terms.js'
+import { markdown } from '../../data/exports.js'
 export function getStaticPaths(){
   return modules.map(m=>({params:{id:m.id},props:{m}}))
 }

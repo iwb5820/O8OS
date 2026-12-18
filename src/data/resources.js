@@ -3,9 +3,9 @@ import { buildCatalog, sections } from './catalog.js'
 import { buildParts, resolveCitations } from './records.js'
 import { buildGraph } from './graph.js'
 
-const files=import.meta.glob('../content/resources/**/*.md',{eager:true})
-const sources=import.meta.glob('../content/sources/*.json',{eager:true,import:'default'})
-const parts=import.meta.glob('../content/components/*.json',{eager:true,import:'default'})
+const files=import.meta.glob('../../content/resources/**/*.md',{eager:true})
+const sources=import.meta.glob('../../content/sources/*.json',{eager:true,import:'default'})
+const parts=import.meta.glob('../../content/components/*.json',{eager:true,import:'default'})
 const named=files=>Object.fromEntries(Object.entries(files).map(([path,record])=>[path.split('/').pop().slice(0,-5),record]))
 const refs=named(sources)
 export {sections}

@@ -1,7 +1,7 @@
 ---
 import Frame from '../../layouts/Frame.astro'
-import { graph,sectionTitles,components } from '../../resources.js'
-import { taxonomy,termName } from '../../terms.js'
+import { graph,sectionTitles,components } from '../../data/resources.js'
+import { taxonomy,termName } from '../../data/terms.js'
 const all=graph.results
 const pageSize=24
 const parts=new Map(components.map(item=>[item.id,item.name]))
@@ -66,5 +66,5 @@ const facets=Object.entries({section:'内容类型',...taxonomy.labels}).map(([k
  }
 </style>
 <script>
-  import '../../library.js'
+  import '../../client/library.js'
 </script>

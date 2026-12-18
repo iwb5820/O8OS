@@ -1,7 +1,7 @@
-import { resources, sections } from '../../resources.js'
-import { modules } from '../../modules.js'
-import { indexEntry } from '../../catalog.js'
-import { labels } from '../../terms.js'
+import { resources, sections } from '../../data/resources.js'
+import { modules } from '../../data/modules.js'
+import { indexEntry } from '../../data/catalog.js'
+import { labels } from '../../data/terms.js'
 
 export function GET() {
   const blocks = modules.map(m=>({

@@ -1,5 +1,5 @@
 ---
-import { sectionTitles } from '../resources.js'
+import { sectionTitles } from '../data/resources.js'
 ---
 <div class="search-dock">
   <form class="quick-search" role="search" action="/blocks/" method="get" data-titles={JSON.stringify(sectionTitles)}>
@@ -20,5 +20,5 @@ import { sectionTitles } from '../resources.js'
   </form>
 </div>
 <script>
-  import '../suggestions.js'
+  import '../client/suggestions.js'
 </script>

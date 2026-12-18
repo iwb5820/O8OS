@@ -1,6 +1,6 @@
 // Static response formatters. No file writes: retired items disappear on the next Astro build.
-import { pageLink } from './src/citations.js'
-import { labels, termName } from './src/terms.js'
+import { pageLink } from './citations.js'
+import { labels, termName } from './terms.js'
 
 export function jsonRecord(item,links) {
   const {Content,svg,keywords,...record}=item

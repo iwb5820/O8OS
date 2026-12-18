@@ -1,7 +1,7 @@
 ---
 import Frame from '../../layouts/Frame.astro'
 import Relations from '../../components/Relations.astro'
-import {resources,sections} from '../../resources.js'
+import {resources,sections} from '../../data/resources.js'
 export function getStaticPaths(){
   return resources.map(item=>({params:{id:item.id},props:{item}}))
 }

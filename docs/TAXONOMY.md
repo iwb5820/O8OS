@@ -78,7 +78,7 @@
 
 1. 从 `templates/block/index.md` 复制到 `content/blocks/英文短名/index.md`。用未占用的 O8OS-BLK-四位数字编号，保留版本。填用途、接线、限制、领域和依据。内容可信、授权允许时再添加 schematic.svg。请不要将来源不明的脚本或 SVG 原样导入。
 2. 纯说明电路不写 calculator、inputs、defaults、label 或 unit。可写展示公式 formula。正文写判断依据，自动生成页面、Markdown、JSON 和 AI 索引。现有三个计算器仅绑定原模块。
-3. 新器件从 `templates/component/record.json` 建档。新文献从 `templates/resource/source.json` 建档。新工程从 `content/resources/template.md` 复制。工程通过 blocks 关联电路，通过 components 关联器件，通过 citations 指向具体文献位置。
+3. 新器件从 `templates/component/record.json` 建档。新文献从 `templates/resource/source.json` 建档。新工程从 `templates/resource/entry.md` 复制。工程通过 blocks 关联电路，通过 components 关联器件，通过 citations 指向具体文献位置。
 4. 资料可公开且通过审查后，将对应条目的 draft 改为 false。先在本地运行 npm test 和 npm run check:site。不要把敏感资料存到内容目录，草稿仍可能进入 Git。
 
 以下仅为工程文件的元数据写法，示意 ID 需先建档才能发布。

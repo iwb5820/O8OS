@@ -1,5 +1,5 @@
 import { z } from 'astro/zod'
-import taxonomy from '../content/taxonomy.json' with {type:'json'}
+import taxonomy from '../../content/taxonomy.json' with {type:'json'}
 export { taxonomy }
 export const text=z.string().trim().min(1)
 export const slug=text.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, '短名须为小写英文、数字与短横线')

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { mkdtempDisposableSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { buildCatalog, indexEntry } from '../src/catalog.js'
-import { inventory } from './library.mjs'
+import { buildCatalog, indexEntry } from '../src/data/catalog.js'
+import { inventory } from '../scripts/library.mjs'
 
 const blocks = [{id:'divider',name:'电阻分压'}]
 const page = (extra={}) => ({
