@@ -22,6 +22,12 @@
 - 资源目录加入电路图预览。工程详情可选原理图、PCB、BOM、固件、工程包、报告、PDF 与关联资源，支持复制给 AI 和下载。相关代码见 src/data/pdfs.js、src/pages/resources/、src/components/PdfLink.astro。补充 404、站点地图和规范网址。
 - 10 项本地测试通过，构建 12 个 HTML 页面（含 404），检查 206 个内部链接。浏览器复核首页联想、结果和移动端目录，工程详情用隔离样本检查。尚无实际工程包或新仿真工具。用户已明确同意本次检查通过后推送 main，包含之前的两项本地提交。后续发布按当次要求安排。
 
+## 2026-12-18 MPS 应用说明首批收录
+
+用户要求收录与 AN216 同类的 MPS 公开应用笔记，并明确同意本批核对通过后推送上线。以 [中国站应用说明](https://www.monolithicpower.cn/cn/design-tools/application-notes.html) 和 [全球站 Application Notes](https://www.monolithicpower.com/en/design-tools/application-notes.html) 为范围，日文站目录交叉比对。中国站 71 行，全球站另有 AN236。合计 72 份，沿用 AN216，新增 71 个 `content/pdfs/mps-an*.json`。这些目录之外的产品数据手册、评估板说明书和旧版文件未纳入本批。
+
+只录入标题和官方 HTTPS 链接。目录中 MP3304/MP3305 的编号重复标为 AN029，按原厂文件标题校正为 AN021，MP1720 仍为 AN029。AN163 使用原文下载入口，保留独立的 AN111。72 个不同地址逐一检查文件头，均返回 HTTP 200 与 application/pdf。未托管 PDF。下次更新仍应检查编号、重定向和重复项。站内可用 /blocks/?section=pdfs&q=MPS 检索。
+
 ## 待办
 
 等待用户给出新的 PDF 链接、真实工程或工具来源，按[录入指南](LIBRARY.md)选取对应入口。品牌英文名、许可、双语节奏及历史依赖提示仍待确认。

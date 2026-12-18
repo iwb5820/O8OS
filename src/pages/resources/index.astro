@@ -31,7 +31,7 @@ const empty=groups.filter(g=>!g.items.length)
   {pdfs.length>0 && <section id="pdfs">
     <div class="section-bar">
       <h2>PDF 文献</h2>
-      <a href="/blocks/?section=pdfs">搜索 PDF →</a>
+      <a href="/blocks/?section=pdfs">查看全部 {pdfs.length} 份 →</a>
     </div>
     {pdfs.slice(0,6).map(item=><PdfLink item={item}/>)}
   </section>}

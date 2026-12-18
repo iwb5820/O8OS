@@ -16,6 +16,6 @@ export const resources=buildCatalog(files,refs,modules)
 export const components=buildParts(named(parts))
 export const references=resolveCitations([...modules,...resources,...components],refs)
 export const pdfs=buildPdfs(named(pdfFiles))
-export const entries=[...modules,...resources,...pdfs,...components,...references]
+export const entries=[...modules,...resources,...components,...references,...pdfs]
 export const graph=buildGraph(entries,sectionTitles)
 export const groups=Object.entries(sections).map(([id,title])=>({id,title,items:resources.filter(item=>item.section===id)}))
