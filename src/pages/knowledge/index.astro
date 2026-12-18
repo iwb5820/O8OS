@@ -1,7 +1,7 @@
 ---
 import Frame from '../../layouts/Frame.astro'
 import {taxonomy} from '../../data/terms.js'
-import {graph,components,references} from '../../data/resources.js'
+import {graph,components,references,pdfs} from '../../data/resources.js'
 const domains=Object.entries(taxonomy.domains)
 ---
 <Frame title="工程知识分类" description="按技术领域、器件和文献浏览电路与工程资料。">
@@ -12,6 +12,7 @@ const domains=Object.entries(taxonomy.domains)
     <div class="downloads">
       <a href="/blocks/">浏览全部 →</a>
       {components.length>0 && <a href="/blocks/?section=components">器件　{components.length} ↗</a>}
+      {pdfs.length>0 && <a href="/blocks/?section=pdfs">PDF 文献　{pdfs.length} ↗</a>}
       {references.length>0 && <a href="/blocks/?section=sources">文献　{references.length} ↗</a>}
       <a href="/knowledge/index.json">分类与关联 JSON ↗</a>
     </div>

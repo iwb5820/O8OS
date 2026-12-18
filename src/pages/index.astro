@@ -1,5 +1,7 @@
 ---
 import Frame from '../layouts/Frame.astro'
+import { pdfs } from '../data/resources.js'
+import PdfLink from '../components/PdfLink.astro'
 import HomeSearch from '../components/HomeSearch.astro'
 import Chip from '../components/Chip.astro'
 import '../styles/home.css'
@@ -71,6 +73,13 @@ const steps = [
     <a href="/blocks/lowpass/"><span>RC 低通滤波</span><b>电容加倍，截止频率怎么变？</b><i aria-hidden="true">↗</i></a>
     <a href="/blocks/led/"><span>LED 限流</span><b>知道供电电压和目标电流，该串多大的电阻？</b><i aria-hidden="true">↗</i></a>
   </section>
+  {pdfs.length>0 && <section class="home-pdfs" aria-labelledby="pdf-heading">
+    <div class="chapter">
+      <h2 id="pdf-heading">PDF 文献</h2>
+      <a href="/resources/#pdfs">浏览文献 →</a>
+    </div>
+    {pdfs.slice(0,3).map(item=><PdfLink item={item}/>)}
+  </section>}
   <script is:inline>
     // Preserve links shared before the library got its own page.
     if (/^#(library|basic|circuits|divider|led|lowpass|guides|simulation|projects|calculators)$/.test(location.hash)) {

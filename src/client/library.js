@@ -1,3 +1,4 @@
+import { pdfLink } from './pdf-link.js'
 import { loadIndex, searchRecords, splitQuery } from './search.js'
 
 const el = id => document.getElementById(id)
@@ -15,6 +16,7 @@ function restore(){
   if(location.hash==='#search') search.focus()
 }
 function row(item){
+  if(item.section==='pdfs')return pdfLink(item)
   const anchor=document.createElement('a')
   anchor.className='row'
   anchor.href=item.href

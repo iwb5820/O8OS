@@ -28,6 +28,7 @@ export function buildGraph(entries,sectionTitles) {
   }
   for(const item of entries){
     for(const id of item.blocks??[])connect(item.key,'circuits:'+id,'uses-block')
+    for(const id of item.pdfs??[])connect(item.key,'pdfs:'+id,'links-pdf')
     for(const id of item.components??[])connect(item.key,'components:'+id,'uses-part')
     for(const {id,locator,page,purpose} of item.citations??[])connect(item.key,'sources:'+id,'cites',{locator,page,purpose})
     for(const id of item.related??[])if(item.id<id)connect(item.key,resourceKeys.get(id),'related')
@@ -36,8 +37,9 @@ export function buildGraph(entries,sectionTitles) {
   const results=entries.map(item=>{
     const {key,summary}=item
     const extras=[item.id,sectionTitles[item.section],item.en,item.category,item.formula,item.wiring,
-      item.note,item.limit,item.code,item.inputs?.join(' '),item.source,
+      item.note,item.limit,item.code,item.inputs?.join(' '),item.source,...(item.files??[]).map(file=>file.title),
       ...(item.citations??[]).flatMap(c=>[c.locator,c.purpose]),...termsOf(item)]
+    for(const id of item.pdfs??[])extras.push(nodes.get('pdfs:'+id).title)
     for(const c of item.components??[])extras.push(nodes.get('components:'+c).title)
     for(const c of item.citations??[])extras.push(c.title,c.edition,c.format,c.publisher)
     return {...nodes.get(key),summary,...Object.fromEntries(Object.entries(labels(item)).filter(([,a])=>a.length)),

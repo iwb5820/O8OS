@@ -1,3 +1,4 @@
+import { pdfLink } from './pdf-link.js'
 import { loadIndex, searchRecords, splitQuery } from './search.js'
 
 const form=document.querySelector('.quick-search')
@@ -11,6 +12,7 @@ let records, loading
 function show(message,items=[]){
   info.textContent=message
   list.replaceChildren(...items.map(item=>{
+    if(item.section==='pdfs')return pdfLink(item)
     const link=document.createElement('a')
     link.href=item.href
     for(const [tag,text] of [['small',titles[item.section]],['b',item.title],['span',item.summary]]){

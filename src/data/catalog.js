@@ -15,12 +15,20 @@ export const external = z.union([z.literal(''), text.refine(value => {
   return url.protocol === 'https:' && !url.username && !url.password
 }, '请提供不含登录信息的 HTTPS 原站地址')]).default('')
 
+export const fileTypes={
+  schematic:'原理图', pcb:'PCB', bom:'BOM', firmware:'固件', project:'工程', report:'测试记录',
+}
+const attachment=z.object({
+  kind:z.enum(Object.keys(fileTypes)), title:text, url:external.refine(Boolean,'请填写工程文件链接'),
+}).strict()
+
 const entry = z.object({
   draft: z.literal(false),
   section: z.enum(Object.keys(sections)),
   title: text,
   summary: text,
   source: external,
+  files: z.array(attachment).default([]),
   blocks: list(id),
   ...dimensions,
   related: list(id),
@@ -85,5 +93,5 @@ export function buildCatalog(files, sources, modules) {
 // Explicit public fields keep compiled components and private working data out of the index.
 export function indexEntry(item) {
   const {id,href,section,title,summary,source,blocks,citations,related}=item
-  return {id,href,section,title,summary,source,blocks,...labels(item),citations,related}
+  return {id,href,section,title,summary,source,blocks,files:item.files,pdfs:item.pdfs,...labels(item),citations,related}
 }

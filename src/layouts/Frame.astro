@@ -5,13 +5,20 @@ const pages = [
   ['/', '首页'], ['/blocks/', '电路库'], ['/resources/', '资源目录'], ['/agents/', 'AI 指南']
 ]
 const current = Astro.url.pathname
+const pageTitle=home ? 'O8OS · 电路参考库' : title+' · O8OS'
+const canonical=new URL(current,'https://o8os.com').href
 ---
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>{home ? 'O8OS · 电路参考库' : title+' · O8OS'}</title>
+    <title>{pageTitle}</title>
+    {current.startsWith('/404') ? <meta name="robots" content="noindex"/> : <link rel="canonical" href={canonical}/>}
+    <meta property="og:title" content={pageTitle}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content={canonical}/>
     <meta name="description" content={description}/>
     <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
   </head>

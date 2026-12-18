@@ -1,4 +1,4 @@
-import { resources, sections } from '../../data/resources.js'
+import { resources, sections, pdfs } from '../../data/resources.js'
 import { modules } from '../../data/modules.js'
 import { indexEntry } from '../../data/catalog.js'
 import { labels } from '../../data/terms.js'
@@ -8,5 +8,5 @@ export function GET() {
     id:m.id,name:m.name,status:m.status,code:m.code,version:m.version,href:m.href,
     data:'/'+m.id+'.json',markdown:'/'+m.id+'.md', ...labels(m),
   }))
-  return Response.json({version:1,blocks,sections,items:resources.map(indexEntry),knowledge:'/knowledge/index.json'})
+  return Response.json({version:1,blocks,sections,pdfs:pdfs.map(({id,title,href})=>({id,title,href})),items:resources.map(indexEntry),knowledge:'/knowledge/index.json'})
 }

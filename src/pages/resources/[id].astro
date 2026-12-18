@@ -1,23 +1,74 @@
 ---
 import Frame from '../../layouts/Frame.astro'
 import Relations from '../../components/Relations.astro'
-import {resources,sections} from '../../data/resources.js'
+import {resources,sections,graph} from '../../data/resources.js'
+import {fileTypes} from '../../data/catalog.js'
+import {markdown} from '../../data/exports.js'
 export function getStaticPaths(){
   return resources.map(item=>({params:{id:item.id},props:{item}}))
 }
 const {item}=Astro.props
 const {Content}=item
+const context=markdown(item,graph.links(item))
 ---
 <Frame title={item.title} description={item.summary}>
   <div class="lead resource">
     <a class="mono" href={'/resources/#'+item.section}>资源目录　/　{sections[item.section]}</a>
     <h1>{item.title}</h1>
     <p>{item.summary}</p>
-    {item.source && <a class="origin" href={item.source} rel="noreferrer">访问原站 · {new URL(item.source).hostname} ↗</a>}
   </div>
-  <article class="resource">
-    <Content/>
-    <div class="downloads"><a download href={'/resources/'+item.id+'.md'}>Markdown ↓</a><a download href={'/resources/'+item.id+'.json'}>JSON ↓</a></div>
-    <Relations item={item}/>
-  </article>
+  <div class="resource-layout">
+    <article class="resource">
+      {item.source && <a class="origin" target="_blank" href={item.source} rel="noreferrer">访问原站 · {new URL(item.source).hostname} ↗</a>}
+      {item.files.length>0 && <section class="files">
+        <h2>工程文件</h2>
+        {item.files.map(file=><a href={file.url} target="_blank" rel="noreferrer">
+          <small>{fileTypes[file.kind]}</small><b>{file.title}</b><span aria-hidden="true">↗</span>
+        </a>)}
+      </section>}
+      <Content/>
+      <Relations item={item}/>
+    </article>
+    <aside>
+      <h2>复用资料</h2>
+      <p>复制条目说明与关联链接，在 AI 对话里继续核对。</p>
+      <button id="copy" type="button">复制给 AI</button>
+      <p id="feedback" role="status"></p>
+      <textarea id="context" hidden rows="7" readonly aria-label="手动复制资料">{context}</textarea>
+      <div class="downloads">
+        <a download href={'/resources/'+item.id+'.md'}>Markdown ↓</a>
+        <a download href={'/resources/'+item.id+'.json'}>JSON ↓</a>
+      </div>
+    </aside>
+  </div>
+  <script>
+    const copy=document.querySelector<HTMLButtonElement>('#copy')!
+    const feedback=document.getElementById('feedback')!
+    const field=document.querySelector<HTMLTextAreaElement>('#context')!
+    copy.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(field.value)
+        field.hidden=true
+        feedback.textContent='已复制条目与关联链接。'
+      }catch{
+        field.hidden=false
+        field.select()
+        feedback.textContent='请手动复制下方文字。'
+      }
+    }
+  </script>
 </Frame>
+<style>
+ .resource-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,30%);gap:8%;align-items:start}
+ article{min-width:0}
+ .files{margin:12px 0 28px}
+ .files h2,aside h2{padding-bottom:10px;border-bottom:2px solid}
+ .resource .files a{display:grid;grid-template-columns:72px 1fr 18px;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+ small,.files a:hover,.origin{color:var(--signal)}
+ aside p{font-size:14px}
+ .downloads{margin-top:16px}
+ @media(max-width:760px){
+  .resource-layout{grid-template-columns:1fr;gap:32px}
+  .lead h1{font-size:32px}
+ }
+</style>

@@ -8,6 +8,7 @@ local/inbox/ ── 手动清点 ── local/inventory.json （不上站）
 content/taxonomy.json                分类与规范词
 content/blocks/**/index.md           电路与可选 schematic.svg
 content/components/*.json            器件类别或具体订货号
+content/pdfs/*.json                  公开标题和原厂直链
 content/sources/*.json               书目及版次
 content/resources/**/*.md            工程、资料和外部工具
        ↓
@@ -19,7 +20,7 @@ src/pages/ + src/data/exports.js               HTML、JSON、Markdown、SVG、AI
 dist/ → Cloudflare Workers 静态资源
 ```
 
-每个实体独立建档。关联用命名空间和稳定短名解决同名冲突。一次构建建立邻接表，避免每个详情页遍历全库。引用页码属于关系。文献只在被公开记录引用后进入索引。一个模块只在指定已有计算器时显示参数面板。
+每个实体独立建档。关联用命名空间和稳定短名解决同名冲突。一次构建建立邻接表，避免每个详情页遍历全库。引用页码属于关系。版本化书目只在被公开记录引用后进入索引。独立 PDF 进入搜索和公开索引，直接指向原站，无站内详情页。一个模块只在指定已有计算器时显示参数面板。
 
 ## 浏览与数据
 

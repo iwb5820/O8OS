@@ -9,7 +9,7 @@ export const dimensions={
   ...Object.fromEntries(Object.entries(dictionaries).map(([key,dict])=>[key,
     list(z.enum(Object.keys(dict))).default(key==='languages'?['zh-cn']:[])
   ])),
-  tags:list(text.max(60)), components:list(slug),
+  tags:list(text.max(60)), components:list(slug), pdfs:list(slug),
 }
 export const citation=z.object({id:slug,locator:text,page:z.number().int().positive().optional(),purpose:text.optional()}).strict()
 export const termName=(key,value)=>dictionaries[key]?.[value]?.label ?? value

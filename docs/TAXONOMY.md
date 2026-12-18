@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 可独立说明的电路 | content/blocks/短名/index.md，可选同目录 schematic.svg | blocks 使用短名，编号是稳定身份 |
 | 器件类别或具体订货号 | content/components/短名.json | components 使用短名 |
+| PDF 直链 | content/pdfs/短名.json，只填 title 和 url | 可单独发布，pdfs 中写短名 |
 | 文献的某个版本 | content/sources/短名.json | citations 中写 id 和 locator，可选 page 和 purpose |
 | 资料介绍、整板工程、仿真、工具 | content/resources/主题/短名.md | related 使用其他资源短名 |
 | 未整理原件与内部笔记 | local/inbox/ 和 local/notes/ | 不写入公开记录 |
@@ -71,7 +72,7 @@
 - **主题词 tags** 只补充已有维度无法表达的概念，如负载效应、截止频率。中英文用一种正式写法，不要并列重复大小写或全半角。未知字段留空，不用猜测。
 - **器件 components** 引用器件档案。family 是类别，part 对应实际型号，后者需指定厂商。相同封装或系列不足以推断可替代关系。
 - **内容类型** 由所在目录和 section 推导。guides 为资料，projects 为工程，simulation 与 calculators 只放已选定的外部入口。
-- **语言** 默认 zh-cn 指本站条目语言，其他语言请显式指定。**可见性与证据分离**，draft 为布尔值 false 才进入网页。status 目前仅允许 unverified。尚不开放自动授予实测标记。
+- **语言** 默认 zh-cn 指本站条目语言，其他语言请显式指定。**可见性与证据分离**，有 draft 字段的条目仅在其值为布尔值 false 时进入网页。独立 PDF 直链目录全部公开。status 目前仅允许 unverified。尚不开放自动授予实测标记。
 - **扩充字典** 先查现有 ID 和别名，再增补中英文名称与边界。旧 ID 不复用。不同概念分字段，避免标签拼写变体形成多个筛选项。
 
 ## 新增一条电路

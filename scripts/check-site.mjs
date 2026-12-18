@@ -18,6 +18,12 @@ const routes = new Set(search.map(item=>item.href))
 assert.equal(keys.size,graph.nodes.length)
 for(const node of graph.nodes){
   assert.ok(keys.has(node.key),node.key)
+  if(node.section==='pdfs'){
+    assert.equal(new URL(node.href).protocol,'https:')
+    assert.ok(index.pdfs.some(pdf=>pdf.title===node.title && pdf.href===node.href))
+    assert.ok(read('llms.txt').includes(node.href))
+    continue
+  }
   assert.ok(read(node.href.slice(1)+'index.html').includes('<h1'),node.href)
 }
 for(const edge of graph.edges)assert.ok(keys.has(edge.from)&&keys.has(edge.to),edge.from)
@@ -33,6 +39,12 @@ for(const block of index.blocks){
   assert.equal(data.status,block.status)
   assert.ok(read('llms.txt').includes('/'+block.id+'.md'))
 }
+const sitemap=read('sitemap.xml')
+assert.ok(read('404.html').includes('noindex'))
+for(const node of graph.nodes){
+  if(node.section!=='pdfs')assert.ok(sitemap.includes('<loc>https://o8os.com'+node.href+'</loc>'))
+}
+assert.ok(!pages.some(file=>read(file).includes('HIDDEN_ONLY_PRIVATE')))
 const root = 'https://o8os.com'
 let checked = 0
 for(const file of pages){

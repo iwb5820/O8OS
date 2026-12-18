@@ -1,0 +1,8 @@
+---
+const {item}=Astro.props
+---
+<a class="pdf-link" href={item.href} target="_blank" rel="noreferrer">
+  <small class="pdf-mark">PDF</small>
+  <b>{item.title}</b>
+  <i aria-hidden="true">↗</i>
+</a>

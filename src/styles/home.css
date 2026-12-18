@@ -121,3 +121,6 @@
  .matches a{grid-template-columns:64px minmax(0,1fr);gap:3px 8px;padding:8px 12px}
  .matches span{grid-column:1/-1;font-size:13px}
 }
+
+.home-pdfs{padding-top:32px;border-top:1px solid var(--line)}
+.home-pdfs .chapter{margin-bottom:16px}

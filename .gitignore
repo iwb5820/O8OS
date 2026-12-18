@@ -11,6 +11,8 @@ fallback.html
 !/content/resources/**/
 !/content/resources/**/*.md
 !/content/resources/README.txt
+/content/pdfs/*
+!/content/pdfs/*.json
 /content/sources/*
 !/content/sources/*.json
 !/content/sources/README.txt

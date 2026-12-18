@@ -1,4 +1,5 @@
 // Static response formatters. No file writes: retired items disappear on the next Astro build.
+import { fileTypes } from './catalog.js'
 import { pageLink } from './citations.js'
 import { labels, termName } from './terms.js'
 
@@ -15,6 +16,7 @@ export function markdown(item,links,defaults=true) {
     lines.push(field+' · '+values.map(v=>termName(field,v)).join(' / '))
   }
   if(source)lines.push('原站 '+source)
+  if(item.files?.length)lines.push('## 工程文件',...item.files.map(f=>fileTypes[f.kind]+' · '+f.title+' · '+f.url))
   if(wiring)lines.push('## 接线',wiring)
   if(diagram)lines.push('![接线示意]('+diagram+')')
   if(limit)lines.push('## 适用条件',limit)
@@ -23,6 +25,6 @@ export function markdown(item,links,defaults=true) {
   if(defaults&&item.inputs?.length)lines.push('默认算例 · '+item.inputs.map((key,i)=>key+' = '+item.defaults[i]).join('，'))
   lines.push(method||body)
   if(item.citations?.length)lines.push('## 出处',...item.citations.map(c=>[c.title,c.publisher,c.edition,c.locator,c.purpose,pageLink(c)??c.url].filter(Boolean).join(' · ')))
-  if(links.length)lines.push('## 关联',...links.map(l=>'- ['+l.title+'](https://o8os.com'+l.href+')'))
+  if(links.length)lines.push('## 关联',...links.map(l=>'- ['+l.title+']('+new URL(l.href,'https://o8os.com').href+')'))
   return lines.filter(Boolean).join('\n\n')+'\n'
 }

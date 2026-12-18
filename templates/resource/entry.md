@@ -4,6 +4,8 @@ section: guides
 title: ""
 summary: ""
 source: ""
+files: []
+pdfs: []
 domains: []
 components: []
 interfaces: []

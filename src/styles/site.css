@@ -74,17 +74,6 @@ code{display:block;background:var(--soft);padding:14px;overflow-wrap:anywhere;ma
  .resource-row span:first-of-type{grid-column:1;grid-row:2}
 }
 
-/* Only the directory shows reserved sections. An empty row has no link or hover. */
-.directory{border-bottom:1px solid var(--line);scroll-margin-top:16px}
-.directory-title{display:grid;grid-template-columns:48px 1fr 2.4fr auto;align-items:center;gap:12px;padding:24px 0}
-.directory-title h2{font-size:18px}
-.directory-title p{margin:0;font-size:15px}
-.directory-items{margin:0 0 22px 60px;background:var(--soft);padding:0 18px}
-.directory-items a{display:grid;grid-template-columns:1fr 2.4fr 18px;gap:16px;align-items:center;padding:14px 0;overflow-wrap:anywhere}
-.directory-items a+a{border-top:1px solid var(--line)}
-.directory-items a:hover{text-decoration:none}
-.directory-items a:hover b{text-decoration:underline;text-underline-offset:4px}
-.directory-items a span:first-of-type{color:var(--muted);font-size:14px}
 .resource .origin{display:inline-block;border-bottom:1px solid;padding:8px 0}
 .resource li{margin:12px 0}
 .resource section{margin-top:32px}
@@ -94,11 +83,6 @@ code{display:block;background:var(--soft);padding:14px;overflow-wrap:anywhere;ma
 .resource :not(pre)>code{display:inline;padding:2px 4px;margin:0}
 .resource a:not(.origin){text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){
- .directory-title{grid-template-columns:24px 1fr auto;gap:4px 8px;padding:18px 0}
- .directory-title p{grid-area:2/2/3/4;font-size:14px}
- .directory-items{padding:0 12px;margin:0 0 16px}
- .directory-items a{grid-template-columns:1fr 18px;gap:4px 8px}
- .directory-items a span:first-of-type{grid-area:2/1/3/2}
  header{flex-wrap:wrap}
  header nav{gap:12px;font-size:13px}
 }
@@ -143,3 +127,16 @@ footer a:first-of-type{margin-left:auto}
  footer{gap:7px}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important}}
+
+a.pdf-link,.matches a.pdf-link{display:grid;grid-template-columns:42px minmax(0,1fr) 20px;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #d9dfe7;overflow-wrap:anywhere}
+a.pdf-link:hover,a.pdf-link:focus-visible{color:var(--signal);text-decoration:none}
+a.pdf-link b{font-weight:550}
+a.pdf-link i{font-size:19px;font-style:normal;text-align:right}
+a.pdf-link .pdf-mark{font:700 12px/1 var(--mono);color:var(--signal);display:grid;place-items:center;width:33px;height:39px;position:relative;background:#edf2ff;border-radius:3px;clip-path:polygon(0 0,70% 0,100% 25%,100% 100%,0 100%);padding-top:6px;margin:0}
+a.pdf-link .pdf-mark::after{content:'';position:absolute;right:0;top:0;width:10px;height:10px;background:#a4bcff;border-bottom-left-radius:2px}
+.matches a.pdf-link{padding:9px 18px;border:0}
+.matches a.pdf-link b{white-space:normal;line-height:1.5}
+@media(max-width:740px){
+ a.pdf-link,.matches a.pdf-link{grid-template-columns:34px minmax(0,1fr) 16px;gap:10px;font-size:15px}
+ .matches a.pdf-link{padding:10px 12px}
+}
