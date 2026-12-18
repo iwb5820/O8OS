@@ -11,7 +11,7 @@ export function buildGraph(entries,sectionTitles) {
     const key=section+':'+id
     if(nodes.has(key))throw Error('重复节点 '+key)
     item.key=key
-    nodes.set(key,{key,title,href,section})
+    nodes.set(key,{key,title,href,section,...(item.detail?{detail:item.detail}:{})})
     adjacent.set(key,new Map())
     for(const d of item.domains??[])counts[d]=(counts[d]??0)+1
   }
@@ -37,12 +37,15 @@ export function buildGraph(entries,sectionTitles) {
   const results=entries.map(item=>{
     const {key,summary}=item
     const extras=[item.id,sectionTitles[item.section],item.en,item.category,item.formula,item.wiring,
-      item.parts?.join(' '),item.note,item.limit,item.code,item.inputs?.join(' '),item.source,...(item.files??[]).map(file=>file.title),
+      item.parts?.join(' '),...(item.assets??[]).map(a=>a.type+' '+a.title),item.note,item.limit,item.code,item.inputs?.join(' '),item.source,...(item.files??[]).map(file=>file.title),
       ...(item.citations??[]).flatMap(c=>[c.locator,c.purpose]),...termsOf(item)]
+    if(item.section==='pdfs'){
+      for(const linked of links(item))if(linked.section==='boards')extras.push(linked.title)
+    }
     for(const id of item.pdfs??[])extras.push(nodes.get('pdfs:'+id).title)
     for(const c of item.components??[])extras.push(nodes.get('components:'+c).title)
     for(const c of item.citations??[])extras.push(c.title,c.edition,c.format,c.publisher)
-    return {...nodes.get(key),summary,...Object.fromEntries(Object.entries(labels(item)).filter(([,a])=>a.length)),
+    return {...nodes.get(key),summary,...(item.categories?{categories:item.categories,...(item.parts.length?{chips:item.parts}:{})}:{}),...Object.fromEntries(Object.entries(labels(item)).filter(([,a])=>a.length)),
       neighbors:[...adjacent.get(key).keys()],terms:extras.filter(Boolean).join(' ')}
   })
   return {nodes:[...nodes.values()],edges,links,counts,results}

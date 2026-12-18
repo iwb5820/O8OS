@@ -14,8 +14,8 @@ function show(message,items=[]){
   list.replaceChildren(...items.map(item=>{
     if(item.section==='pdfs')return pdfLink(item)
     const link=document.createElement('a')
-    link.href=item.href
-    if(item.section==='designs'||item.section==='boards'){link.target='_blank';link.rel='noreferrer'}
+    link.href=item.detail??item.href
+    if(!item.detail&&(item.section==='designs'||item.section==='boards')){link.target='_blank';link.rel='noreferrer'}
     for(const [tag,text] of [['small',titles[item.section]],['b',item.title],['span',item.summary]]){
       const child=document.createElement(tag)
       child.textContent=text

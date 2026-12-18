@@ -121,3 +121,13 @@ locator 是给读者看的定位文字，可写章节、印刷页码、图号或
 1. 从厂商公开目录定位具体方案页。MPS 的入口为[应用参考设计](https://www.monolithicpower.cn/cn/design-tools/application-reference-designs.html)和[合作伙伴参考设计](https://www.monolithicpower.cn/cn/design-tools/reference-design-partners.html)。有二级目录时优先取具体方案。器件购买页、登录表单、下载包和报告不单独计作设计。
 2. 用分类字典中的厂商短名填 `vendor`。在 `groups` 记录分组名称、应用或平台类型、官方目录地址和涉及的技术领域。条目使用稳定的 `id`、标题、原厂 HTTPS 地址和一个或多个分组。可选 `parts` 收录目录明确列出的相关型号或参考编号。
 3. 按原厂规范网址合并跨组记录，去掉跟踪参数。标题相同时补上目录中的平台或供电分组。核对官方站点地图、抽查落地页，检查 `/designs/`、全站搜索和 `/resources/index.json`。收录链接不代表 O8OS 已验证电路或获得转载工程文件的权利。
+
+## 评估板与配套资料
+
+以[英飞凌样例](https://www.infineon.cn/evaluation-board/EVAL-ISO1H811G)为例，保留官方页面中的板卡型号。型号相似不能作为器件兼容或文献适用的证据。
+
+- `content/boards/infineon.json` 是可用型号列表。按厂商目录核实落地页，返回分类页或 404 的条目先在本地留档。仅有型号时仍可通过搜索直达原厂。
+- `ifx-boards.json` 用型号作键。parts 只列原厂物料栏目明确关联的型号与产品页，不表示完整 BOM。pdfs 使用文献编号。assets 只记录标题、类别、原厂栏目与访问限制，不能把栏目链接当成工程包下载。
+- `ifx-documents.json` 仅保存核验过的公开 PDF 标题、类型和直链。相同地址共用一条文献，不能仅凭标题去重。沿用已存在的样例编号。后续更新前对比新增、缺失与变更，避免覆盖人工校正。
+- 抓取副本、检查日志和工作清单保留在本机 local/。线上不保存原厂压缩包、PDF 文件和受限链接。文献标题可用于定位资料，不能当成参数或实测证据。
+- 发布前运行 npm test 与 npm run check:site。用 EVAL-ISO1H811G 核对四份资料，用 CY4531 核对器件反查及工程访问提示。复核受限资源只指向原厂栏目，导出的 Markdown 与 JSON 应共用同一来源。

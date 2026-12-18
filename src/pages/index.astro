@@ -9,10 +9,12 @@ import '../styles/home.css'
 const steps = [
   {label:'参考设计', count:designs.length+' 项', en:'DESIGNS', href:'/designs/',
    copy:'按应用或芯片平台找方案。选中感兴趣的设计，直达原厂页面。', link:'查找方案'},
+  {label:'评估板', count:boards.length+' 个', en:'BOARDS', href:'/boards/',
+   copy:'按芯片型号查板卡，找配套手册、PCB 文件和仿真模型。', link:'查板卡资料'},
   {label:'电路库', count:modules.length+' 个', en:'CIRCUITS', href:'/blocks/',
    copy:'对照原理图修改电路参数，把公式、读数和适用条件一起复制给 AI。', link:'看图复算'},
   {label:'文献库', count:pdfs.length+' 份', en:'DOCUMENTS', href:'/resources/',
-   copy:'用文档编号或标题关键词查找应用笔记，直接打开原厂 PDF。', link:'查找文献'},
+   copy:'查数据手册和应用笔记，从文献反查使用它的评估板。', link:'查找文献'},
 ]
 ---
 <Frame home title="O8OS" description="给工程师与 AI 共用的电路参考库。按型号查找原厂参考设计和应用笔记，读原理图，复算电路参数。">
@@ -24,7 +26,7 @@ const steps = [
         O8OS &nbsp;/&nbsp; HARDWARE REFERENCE
       </div>
       <h1 id="intro">看懂电路，<br/>也让 <span>AI</span> 读懂。</h1>
-      <p>按型号找原厂方案，按编号查应用笔记。<br/>看原理图、复算参数，把设计条件交给 AI 复核。</p>
+      <p>按型号找原厂方案、评估板和应用笔记。<br/>看原理图、复算参数，把设计条件交给 AI 复核。</p>
       <div class="actions">
         <a class="primary" href="/designs/">浏览参考设计 <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
         <a class="secondary" href="#start">如何使用 <svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 1V16M3 10L9 16L15 10"/></svg></a>
@@ -35,7 +37,7 @@ const steps = [
   <section id="start" aria-labelledby="start-heading">
     <div class="chapter">
       <h2 id="start-heading">你想从哪里开始？</h2>
-      <a href="/boards/">评估板 · {boards.length} 个型号 →</a>
+      <a href="/agents/">如何交给 AI 复核 →</a>
     </div>
     <div class="steps">
       {steps.map((item,i)=>
@@ -47,15 +49,19 @@ const steps = [
                 <g stroke="var(--signal)"><circle cx="5" cy="14" r="3"/><circle cx="51" cy="14" r="3"/><circle cx="41" cy="14" r="2" fill="var(--signal)"/></g>
               </>}
               {i===1 && <>
+                <rect x="5" y="4" width="46" height="36" rx="3"/><path d="M24 14H38V28H24ZM28 10V14M34 10V14M28 28V32M34 28V32M20 18H24M20 24H24M38 18H42M38 24H42"/>
+                <path stroke="var(--signal)" d="M10 12H14V30H10ZM46 9H47M46 35H47"/>
+              </>}
+              {i===2 && <>
                 <path d="M4 9H15M24 9H50M4 22H33M43 22H50M4 35H20M29 35H50"/>
                 <g stroke="var(--signal)"><circle cx="19.5" cy="9" r="4.5"/><circle cx="38" cy="22" r="4.5"/><circle cx="24.5" cy="35" r="4.5"/></g>
               </>}
-              {i===2 && <>
+              {i===3 && <>
                 <path d="M13 4H35L44 13V40H13ZM35 4V13H44M20 20H36M20 26H36M20 32H29"/>
                 <path stroke="var(--signal)" d="M7 10V35M3 14V31"/>
               </>}
             </svg>
-            <span>{item.en}　/　{item.count}</span>
+            <span>{item.en} / {item.count}</span>
           </div>
           <h3>{item.label}</h3>
           <p>{item.copy}</p>

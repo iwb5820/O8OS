@@ -104,7 +104,7 @@ footer a:first-of-type{margin-left:auto}
 #parameters,#search{scroll-margin-top:18px}
 @media(max-width:760px){
  .mast{min-height:68px;gap:10px}
- .mast nav{font-size:14px;gap:22px}
+ .mast nav{font-size:14px;gap:16px}
  .mast nav a{min-height:67px}
  .jump-search span,.jump-search kbd{display:none}
  .jump-search{justify-content:center;min-width:36px}
@@ -118,7 +118,7 @@ footer a:first-of-type{margin-left:auto}
  .mast .brand svg{width:26px}
  footer{font-size:12px;flex-wrap:wrap;margin-top:42px}
 }
-@media(max-width:500px){
+@media(max-width:560px){
  .mast{grid-template-columns:1fr auto;gap:0;min-height:0}
  .mast .brand,.jump-search{min-height:49px}
  .mast nav{grid-area:2/1/3/3;justify-content:space-between;font-size:14px;gap:8px}
@@ -126,6 +126,7 @@ footer a:first-of-type{margin-left:auto}
  .jump-search span{display:inline;font-size:13px}
  footer{gap:7px}
 }
+@media(max-width:350px){.mast nav{font-size:13px;gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important}}
 
 a.pdf-link,.matches a.pdf-link{display:grid;grid-template-columns:42px minmax(0,1fr) 20px;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #d9dfe7;overflow-wrap:anywhere}

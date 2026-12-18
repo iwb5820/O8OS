@@ -25,12 +25,12 @@
 .chapter,.step-top,.step-link{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .chapter h2{font-size:clamp(24px,2.14vw,32px);letter-spacing:-.04em}
 .chapter a{font-size:14px;padding:10px 0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0 62px}
-.way{display:flex;flex-direction:column;padding:2px clamp(18px,3.1vw,50px) 2px;border-left:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:32px 0 62px}
+.way{display:flex;flex-direction:column;padding:2px clamp(18px,2.1vw,36px) 2px;border-left:1px solid var(--line)}
 .way:first-child{padding-left:0;border:none}
 .way:last-child{padding-right:0}
 .step-top{justify-content:space-between}
-.step-top span{font-size:11px;letter-spacing:.06em}
+.step-top span{font-size:11px;letter-spacing:.03em;white-space:nowrap}
 .way h3{font-size:22px;line-height:1.45;letter-spacing:-.03em;margin:20px 0 0}
 .way p{font-size:15px;line-height:1.85;margin:10px 0 20px;max-width:22em}
 .step-link{margin-top:auto;justify-content:flex-start;gap:9px;font-size:14px;font-weight:600}
@@ -58,6 +58,11 @@
  .actions{gap:10px;margin-top:24px}
  .step-top svg{width:44px}
  .step-top span{font-size:10px}
+}
+@media(min-width:741px) and (max-width:1020px){
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+ .way:nth-child(3){border:none;padding-left:0}
+ .way:nth-child(2){padding-right:0}
 }
 @media(max-width:740px){
  .landing{width:calc(100% - 40px)}

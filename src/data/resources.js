@@ -1,3 +1,4 @@
+import boardPdfs from '../../content/boards/ifx-documents.json' with {type:'json'}
 import { boards } from './boards.js'
 export { boards }
 import { buildDesigns } from './designs.js'
@@ -19,7 +20,20 @@ export const sectionTitles={boards:'评估板',designs:'参考设计',circuits:'
 export const resources=buildCatalog(files,refs,modules)
 export const components=buildParts(named(parts))
 export const references=resolveCitations([...modules,...resources,...components],refs)
-export const pdfs=buildPdfs(named(pdfFiles))
+const basicPdfs=named(pdfFiles)
+const imported=Object.fromEntries(Object.entries(boardPdfs).map(([id,{title,url}])=>{
+  if(Object.hasOwn(basicPdfs,id))throw Error('文献编号重复 '+id)
+  return [id,{title,url}]
+}))
+export const pdfs=buildPdfs({...imported,...basicPdfs})
+for(const pdf of pdfs){
+  const mps=pdf.id.startsWith('mps-an')
+  const infineon=pdf.id.startsWith('infineon-')
+  const vendor=mps?'mps':infineon?'infineon':null
+  const kind=boardPdfs[pdf.id]?.kind??(mps||pdf.id==='infineon-iso1h811g'?'应用笔记':'其他')
+  pdf.vendors=vendor?[vendor]:[]
+  pdf.tags=[kind]
+}
 export const {items:designs,groups:designGroups}=buildDesigns(designFiles)
 export const entries=[...modules,...resources,...components,...references,...designs,...pdfs,...boards]
 export const graph=buildGraph(entries,sectionTitles)

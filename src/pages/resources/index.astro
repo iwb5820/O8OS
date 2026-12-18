@@ -1,17 +1,18 @@
 ---
 import Frame from '../../layouts/Frame.astro'
 import Collection from '../../components/Collection.astro'
-import { groups, references, pdfs } from '../../data/resources.js'
+import { documents, pdfGroups } from '../../data/documents.js'
+import { groups, references } from '../../data/resources.js'
 
 const directory=[...groups,{id:'sources',title:'引用文献',items:references}]
 ---
-<Frame title="文献库" description="按文档编号或英文标题搜索应用笔记，直接阅读原厂 PDF。">
+<Frame title="文献库" description="按编号或标题检索手册和应用笔记，直接阅读原厂 PDF。">
   <script is:inline>
     if (/^#(circuits|components)$/.test(location.hash)) location.replace('/blocks/'+location.hash)
   </script>
   <Collection title="文献库" kicker="03　/　DOCUMENTS"
-    hint="按编号或标题查应用笔记，点击标题打开原厂 PDF。"
-    placeholder="搜编号或标题，如 AN216、Motor" items={pdfs}/>
+    hint="按板卡型号、文献编号或标题检索，点击标题打开原厂 PDF。"
+    placeholder="搜型号、编号或标题，如 CY4531、AN216" items={documents} groups={pdfGroups} literature/>
   {directory.map(group=>
     <section id={group.id} hidden={!group.items.length}>
       <div class="line heading">

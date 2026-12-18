@@ -2,7 +2,7 @@
 import '../styles/site.css'
 const { title, description, home = false } = Astro.props
 const pages = [
-  ['/', '首页'], ['/designs/', '参考设计'], ['/blocks/', '电路库'], ['/resources/', '文献库'], ['/agents/', 'AI 指南']
+  ['/', '首页'], ['/designs/', '参考设计'], ['/boards/', '评估板'], ['/blocks/', '电路库'], ['/resources/', '文献库'], ['/agents/', 'AI 指南']
 ]
 const current = Astro.url.pathname
 const pageTitle=home ? 'O8OS · 电路参考库' : title+' · O8OS'

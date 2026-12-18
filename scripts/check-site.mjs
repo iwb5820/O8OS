@@ -14,6 +14,13 @@ assert.ok(library.includes('id="search"'), '缺少检索入口')
 const search = JSON.parse(read('knowledge/search.json'))
 const graph = JSON.parse(read('knowledge/index.json'))
 const llms=read('llms.txt')
+const documents=JSON.parse(read('resources/documents.json'))
+const pdfById=new Map(index.pdfs.map(pdf=>[pdf.id,pdf]))
+assert.equal(documents.length,pdfById.size)
+for(const doc of documents){
+  assert.equal(pdfById.get(doc.key.slice(5))?.href,doc.href)
+  if(doc.relatedUrl)assert.ok(doc.relatedUrl.startsWith('/boards/'))
+}
 const keys = new Set(search.map(item=>item.key))
 const routes = new Set(search.map(item=>item.href))
 assert.equal(keys.size,graph.nodes.length)
@@ -45,6 +52,28 @@ for(const route of ['boards','designs','search','resources','blocks'])assert.ok(
 assert.equal(new Set(index.designs.map(d=>d.href)).size,index.designs.length)
 assert.equal(new Set(index.boards.map(b=>b.href)).size,index.boards.length)
 for(const board of index.boards){
+  if(board.detail){
+    assert.ok(sitemap.includes(board.detail))
+    const page=read(board.detail.slice(1)+'index.html')
+    assert.ok(page.includes(board.href)&&page.includes(board.title))
+    const base='boards/'+board.id
+    const record=JSON.parse(read(base+'.json'))
+    const md=read(base+'.md')
+    assert.equal(record.model,board.title)
+    assert.equal(record.source,board.href)
+    assert.ok(llms.includes('/'+base+'.md')&&md.includes(board.href))
+    assert.deepEqual(record.pdfs.map(p=>p.id),board.pdfs)
+    for(const pdf of record.pdfs){
+      assert.equal(pdf.url,pdfById.get(pdf.id).href)
+      assert.ok(md.includes(pdf.url))
+    }
+    assert.equal(record.resources.length,board.assets.length)
+    for(const item of record.resources){
+      assert.equal(item.url,board.href+'#'+item.section)
+      assert.ok(md.includes(item.url))
+    }
+    for(const [,url] of board.partLinks)assert.ok(page.includes(url))
+  }
   for(const id of board.pdfs)assert.ok(graph.edges.some(edge=>edge.from==='boards:'+board.id&&edge.to==='pdfs:'+id))
 }
 const designs=read('designs/index.html')

@@ -1,9 +1,11 @@
 ---
 import PdfLink from './PdfLink.astro'
 import { termsOf } from '../data/terms.js'
-const { title, kicker, hint, placeholder, items, groups=[] }=Astro.props
-const grouped=groups.length>0
-const buckets=Object.entries({application:'按应用',platform:'按芯片平台'}).map(([kind,label])=>({
+const { title, kicker, hint, placeholder, items, groups=[], literature=false }=Astro.props
+const pageSize=20
+const grouped=!literature
+const allTitle=literature?'全部文献':'全部设计'
+const buckets=Object.entries(literature?{vendor:'按厂商',document:'按文献类型'}:{application:'按应用',platform:'按芯片平台'}).map(([kind,label])=>({
   label, groups:groups.filter(g=>g.kind===kind).map(g=>({
     ...g, count:items.filter(item=>item.groups.includes(g.id)).length,
   })).filter(g=>g.count)
@@ -23,22 +25,22 @@ const buckets=Object.entries({application:'按应用',platform:'按芯片平台'
     </label>
   </form>
 </div>
-<div class:list={['directory',{grouped}]} data-size="20">
-  {grouped && <aside hidden>
-    <select aria-label="选择参考设计分类">
-      <option value="">全部设计（{items.length}）</option>
+<div class="directory grouped" data-size={pageSize} data-documents={literature?'/resources/documents.json':undefined}>
+  <aside hidden>
+    <select aria-label={title+'分类'}>
+      <option value="">{allTitle}（{items.length}）</option>
       {buckets.map(b=><optgroup label={b.label}>
         {b.groups.map(g=><option value={g.id}>{g.title}（{g.count}）</option>)}
       </optgroup>)}
     </select>
     <div class="categories">
-      <button data-group="" aria-pressed="true">全部设计 <span>{items.length}</span></button>
+      <button data-group="" aria-pressed="true">{allTitle} <span>{items.length}</span></button>
       {buckets.map(b=><div>
         <h2>{b.label}</h2>
         {b.groups.map(g=><button data-group={g.id} data-source={g.source} aria-pressed="false">{g.title} <span>{g.count}</span></button>)}
       </div>)}
     </div>
-  </aside>}
+  </aside>
   <section id={grouped?'designs':'pdfs'}>
     <div class="bar">
       <h2>{grouped?'参考方案':'PDF 文献'}</h2>
@@ -47,7 +49,7 @@ const buckets=Object.entries({application:'按应用',platform:'按芯片平台'
       <button id="reset" hidden>清除筛选</button>
     </div>
     <ul>
-      {items.map(item=><li data-groups={item.groups?.join(' ')} data-terms={grouped?[item.id,...item.parts,...termsOf(item)].join(' '):item.id}>
+      {(literature?items.slice(0,pageSize):items).map(item=><li data-groups={item.groups?.join(' ')} data-terms={grouped?[item.id,...item.parts,...termsOf(item)].join(' '):item.terms}>
         {grouped ?
           <a class="design" href={item.href} target="_blank" rel="noreferrer">
             <b>{item.title}</b>
@@ -55,8 +57,10 @@ const buckets=Object.entries({application:'按应用',platform:'按芯片平台'
             <span aria-hidden="true">↗</span>
           </a> :
           <PdfLink item={item}/>}
+        {item.relatedUrl && <a class="related" href={item.relatedUrl}>关联评估板 · {item.relatedLabel} →</a>}
       </li>)}
     </ul>
+    <p id="load-error" role="alert" hidden>完整目录暂未载入。请刷新，或到<a href="/search/?section=pdfs">全站搜索</a>查找文献。</p>
     <div id="empty" hidden>当前范围内没有匹配项。可清除筛选，或<a href="/search/">搜索全站 →</a></div>
     <div class="pages" hidden>
       <button id="prev">上一页</button>
@@ -69,6 +73,10 @@ const buckets=Object.entries({application:'按应用',platform:'按芯片平台'
   import '../client/collection.js'
 </script>
 <style>
+ .directory :global(.related){display:inline-block;overflow-wrap:anywhere;color:var(--signal);font-size:14px;padding:6px 0 10px 58px}
+ .directory :global(li:has(.related)){border-bottom:1px solid var(--line)}
+ .directory :global(li:has(.related) .pdf-link){border-bottom:0;padding-bottom:4px}
+ @media(max-width:740px){.directory :global(.related){padding-left:44px}}
  .intro{display:flex;align-items:end;justify-content:space-between;gap:22px;margin:44px 0 40px}
  h1{margin:8px 0;font-size:clamp(32px,4vw,44px)}
  p,.search{margin:0}

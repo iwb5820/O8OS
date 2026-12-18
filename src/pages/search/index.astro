@@ -9,19 +9,20 @@ const all=boardsOnly?graph.results.filter(r=>r.section==='boards'):graph.results
 const heading=boardsOnly?'评估板':'全站搜索'
 const pageSize=24
 const parts=new Map(components.map(item=>[item.id,item.name]))
-const facets=Object.entries({section:'内容类型',...taxonomy.labels}).map(([key,label])=>{
+const categories=['配套 PDF','关联器件','PCB 设计文件','仿真模型','嵌入式软件','开发工具','设计资源','原厂文档']
+const facets=boardsOnly?[{key:'categories',label:'资料类型',options:categories.map(value=>({value,title:value+'（'+all.filter(item=>item.categories?.includes(value)).length+'）'}))}]:Object.entries({section:'内容类型',...taxonomy.labels}).map(([key,label])=>{
   const ids=new Set(all.flatMap(item=>item[key]??[]))
   const options=[...ids].map(value=>({
     value,title:key==='section'?sectionTitles[value]:key==='components'?parts.get(value):termName(key,value)
   }))
   return {key,label,options}
-}).filter(f=>f.options.length&&!boardsOnly)
+}).filter(f=>f.options.length)
 ---
 <Frame title={heading} description={boardsOnly?"按型号查找英飞凌评估板和配套文献。":"按用途、技术领域、接口、器件与出处查找电路和参考工程。"}>
   <div class="lead">
     <div class="mono">O8OS　/　{boardsOnly?'EVALUATION BOARDS':'SEARCH'}</div>
     <h1>{heading}</h1>
-    {boardsOnly ? <p>按型号查找英飞凌评估板，点击标题打开原厂页面。<a href="/designs/">浏览参考设计 →</a></p> : <p>按名称、用途或出处查找，用空格组合关键词。也可以<a href="/knowledge/">从技术领域开始 ↗</a></p>}
+    {boardsOnly ? <p>按板卡或芯片型号查资料。可筛选 PCB 文件、手册和仿真模型。<a href="/designs/">浏览参考设计 →</a></p> : <p>按名称、用途或出处查找，用空格组合关键词。也可以<a href="/knowledge/">从技术领域开始 ↗</a></p>}
     <label class="search">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
       <input id="search" aria-label={heading} type="search" placeholder={boardsOnly?"搜索板卡型号，如 ISO1H811G":"搜索参考设计、评估板、电路、型号或文献"}/>
@@ -40,7 +41,7 @@ const facets=Object.entries({section:'内容类型',...taxonomy.labels}).map(([k
     <div class="line heading" id="circuits"><h2 id="basic">搜索结果</h2><span class="mono" id="count" aria-live="polite">{all.length} 项</span></div>
     <div id="results">
       {all.slice(0,pageSize).map(item=>item.section==='pdfs' ? <PdfLink item={item}/> :
-        <a class="row" href={item.href} target={["designs","boards"].includes(item.section)?"_blank":undefined} rel={["designs","boards"].includes(item.section)?"noreferrer":undefined} id={item.section==='circuits'?item.key.split(':')[1]:undefined}>
+        <a class="row" href={item.detail??item.href} target={!item.detail&&["designs","boards"].includes(item.section)?"_blank":undefined} rel={!item.detail&&["designs","boards"].includes(item.section)?"noreferrer":undefined} id={item.section==='circuits'?item.key.split(':')[1]:undefined}>
           <small>{sectionTitles[item.section]}</small><b>{item.title}</b><span>{item.summary}</span><small>{item.section==='circuits'?'草稿 · 未实测':''}</small><span aria-hidden="true">↗</span>
         </a>
       )}

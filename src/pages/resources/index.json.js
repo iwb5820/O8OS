@@ -9,7 +9,7 @@ export function GET() {
     data:'/'+m.id+'.json',markdown:'/'+m.id+'.md', ...labels(m),
   }))
   return Response.json({version:1,blocks,sections,designGroups,
-    boards:boards.map(({id,title,href,pdfs})=>({id,title,href,pdfs})),
+    boards:boards.map(({id,title,href,pdfs,detail,partLinks,assets})=>({id,title,href,pdfs,detail,partLinks,assets})),
     designs:designs.map(({id,title,href,groups,parts})=>({id,title,href,groups,parts})),
-    pdfs:pdfs.map(({id,title,href})=>({id,title,href})),items:resources.map(indexEntry),knowledge:'/knowledge/index.json'})
+    pdfs:pdfs.map(({id,title,href,vendors,tags})=>({id,title,href,vendors,tags})),items:resources.map(indexEntry),knowledge:'/knowledge/index.json'})
 }
