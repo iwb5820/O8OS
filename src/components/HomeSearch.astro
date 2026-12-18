@@ -2,13 +2,13 @@
 import { sectionTitles } from '../data/resources.js'
 ---
 <div class="search-dock">
-  <form class="quick-search" role="search" action="/blocks/" method="get" data-titles={JSON.stringify(sectionTitles)}>
+  <form class="quick-search" role="search" action="/search/" method="get" data-titles={JSON.stringify(sectionTitles)}>
     <div class="query-box">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
         <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
       </svg>
       <input id="search" name="q" type="search" aria-label="全站搜索" aria-keyshortcuts="/"
-        placeholder="搜电路、器件、工程或文献" autocomplete="off" enterkeyhint="search" aria-controls="suggestions"/>
+        placeholder="搜参考设计、电路、型号或文献" autocomplete="off" enterkeyhint="search" aria-controls="suggestions"/>
       <kbd aria-hidden="true">/</kbd>
       <button type="submit">搜索</button>
     </div>

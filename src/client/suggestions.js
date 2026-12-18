@@ -15,6 +15,7 @@ function show(message,items=[]){
     if(item.section==='pdfs')return pdfLink(item)
     const link=document.createElement('a')
     link.href=item.href
+    if(item.section==='designs'){link.target='_blank';link.rel='noreferrer'}
     for(const [tag,text] of [['small',titles[item.section]],['b',item.title],['span',item.summary]]){
       const child=document.createElement(tag)
       child.textContent=text
@@ -42,7 +43,7 @@ function update(){
     if(!panel.hidden) update()
   }).catch(()=>{
     loading=null
-    if(!panel.hidden) show('暂时无法预览，请进入电路库重试。')
+    if(!panel.hidden) show('暂时无法预览，请进入全站搜索重试。')
   })
 }
 input.addEventListener('input',event=>{if(!event.isComposing)update()})

@@ -1,0 +1,14 @@
+---
+const { facet }=Astro.props
+---
+<select data-key={facet.key} aria-label={facet.label}>
+  <option value="">{facet.label} · 全部</option>
+  {facet.options.map(opt=><option value={opt.value}>{opt.title}</option>)}
+</select>
+<style>
+  select{font:14px system-ui;color:var(--muted);border:1px solid #b9bec8;background:white;border-radius:5px;padding:10px 14px;min-height:44px;max-width:min(100%,240px)}
+  select.active{border-color:var(--signal);color:var(--signal)}
+  @media(max-width:760px){
+    select{max-width:100%;flex:1 1 134px}
+  }
+</style>

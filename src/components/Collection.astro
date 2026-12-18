@@ -1,0 +1,117 @@
+---
+import PdfLink from './PdfLink.astro'
+import { termsOf } from '../data/terms.js'
+const { title, kicker, hint, placeholder, items, groups=[] }=Astro.props
+const grouped=groups.length>0
+const buckets=Object.entries({application:'按应用',platform:'按芯片平台'}).map(([kind,label])=>({
+  label, groups:groups.filter(g=>g.kind===kind).map(g=>({
+    ...g, count:items.filter(item=>item.groups.includes(g.id)).length,
+  })).filter(g=>g.count)
+})).filter(b=>b.groups.length)
+---
+<div class="intro">
+  <div>
+    <div class="mono">{kicker}</div>
+    <h1>{title}</h1>
+    <p>{hint}</p>
+  </div>
+  <form action="/search/" role="search">
+    <input type="hidden" name="section" value={grouped?'designs':'pdfs'}/>
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
+      <input type="search" name="q" id="search" aria-label={'搜索'+title} placeholder={placeholder} autocomplete="off"/>
+    </label>
+  </form>
+</div>
+<div class:list={['directory',{grouped}]} data-size="20">
+  {grouped && <aside hidden>
+    <select aria-label="选择参考设计分类">
+      <option value="">全部设计（{items.length}）</option>
+      {buckets.map(b=><optgroup label={b.label}>
+        {b.groups.map(g=><option value={g.id}>{g.title}（{g.count}）</option>)}
+      </optgroup>)}
+    </select>
+    <div class="categories">
+      <button data-group="" aria-pressed="true">全部设计 <span>{items.length}</span></button>
+      {buckets.map(b=><div>
+        <h2>{b.label}</h2>
+        {b.groups.map(g=><button data-group={g.id} data-source={g.source} aria-pressed="false">{g.title} <span>{g.count}</span></button>)}
+      </div>)}
+    </div>
+  </aside>}
+  <section id={grouped?'designs':'pdfs'}>
+    <div class="bar">
+      <h2>{grouped?'参考方案':'PDF 文献'}</h2>
+      <span id="total" role="status">{items.length} {grouped?'项':'份'}</span>
+      {grouped && <a id="source" hidden target="_blank" rel="noreferrer">原厂目录 ↗</a>}
+      <button id="reset" hidden>清除筛选</button>
+    </div>
+    <ul>
+      {items.map(item=><li data-groups={item.groups?.join(' ')} data-terms={grouped?[item.id,...item.parts,...termsOf(item)].join(' '):item.id}>
+        {grouped ?
+          <a class="design" href={item.href} target="_blank" rel="noreferrer">
+            <b>{item.title}</b>
+            <small>{item.summary}</small>
+            <span aria-hidden="true">↗</span>
+          </a> :
+          <PdfLink item={item}/>}
+      </li>)}
+    </ul>
+    <div id="empty" hidden>当前范围内没有匹配项。可清除筛选，或<a href="/search/">搜索全站 →</a></div>
+    <div class="pages" hidden>
+      <button id="prev">上一页</button>
+      <span class="mono" id="page"></span>
+      <button id="next">下一页</button>
+    </div>
+  </section>
+</div>
+<script>
+  import '../client/collection.js'
+</script>
+<style>
+ .intro{display:flex;align-items:end;justify-content:space-between;gap:22px;margin:44px 0 40px}
+ h1{margin:8px 0;font-size:clamp(32px,4vw,44px)}
+ p,.search{margin:0}
+ form{flex:0 1 390px;min-width:290px}
+ .search input{border-color:#a8b2c3;border-radius:7px;padding-block:12px}
+ .grouped:has(aside:not([hidden])){display:grid;grid-template-columns:214px minmax(0,1fr);gap:48px}
+ aside select{display:none}
+ aside button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;color:#343b48;border:none;padding:8px 12px;min-height:39px;font-weight:500}
+ aside button[aria-pressed=true]{background:#edf2ff;color:var(--signal);font-weight:650}
+ aside span{font:13px var(--mono);font-variant-numeric:tabular-nums}
+ aside h2{font-size:13px;color:var(--muted);font-weight:500;padding:16px 12px 6px;margin-top:10px;border-top:1px solid #e4e7ee}
+ section{min-width:0;scroll-margin-top:16px}
+ .bar{display:flex;align-items:center;gap:14px;min-height:40px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+ .bar h2{font-size:19px}
+ #total,small{color:var(--muted);font-size:14px}
+ #source{color:var(--muted);margin-left:auto;font-size:14px}
+ #source:not([hidden]) + #reset{margin-left:0}
+ #reset{margin-left:auto;border:0;min-height:28px;padding:0 4px;color:var(--signal)}
+ ul{padding:0;margin:0;list-style:none}
+ .design{display:grid;grid-template-columns:minmax(0,1fr) 195px 20px;gap:18px;align-items:center;min-height:74px;border-bottom:1px solid #d9dfe7;padding:16px 0;overflow-wrap:anywhere}
+ .design b{font-weight:550}
+ .design span{text-align:right;font-size:19px}
+ .design:hover,.design:focus-visible,#empty a{color:var(--signal);text-decoration:none}
+ .design:hover small{color:var(--ink)}
+ .pages{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:32px}
+ #empty{padding:46px 0;color:var(--muted)}
+ @media(max-width:950px){
+   .grouped:has(aside:not([hidden])){grid-template-columns:180px minmax(0,1fr);gap:28px}
+   .design{grid-template-columns:1fr 20px;gap:5px 12px}
+   small{grid-area:2/1;font-size:13px}
+   .design span{grid-area:1/2/3}
+ }
+ @media(max-width:760px){
+   .intro{display:block;margin:26px 0 14px}
+   p{font-size:14px}
+   form{margin-top:20px;min-width:0}
+   .search{max-width:none}
+   .grouped:has(aside:not([hidden])){display:block}
+   .categories{display:none}
+   aside select{display:block;width:100%;min-height:44px;background:white;border:1px solid #a8b2c3;border-radius:6px;padding:8px 12px;font:inherit;color:var(--ink)}
+   .bar{margin-top:22px;gap:8px;flex-wrap:wrap}
+   #source,#reset,#total{font-size:13px}
+   .bar h2{font-size:17px}
+   .design{font-size:15px}
+ }
+</style>

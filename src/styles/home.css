@@ -13,15 +13,15 @@
 .front-copy p{font-size:clamp(16px,1.24vw,18px);line-height:1.9;letter-spacing:.01em;text-wrap:pretty}
 .actions{display:flex;gap:14px;align-items:center;margin-top:32px}
 .actions a{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:52px;padding:0 24px;font-size:16px;font-weight:600;border-radius:6px;transition:background-color .2s, border-color .2s}
-.actions a:hover,.way:hover,.questions>a:hover{text-decoration:none}
+.actions a:hover,.way:hover{text-decoration:none}
 .actions .primary{background:var(--ink);color:#fff}
 .actions .primary:hover{background:var(--signal)}
 .actions .secondary{border:1px solid #c9ccd2}
 .actions .secondary:hover{border-color:var(--ink)}
-.actions svg,.way .step-link span,.questions i{transition:transform .22s}
+.actions svg,.way .step-link span{transition:transform .22s}
 .primary:hover svg{transform:translateX(3px)}
 .secondary:hover svg{transform:translateY(3px)}
-#start,.questions{border-top:1px solid var(--line);scroll-margin-top:86px;padding-top:32px}
+#start{border-top:1px solid var(--line);scroll-margin-top:86px;padding-top:32px}
 .chapter,.step-top,.step-link{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .chapter h2{font-size:clamp(24px,2.14vw,32px);letter-spacing:-.04em}
 .chapter a{font-size:14px;padding:10px 0}
@@ -34,13 +34,8 @@
 .way h3{font-size:22px;line-height:1.45;letter-spacing:-.03em;margin:20px 0 0}
 .way p{font-size:15px;line-height:1.85;margin:10px 0 20px;max-width:22em}
 .step-link{margin-top:auto;justify-content:flex-start;gap:9px;font-size:14px;font-weight:600}
-.way:hover .step-link,.questions>a:hover,.chapter a:hover{color:var(--signal)}
-.way:hover .step-link span,.questions>a:hover i{transform:translate(3px,-3px)}
-.questions .chapter{margin-bottom:20px}
-.questions>a{display:grid;grid-template-columns:1fr 4fr auto;align-items:center;padding:22px 0;border-top:1px solid #e1e3e8;column-gap:12px}
-.questions span{font-size:14px;color:var(--muted)}
-.questions b{font-size:18px;font-weight:550}
-.questions i{font-size:21px;font-style:normal}
+.way:hover .step-link,.chapter a:hover{color:var(--signal)}
+.way:hover .step-link span{transform:translate(3px,-3px)}
 @media(prefers-reduced-motion:no-preference){
  .front-copy{animation:arrive .6s .02s cubic-bezier(.2,.7,.3,1) backwards}
  @keyframes arrive{from{opacity:0;transform:translateY(10px)}}
@@ -81,10 +76,7 @@
  .step-top svg{height:36px;width:46px}
  .way h3{font-size:20px;margin:0}
  .way p{font-size:14px;margin:8px 0 14px;max-width:none}
- #start,.questions{padding-top:22px}
- .questions>a{grid-template-columns:1fr auto;row-gap:4px;padding:18px 0}
- .questions b{grid-area:2/1;font-size:16px}
- .questions i{grid-area:1/2/3/3}
+ #start{padding-top:22px}
  .chapter>span{font-size:11px}
 }
 @media(max-width:370px){
@@ -104,10 +96,11 @@
 .query-box button:hover{background:#163cc4}
 #suggestions{position:absolute;top:calc(100% + 8px);width:100%;background:white;border:1px solid #d6dce6;border-radius:8px;box-shadow:0 15px 36px #0d224319;max-height:min(54dvh,440px);overflow:auto;overscroll-behavior:contain}
 .match-info{color:var(--muted);font-size:14px;padding:12px 18px 6px}
-.matches a{display:grid;grid-template-columns:70px minmax(110px,36%) minmax(0,1fr);gap:14px;align-items:center;padding:11px 18px;outline-offset:-3px}
+.matches a{display:grid;grid-template-columns:70px minmax(110px,1.7fr) minmax(0,1fr);gap:14px;align-items:center;padding:11px 18px;outline-offset:-3px}
 .matches a:hover,.matches a:focus-visible{background:#f1f5ff;text-decoration:none}
 .matches small{color:var(--signal)}
 .matches b,.matches span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.matches a[target=_blank] b{white-space:normal;overflow-wrap:anywhere}
 .matches span{font-size:14px;color:var(--muted)}
 #suggestions button{width:100%;text-align:left;padding:12px 18px;color:var(--signal);border:0;border-radius:0;border-top:1px solid #e1e6ef;outline-offset:-3px}
 @media(max-width:740px){
@@ -121,6 +114,3 @@
  .matches a{grid-template-columns:64px minmax(0,1fr);gap:3px 8px;padding:8px 12px}
  .matches span{grid-column:1/-1;font-size:13px}
 }
-
-.home-pdfs{padding-top:32px;border-top:1px solid var(--line)}
-.home-pdfs .chapter{margin-bottom:16px}

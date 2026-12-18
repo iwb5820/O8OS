@@ -6,6 +6,7 @@
 
 | 对象 | 建档位置 | 如何引用 |
 | --- | --- | --- |
+| 原厂参考设计 | content/designs/厂商.json | designs 命名空间，按厂商、应用或平台检索，同一方案可归多组 |
 | 可独立说明的电路 | content/blocks/短名/index.md，可选同目录 schematic.svg | blocks 使用短名，编号是稳定身份 |
 | 器件类别或具体订货号 | content/components/短名.json | components 使用短名 |
 | PDF 直链 | content/pdfs/短名.json，只填 title 和 url | 可单独发布，pdfs 中写短名 |
@@ -113,9 +114,9 @@ page 仅用于已确认的 PDF 文件页序。印刷页码和章节写入 locato
 
 ## 目录与数据接口
 
-- /knowledge/ 展示全部领域，已收录领域可进入筛选。/blocks/ 每页 24 项，同一维度单选，不同维度求交集。筛选结果可分享，例如 /blocks/?domains=analog&components=resistor。
+- /knowledge/ 展示全部领域，已收录领域可进入筛选。/search/ 每页 24 项，同一维度单选，不同维度求交集。筛选结果可分享，例如 /search/?domains=analog&components=resistor。
 - /knowledge/components/短名/ 与 /knowledge/sources/短名/ 反查关联。资源写一次 related 即可双向显示；共用标签不等于有工程依赖。
 - /knowledge/index.json 包含字典、节点和类型化关系。uses-block、uses-part、cites 均有方向，引用含具体位置。related 为无方向关联，只存一次。
-- /knowledge/search.json 是不含完整正文和图纸的公开检索摘要。/resources/index.json 保留原资源目录。/llms.txt 列出电路与资源的 Markdown 路径。
+- /knowledge/search.json 是不含完整正文和图纸的公开检索摘要。/resources/index.json 保留原资源目录。/llms.txt 列出电路与资源的 Markdown 路径及原厂设计、PDF 直链。
 - 电路保留 /短名.json、/短名.md、可选 /短名.svg，另提供 /blocks/短名/HARDWARE.md。工程资料使用 /resources/短名.md 与 /resources/短名.json。
 - 原件分析、OCR、云端编辑和在线仿真不在本版范围。先整理少量真实样本，再决定是否增加分片检索、数据库与后台。

@@ -1,5 +1,5 @@
 // Both entry points use the same public summaries and multi-word matching.
-const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g,' ')
+export const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g,' ')
 export const splitQuery = query => normalize(query.trim()).split(' ').filter(Boolean)
 // Keep ties in catalogue order. An exact part or publication title should
 // precede pages that mention it only in a tag, summary or citation.

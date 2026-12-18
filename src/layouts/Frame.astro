@@ -2,7 +2,7 @@
 import '../styles/site.css'
 const { title, description, home = false } = Astro.props
 const pages = [
-  ['/', '首页'], ['/blocks/', '电路库'], ['/resources/', '资源目录'], ['/agents/', 'AI 指南']
+  ['/', '首页'], ['/designs/', '参考设计'], ['/blocks/', '电路库'], ['/resources/', '文献库'], ['/agents/', 'AI 指南']
 ]
 const current = Astro.url.pathname
 const pageTitle=home ? 'O8OS · 电路参考库' : title+' · O8OS'
@@ -37,7 +37,7 @@ const canonical=new URL(current,'https://o8os.com').href
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/>
         </svg><span>知识分类</span>
-      </a> : <a class="jump-search" href="/blocks/#search" aria-label="搜索电路与资料" aria-keyshortcuts="/">
+      </a> : <a class="jump-search" href="/search/#search" aria-label="全站搜索" aria-keyshortcuts="/">
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
         <span>搜索</span><kbd>/</kbd>
       </a>}
@@ -51,7 +51,7 @@ const canonical=new URL(current,'https://o8os.com').href
         event.preventDefault()
         const search = document.getElementById('search')
         if(search) search.focus()
-        else location.assign('/blocks/#search')
+        else location.assign('/search/#search')
       })
     </script>
   </body>

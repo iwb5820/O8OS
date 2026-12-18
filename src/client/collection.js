@@ -1,0 +1,82 @@
+import { normalize, searchRecords, splitQuery } from './search.js'
+
+const el = id=>document.getElementById(id)
+const root=document.querySelector('.directory')
+const input=el('search')
+const menu=root.querySelector('select')
+const filters=[...root.querySelectorAll('[data-group]')]
+const size=Number(root.dataset.size)
+const records=[...root.querySelectorAll('li')].map(node=>({
+  node, title:node.querySelector('b').textContent,
+  groups:node.dataset.groups?.split(' '),
+  search:normalize(node.textContent+' '+node.dataset.terms),
+}))
+let page=1
+
+function render(sync=true){
+  const group=menu?.value
+  const terms=splitQuery(input.value)
+  const filtered=group?records.filter(r=>r.groups.includes(group)):records
+  const hits=searchRecords(filtered,terms)
+  const pages=Math.max(1,Math.ceil(hits.length/size))
+  page=Math.max(1,Math.min(page,pages))
+  root.querySelector('ul').replaceChildren(...hits.slice((page-1)*size,page*size).map(r=>r.node))
+  for(const button of filters){
+    const selected=group===button.dataset.group
+    button.setAttribute('aria-pressed',String(selected))
+    if(selected){
+      el('source').hidden=!group
+      if(group)el('source').href=button.dataset.source
+    }
+  }
+  el('total').textContent=hits.length+(menu?' 项':' 份')
+  el('reset').hidden=!(group||terms.length)
+  el('empty').hidden=!!hits.length
+  el('empty').querySelector('a').href='/search/?'+new URLSearchParams({q:input.value.trim()})
+  root.querySelector('.pages').hidden=pages===1
+  el('page').textContent=page+' / '+pages
+  el('prev').disabled=page<=1
+  el('next').disabled=page>=pages
+  if(!sync)return
+  const url=new URL(location.href)
+  for(const [key,value] of Object.entries({q:input.value.trim(),group,page:page>1?page:null})){
+    if(value)url.searchParams.set(key,value)
+    else url.searchParams.delete(key)
+  }
+  url.hash=''
+  if(url.href!==location.href)history.replaceState(history.state,'',url)
+}
+function restore(){
+  const params=new URLSearchParams(location.search)
+  input.value=params.get('q')||''
+  if(menu){
+    const id=params.get('group')
+    menu.value=filters.some(f=>f.dataset.group===id)?id:''
+  }
+  page=parseInt(params.get('page'),10)||1
+  render(false)
+}
+function update(){page=1;render()}
+function turn(by){page+=by;render();root.querySelector('section').scrollIntoView()}
+input.form.onsubmit=e=>{e.preventDefault();root.querySelector('li a')?.focus()}
+input.oninput=e=>{if(!e.isComposing)update()}
+input.oncompositionend=update
+if(menu){
+  root.querySelector('aside').hidden=false
+  menu.onchange=update
+  for(const button of filters)button.onclick=()=>{
+    menu.value=button.dataset.group
+    update()
+    if(root.getBoundingClientRect().top<0)root.scrollIntoView()
+  }
+}
+el('reset').onclick=()=>{
+  input.value=''
+  if(menu)menu.value=''
+  update()
+  input.focus()
+}
+el('prev').onclick=()=>turn(-1)
+el('next').onclick=()=>turn(1)
+window.addEventListener('popstate',restore)
+restore()

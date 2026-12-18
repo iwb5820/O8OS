@@ -9,7 +9,7 @@ const neighbors=graph.links(item)
 const documents=neighbors.filter(l=>l.section==='pdfs')
 const links=neighbors.filter(l=>!['sources','pdfs'].includes(l.section))
 const terms=Object.entries(labels(item)).filter(([k])=>k!=='components').flatMap(([k,values])=>values.map(value=>({
-  label:termName(k,value),title:taxonomy.labels[k],href:'/blocks/?'+new URLSearchParams({[k]:value})
+  label:termName(k,value),title:taxonomy.labels[k],href:'/search/?'+new URLSearchParams({[k]:value})
 })))
 ---
 <div class="relations">
@@ -22,7 +22,7 @@ const terms=Object.entries(labels(item)).filter(([k])=>k!=='components').flatMap
       <a class="edge" href={l.href}><small>{sectionTitles[l.section]}</small>{l.title} ↗</a>
       {l.locations && <CitationLocations source={item} locations={l.locations}/>}
     </div>)}
-    {links.length>12 && <a class="edge" href={'/blocks/?linked='+encodeURIComponent(item.key)}>查看全部关联 →</a>}
+    {links.length>12 && <a class="edge" href={'/search/?linked='+encodeURIComponent(item.key)}>查看全部关联 →</a>}
   </>}
 </div>
 <style>

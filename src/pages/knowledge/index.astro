@@ -1,7 +1,7 @@
 ---
 import Frame from '../../layouts/Frame.astro'
 import {taxonomy} from '../../data/terms.js'
-import {graph,components,references,pdfs} from '../../data/resources.js'
+import {graph,components,references,pdfs,designs} from '../../data/resources.js'
 const domains=Object.entries(taxonomy.domains)
 ---
 <Frame title="工程知识分类" description="按技术领域、器件和文献浏览电路与工程资料。">
@@ -10,10 +10,11 @@ const domains=Object.entries(taxonomy.domains)
     <h1>工程知识分类</h1>
     <p>同一设计可以跨越多个领域。选一个领域，再按接口、器件或主题缩小范围。</p>
     <div class="downloads">
-      <a href="/blocks/">浏览全部 →</a>
-      {components.length>0 && <a href="/blocks/?section=components">器件　{components.length} ↗</a>}
-      {pdfs.length>0 && <a href="/blocks/?section=pdfs">PDF 文献　{pdfs.length} ↗</a>}
-      {references.length>0 && <a href="/blocks/?section=sources">文献　{references.length} ↗</a>}
+      <a href="/search/">浏览全部 →</a>
+      {designs.length>0 && <a href="/designs/">参考设计　{designs.length} ↗</a>}
+      {components.length>0 && <a href="/blocks/#components">器件　{components.length} ↗</a>}
+      {pdfs.length>0 && <a href="/resources/">PDF 文献　{pdfs.length} ↗</a>}
+      {references.length>0 && <a href="/search/?section=sources">文献　{references.length} ↗</a>}
       <a href="/knowledge/index.json">分类与关联 JSON ↗</a>
     </div>
   </div>
@@ -23,7 +24,7 @@ const domains=Object.entries(taxonomy.domains)
       <div class="domain-grid">{domains.filter(([,t])=>t.group===group).map(([id,t])=>{
         const count=graph.counts[id]
         const Tag=count?'a':'div'
-        return <Tag class="topic" href={count?'/blocks/?domains='+id:undefined}>
+        return <Tag class="topic" href={count?'/search/?domains='+id:undefined}>
           <div class="mono">{t.en}</div>
           <h3>{t.label} {count>0 && <span>{count} ↗</span>}</h3>
           <p>{t.scope}</p>

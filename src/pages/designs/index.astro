@@ -1,0 +1,11 @@
+---
+import Frame from '../../layouts/Frame.astro'
+import Collection from '../../components/Collection.astro'
+import { designs, designGroups } from '../../data/resources.js'
+---
+<Frame title="参考设计" description="按应用和芯片平台筛选原厂参考设计，查找电源、汽车电子、电池管理和 FPGA 方案。">
+  <Collection title="参考设计" kicker="01　/　REFERENCE DESIGNS"
+    hint="按应用或芯片平台筛选，点击标题打开原厂方案页。"
+    placeholder="搜方案或型号，如 MP2731、Zynq"
+    items={designs} groups={designGroups}/>
+</Frame>

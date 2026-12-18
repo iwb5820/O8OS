@@ -6,9 +6,9 @@ const dist = path.resolve('dist')
 const read = file => readFileSync(path.join(dist,file),'utf8')
 const pages = readdirSync(dist,{recursive:true}).filter(f=>f.endsWith('.html'))
 const index = JSON.parse(read('resources/index.json'))
-const library = read('blocks/index.html')
+const library = read('search/index.html')
 const home = read('index.html')
-assert.match(home, /<form[^>]+action="\/blocks\/"[^>]*>[\s\S]*?<input[^>]+name="q"/, '首页搜索应将关键词带入电路库')
+assert.match(home, /<form[^>]+action="\/search\/"[^>]*>[\s\S]*?<input[^>]+name="q"/, '首页搜索应将关键词带入全站搜索')
 assert.ok(home.indexOf('id="search"') < home.indexOf('<h1') && !home.includes('id="parameters"'))
 assert.ok(library.includes('id="search"'), '缺少检索入口')
 const search = JSON.parse(read('knowledge/search.json'))
@@ -18,9 +18,9 @@ const routes = new Set(search.map(item=>item.href))
 assert.equal(keys.size,graph.nodes.length)
 for(const node of graph.nodes){
   assert.ok(keys.has(node.key),node.key)
-  if(node.section==='pdfs'){
+  if(node.section==='designs'||node.section==='pdfs'){
     assert.equal(new URL(node.href).protocol,'https:')
-    assert.ok(index.pdfs.some(pdf=>pdf.title===node.title && pdf.href===node.href))
+    assert.ok(index[node.section].some(item=>item.title===node.title && item.href===node.href))
     assert.ok(read('llms.txt').includes(node.href))
     continue
   }
@@ -40,9 +40,17 @@ for(const block of index.blocks){
   assert.ok(read('llms.txt').includes('/'+block.id+'.md'))
 }
 const sitemap=read('sitemap.xml')
+for(const route of ['designs','search','resources','blocks'])assert.ok(sitemap.includes('/'+route+'/</loc>'))
+assert.equal(new Set(index.designs.map(d=>d.href)).size,index.designs.length)
+const designs=read('designs/index.html')
+for(const item of index.designs){
+  assert.ok(designs.includes('href="'+item.href+'"'),item.title)
+  assert.ok(!sitemap.includes(item.href))
+  for(const id of item.groups)assert.ok(index.designGroups.some(g=>g.id===id),id)
+}
 assert.ok(read('404.html').includes('noindex'))
 for(const node of graph.nodes){
-  if(node.section!=='pdfs')assert.ok(sitemap.includes('<loc>https://o8os.com'+node.href+'</loc>'))
+  if(node.href.startsWith('/'))assert.ok(sitemap.includes('<loc>https://o8os.com'+node.href+'</loc>'))
 }
 assert.ok(!pages.some(file=>read(file).includes('HIDDEN_ONLY_PRIVATE')))
 const root = 'https://o8os.com'

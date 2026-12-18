@@ -13,6 +13,7 @@ function restore(){
   page = Math.max(1,parseInt(params.get('page'),10)||1)
   search.value=params.get('q')||''
   for(const f of facets) f.value=params.get(f.dataset.key)||''
+  if(facets.some(f=>f.value&&f.closest('details')))el('more').open=true
   if(location.hash==='#search') search.focus()
 }
 function row(item){
@@ -20,6 +21,7 @@ function row(item){
   const anchor=document.createElement('a')
   anchor.className='row'
   anchor.href=item.href
+  if(item.section==='designs'){anchor.target='_blank';anchor.rel='noreferrer'}
   if(item.section==='circuits') anchor.id=item.key.slice(9)
   const add=(tag,text)=>{
     const child=document.createElement(tag)

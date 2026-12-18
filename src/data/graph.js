@@ -37,7 +37,7 @@ export function buildGraph(entries,sectionTitles) {
   const results=entries.map(item=>{
     const {key,summary}=item
     const extras=[item.id,sectionTitles[item.section],item.en,item.category,item.formula,item.wiring,
-      item.note,item.limit,item.code,item.inputs?.join(' '),item.source,...(item.files??[]).map(file=>file.title),
+      item.parts?.join(' '),item.note,item.limit,item.code,item.inputs?.join(' '),item.source,...(item.files??[]).map(file=>file.title),
       ...(item.citations??[]).flatMap(c=>[c.locator,c.purpose]),...termsOf(item)]
     for(const id of item.pdfs??[])extras.push(nodes.get('pdfs:'+id).title)
     for(const c of item.components??[])extras.push(nodes.get('components:'+c).title)

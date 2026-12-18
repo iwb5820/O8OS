@@ -1,21 +1,21 @@
 ---
 import Frame from '../layouts/Frame.astro'
-import { pdfs } from '../data/resources.js'
-import PdfLink from '../components/PdfLink.astro'
+import { pdfs, designs } from '../data/resources.js'
+import { modules } from '../data/modules.js'
 import HomeSearch from '../components/HomeSearch.astro'
 import Chip from '../components/Chip.astro'
 import '../styles/home.css'
 
 const steps = [
-  {label:'读懂接线', en:'SCHEMATIC', href:'/blocks/',
-   copy:'从电路库选一个模块，对照原理图，弄清每个元件接在哪里、起什么作用。', link:'浏览电路'},
-  {label:'核对参数', en:'CALCULATION', href:'/blocks/divider/#parameters',
-   copy:'输入你的电压和阻值，切换负载，看看计算结果为什么会变。', link:'试一次复算'},
-  {label:'交给 AI 复核', en:'AI CONTEXT', href:'/agents/',
-   copy:'点击「复制给 AI」，把接线、公式、当前读数和适用条件一起带入对话。', link:'查看提问示例'},
+  {label:'参考设计', count:designs.length+' 项', en:'DESIGNS', href:'/designs/',
+   copy:'按应用或芯片平台找方案。选中感兴趣的设计，直达原厂页面。', link:'查找方案'},
+  {label:'电路库', count:modules.length+' 个', en:'CIRCUITS', href:'/blocks/',
+   copy:'对照原理图修改电路参数，把公式、读数和适用条件一起复制给 AI。', link:'看图复算'},
+  {label:'文献库', count:pdfs.length+' 份', en:'DOCUMENTS', href:'/resources/',
+   copy:'用文档编号或标题关键词查找应用笔记，直接打开原厂 PDF。', link:'查找文献'},
 ]
 ---
-<Frame home title="O8OS" description="给工程师与 AI 共用的电路参考库。看图理解接线，按实际条件复算参数，再把公式、假设和设计限制交给 AI 复核。">
+<Frame home title="O8OS" description="给工程师与 AI 共用的电路参考库。按型号查找原厂参考设计和应用笔记，读原理图，复算电路参数。">
   <HomeSearch/>
   <section class="opening" aria-labelledby="intro">
     <div class="front-copy">
@@ -24,9 +24,9 @@ const steps = [
         O8OS &nbsp;/&nbsp; HARDWARE REFERENCE
       </div>
       <h1 id="intro">看懂电路，<br/>也让 <span>AI</span> 读懂。</h1>
-      <p>给工程师和 AI 共用的电路参考库。<br/>从原理图到计算公式，每一步都带上适用条件。</p>
+      <p>按型号找原厂方案，按编号查应用笔记。<br/>看原理图、复算参数，把设计条件交给 AI 复核。</p>
       <div class="actions">
-        <a class="primary" href="/blocks/">探索电路库 <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
+        <a class="primary" href="/designs/">浏览参考设计 <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
         <a class="secondary" href="#start">如何使用 <svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 1V16M3 10L9 16L15 10"/></svg></a>
       </div>
     </div>
@@ -34,8 +34,8 @@ const steps = [
   </section>
   <section id="start" aria-labelledby="start-heading">
     <div class="chapter">
-      <h2 id="start-heading">从一张图开始</h2>
-      <span>QUICK START</span>
+      <h2 id="start-heading">你想从哪里开始？</h2>
+      <a href="/agents/">如何交给 AI 复核 →</a>
     </div>
     <div class="steps">
       {steps.map((item,i)=>
@@ -51,11 +51,11 @@ const steps = [
                 <g stroke="var(--signal)"><circle cx="19.5" cy="9" r="4.5"/><circle cx="38" cy="22" r="4.5"/><circle cx="24.5" cy="35" r="4.5"/></g>
               </>}
               {i===2 && <>
-                <path d="M32 7H5V36H47V22M11 16L17 21L11 26M22 26H29"/>
-                <path stroke="var(--signal)" d="M43 1C43 8 46 12 54 12C46 12 43 15 43 23C43 15 39 12 32 12C39 12 43 8 43 1Z"/>
+                <path d="M13 4H35L44 13V40H13ZM35 4V13H44M20 20H36M20 26H36M20 32H29"/>
+                <path stroke="var(--signal)" d="M7 10V35M3 14V31"/>
               </>}
             </svg>
-            <span>0{i+1}　/　{item.en}</span>
+            <span>{item.en}　/　{item.count}</span>
           </div>
           <h3>{item.label}</h3>
           <p>{item.copy}</p>
@@ -64,26 +64,11 @@ const steps = [
       )}
     </div>
   </section>
-  <section class="questions" aria-labelledby="questions-heading">
-    <div class="chapter">
-      <h2 id="questions-heading">带着问题找电路</h2>
-      <a href="/resources/">全部资源 ↗</a>
-    </div>
-    <a href="/blocks/divider/"><span>电阻分压</span><b>接上负载后，输出电压为什么变低了？</b><i aria-hidden="true">↗</i></a>
-    <a href="/blocks/lowpass/"><span>RC 低通滤波</span><b>电容加倍，截止频率怎么变？</b><i aria-hidden="true">↗</i></a>
-    <a href="/blocks/led/"><span>LED 限流</span><b>知道供电电压和目标电流，该串多大的电阻？</b><i aria-hidden="true">↗</i></a>
-  </section>
-  {pdfs.length>0 && <section class="home-pdfs" aria-labelledby="pdf-heading">
-    <div class="chapter">
-      <h2 id="pdf-heading">PDF 文献</h2>
-      <a href="/resources/#pdfs">浏览文献 →</a>
-    </div>
-    {pdfs.slice(0,3).map(item=><PdfLink item={item}/>)}
-  </section>}
   <script is:inline>
     // Preserve links shared before the library got its own page.
     if (/^#(library|basic|circuits|divider|led|lowpass|guides|simulation|projects|calculators)$/.test(location.hash)) {
-      location.replace('/blocks/' + location.hash)
+      const docs = /^#(guides|simulation|projects|calculators)$/.test(location.hash)
+      location.replace((docs ? '/resources/' : '/blocks/') + location.hash)
     }
   </script>
 </Frame>

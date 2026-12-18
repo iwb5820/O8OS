@@ -6,6 +6,7 @@
 local/inbox/ ── 手动清点 ── local/inventory.json （不上站）
           人工整理、确认出处与公开范围
 content/taxonomy.json                分类与规范词
+content/designs/*.json              原厂设计目录与分组，按链接去重
 content/blocks/**/index.md           电路与可选 schematic.svg
 content/components/*.json            器件类别或具体订货号
 content/pdfs/*.json                  公开标题和原厂直链
@@ -24,7 +25,7 @@ dist/ → Cloudflare Workers 静态资源
 
 ## 浏览与数据
 
-- 首页和 /blocks/ 通过 src/client/search.js 共用 /knowledge/search.json 的公开摘要。首页用 suggestions.js 预览前 5 项，电路库用 library.js 组合筛选，每页最多 24 条。详情最多直接显示 12 条关联，更多走 linked 筛选。/resources/ 每类预览 6 条。
+- 首页和 /search/ 通过 src/client/search.js 共用 /knowledge/search.json 的公开摘要。首页用 suggestions.js 预览前 5 项，全站搜索用 library.js 组合筛选，每页最多 24 条。/blocks/ 显示电路图与器件，旧筛选链接保留参数转到 /search/。/designs/ 与 /resources/ 通过 Collection.astro 输出原站链接，collection.js 按查询参数在本地筛选，每页最多 20 条。
 - /knowledge/ 为领域入口。/knowledge/index.json 提供机器字典、节点、关系、器件和文献。/resources/index.json 保留旧字段。/agents/ 提供使用说明。
 - 网址由文件短名派生。src/pages/[...artifact].js 输出静态文件。src/data/exports.js 提供格式化函数。构建不修改 public。tests/legacy/ 是旧版导出回归基准。不得把旧文件复制回 public 与新路由冲突。
 - 数量级验证限内存中 1,000 个合成工程关联。生产站仍为静态构建，检索为浏览器线性筛选。大规模正文检索与分片待真实需求再选型。

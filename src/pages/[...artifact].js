@@ -1,5 +1,5 @@
 import { modules } from '../data/modules.js'
-import { graph,resources,components,references,pdfs } from '../data/resources.js'
+import { graph,resources,components,references,pdfs,designs } from '../data/resources.js'
 import { taxonomy } from '../data/terms.js'
 import { markdown,jsonRecord } from '../data/exports.js'
 
@@ -20,6 +20,7 @@ export function getStaticPaths(){
     if(m.svg)add(base+'.svg',m.svg,'image/svg+xml')
     llms.push('- ['+m.title+'](/'+base+'.md)')
   }
+  if(designs.length)llms.push('','## 原厂参考设计','',...designs.map(item=>'- ['+item.title+']('+item.href+') · '+item.summary))
   if(pdfs.length)llms.push('','## PDF 文献','',...pdfs.map(item=>'- ['+item.title+']('+item.href+')'))
   add('llms.txt',llms.join('\n')+'\n','text/plain')
   add('knowledge/index.json',{version:1,taxonomy,nodes:graph.nodes,edges:graph.edges,components,references})

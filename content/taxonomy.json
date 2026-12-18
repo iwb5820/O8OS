@@ -358,6 +358,10 @@
       }
     },
     "vendors": {
+      "mps": {
+        "label": "MPS",
+        "aliases": ["Monolithic Power Systems", "芯源系统"]
+      },
       "espressif": {
         "label": "Espressif",
         "aliases": [
