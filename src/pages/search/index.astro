@@ -4,7 +4,9 @@ import PdfLink from '../../components/PdfLink.astro'
 import Frame from '../../layouts/Frame.astro'
 import { graph,sectionTitles,components } from '../../data/resources.js'
 import { taxonomy,termName } from '../../data/terms.js'
-const all=graph.results
+const boardsOnly=Astro.props.boardsOnly===true
+const all=boardsOnly?graph.results.filter(r=>r.section==='boards'):graph.results
+const heading=boardsOnly?'评估板':'全站搜索'
 const pageSize=24
 const parts=new Map(components.map(item=>[item.id,item.name]))
 const facets=Object.entries({section:'内容类型',...taxonomy.labels}).map(([key,label])=>{
@@ -13,32 +15,32 @@ const facets=Object.entries({section:'内容类型',...taxonomy.labels}).map(([k
     value,title:key==='section'?sectionTitles[value]:key==='components'?parts.get(value):termName(key,value)
   }))
   return {key,label,options}
-}).filter(f=>f.options.length)
+}).filter(f=>f.options.length&&!boardsOnly)
 ---
-<Frame title="全站搜索" description="按用途、技术领域、接口、器件与出处查找电路和参考工程。">
+<Frame title={heading} description={boardsOnly?"按型号查找英飞凌评估板和配套文献。":"按用途、技术领域、接口、器件与出处查找电路和参考工程。"}>
   <div class="lead">
-    <div class="mono">O8OS　/　SEARCH</div>
-    <h1>全站搜索</h1>
-    <p>按名称、用途或出处查找，用空格组合关键词。也可以<a href="/knowledge/">从技术领域开始 ↗</a></p>
+    <div class="mono">O8OS　/　{boardsOnly?'EVALUATION BOARDS':'SEARCH'}</div>
+    <h1>{heading}</h1>
+    {boardsOnly ? <p>按型号查找英飞凌评估板，点击标题打开原厂页面。<a href="/designs/">浏览参考设计 →</a></p> : <p>按名称、用途或出处查找，用空格组合关键词。也可以<a href="/knowledge/">从技术领域开始 ↗</a></p>}
     <label class="search">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
-      <input id="search" aria-label="全站搜索" type="search" placeholder="搜索参考设计、电路、型号或文献"/>
+      <input id="search" aria-label={heading} type="search" placeholder={boardsOnly?"搜索板卡型号，如 ISO1H811G":"搜索参考设计、评估板、电路、型号或文献"}/>
     </label>
     <div class="facets" hidden>
       {facets.slice(0,2).map(facet=><Facet facet={facet}/>)}
-      <details id="more"><summary>更多筛选</summary>
+      {!boardsOnly && <details id="more"><summary>更多筛选</summary>
         <div>{facets.slice(2).map(facet=><Facet facet={facet}/>)}</div>
-      </details>
+      </details>}
       <button id="clear" hidden>清除筛选</button>
     </div>
     <p id="relation" hidden></p>
     <p id="failure" role="alert" hidden>检索索引未载入。请刷新，或前往<a href="/resources/">文献库</a>。</p>
   </div>
-  <section id="library" data-size={pageSize} data-titles={JSON.stringify(sectionTitles)}>
+  <section id="library" data-scope={boardsOnly?"boards":undefined} data-size={pageSize} data-titles={JSON.stringify(sectionTitles)}>
     <div class="line heading" id="circuits"><h2 id="basic">搜索结果</h2><span class="mono" id="count" aria-live="polite">{all.length} 项</span></div>
     <div id="results">
       {all.slice(0,pageSize).map(item=>item.section==='pdfs' ? <PdfLink item={item}/> :
-        <a class="row" href={item.href} target={item.section==="designs"?"_blank":undefined} rel={item.section==="designs"?"noreferrer":undefined} id={item.section==='circuits'?item.key.split(':')[1]:undefined}>
+        <a class="row" href={item.href} target={["designs","boards"].includes(item.section)?"_blank":undefined} rel={["designs","boards"].includes(item.section)?"noreferrer":undefined} id={item.section==='circuits'?item.key.split(':')[1]:undefined}>
           <small>{sectionTitles[item.section]}</small><b>{item.title}</b><span>{item.summary}</span><small>{item.section==='circuits'?'草稿 · 未实测':''}</small><span aria-hidden="true">↗</span>
         </a>
       )}
@@ -48,6 +50,9 @@ const facets=Object.entries({section:'内容类型',...taxonomy.labels}).map(([k
   </section>
 </Frame>
 <style>
+ #results :global(.paired){border-bottom:1px solid var(--line);padding-bottom:10px}
+ #results :global(.paired>a:first-child){border-bottom:0;padding-bottom:6px}
+ #results :global(.paired>a:not(:first-child)){display:inline-block;color:var(--signal);font-size:14px;padding:6px 12px 6px 0}
  .lead a{color:var(--signal)}
  .search{max-width:680px}
  .facets,.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}

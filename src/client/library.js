@@ -6,6 +6,7 @@ const search = el('search')
 const size = Number(el('library').dataset.size)
 const titles = JSON.parse(el('library').dataset.titles)
 const facets = [...document.querySelectorAll('[data-key]')]
+const related=new Map()
 let page=1, linked='', records
 function restore(){
   const params = new URLSearchParams(location.search)
@@ -17,11 +18,30 @@ function restore(){
   if(location.hash==='#search') search.focus()
 }
 function row(item){
+  const anchor=resultLink(item)
+  if(!['boards','pdfs'].includes(item.section))return anchor
+  const links=item.neighbors.map(key=>related.get(key)).filter(Boolean)
+  if(!links.length)return anchor
+  const group=document.createElement('div')
+  group.className='paired'
+  group.append(anchor)
+  for(const target of links){
+    const link=document.createElement('a')
+    link.href=target.href
+    link.target='_blank'
+    link.rel='noreferrer'
+    link.title=target.title
+    link.textContent=target.section==='pdfs'?'配套 PDF ↗':target.title+' ↗'
+    group.append(link)
+  }
+  return group
+}
+function resultLink(item){
   if(item.section==='pdfs')return pdfLink(item)
   const anchor=document.createElement('a')
   anchor.className='row'
   anchor.href=item.href
-  if(item.section==='designs'){anchor.target='_blank';anchor.rel='noreferrer'}
+  if(item.section==='designs'||item.section==='boards'){anchor.target='_blank';anchor.rel='noreferrer'}
   if(item.section==='circuits') anchor.id=item.key.slice(9)
   const add=(tag,text)=>{
     const child=document.createElement(tag)
@@ -89,7 +109,9 @@ search.onkeydown=e=>{
 window.addEventListener('popstate',()=>{restore();render(false)})
 window.addEventListener('hashchange',()=>{if(location.hash==='#search')search.focus()})
 loadIndex(titles).then(data=>{
-  records=data
+  for(const item of data)if(['boards','pdfs'].includes(item.section))related.set(item.key,item)
+  const scope=el('library').dataset.scope
+  records=scope?data.filter(item=>item.section===scope):data
   document.querySelector('.facets').hidden=false
   render(false)
   const target=location.hash.slice(1)

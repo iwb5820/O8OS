@@ -13,15 +13,16 @@ assert.ok(home.indexOf('id="search"') < home.indexOf('<h1') && !home.includes('i
 assert.ok(library.includes('id="search"'), '缺少检索入口')
 const search = JSON.parse(read('knowledge/search.json'))
 const graph = JSON.parse(read('knowledge/index.json'))
+const llms=read('llms.txt')
 const keys = new Set(search.map(item=>item.key))
 const routes = new Set(search.map(item=>item.href))
 assert.equal(keys.size,graph.nodes.length)
 for(const node of graph.nodes){
   assert.ok(keys.has(node.key),node.key)
-  if(node.section==='designs'||node.section==='pdfs'){
+  if(node.section==='boards'||node.section==='designs'||node.section==='pdfs'){
     assert.equal(new URL(node.href).protocol,'https:')
     assert.ok(index[node.section].some(item=>item.title===node.title && item.href===node.href))
-    assert.ok(read('llms.txt').includes(node.href))
+    assert.ok(llms.includes(node.href))
     continue
   }
   assert.ok(read(node.href.slice(1)+'index.html').includes('<h1'),node.href)
@@ -37,11 +38,15 @@ for(const block of index.blocks){
   const data = JSON.parse(read(block.data.slice(1)))
   assert.equal(data.id,block.id)
   assert.equal(data.status,block.status)
-  assert.ok(read('llms.txt').includes('/'+block.id+'.md'))
+  assert.ok(llms.includes('/'+block.id+'.md'))
 }
 const sitemap=read('sitemap.xml')
-for(const route of ['designs','search','resources','blocks'])assert.ok(sitemap.includes('/'+route+'/</loc>'))
+for(const route of ['boards','designs','search','resources','blocks'])assert.ok(sitemap.includes('/'+route+'/</loc>'))
 assert.equal(new Set(index.designs.map(d=>d.href)).size,index.designs.length)
+assert.equal(new Set(index.boards.map(b=>b.href)).size,index.boards.length)
+for(const board of index.boards){
+  for(const id of board.pdfs)assert.ok(graph.edges.some(edge=>edge.from==='boards:'+board.id&&edge.to==='pdfs:'+id))
+}
 const designs=read('designs/index.html')
 for(const item of index.designs){
   assert.ok(designs.includes('href="'+item.href+'"'),item.title)

@@ -1,6 +1,6 @@
 ---
 import Frame from '../layouts/Frame.astro'
-import { pdfs, designs } from '../data/resources.js'
+import { boards, pdfs, designs } from '../data/resources.js'
 import { modules } from '../data/modules.js'
 import HomeSearch from '../components/HomeSearch.astro'
 import Chip from '../components/Chip.astro'
@@ -35,7 +35,7 @@ const steps = [
   <section id="start" aria-labelledby="start-heading">
     <div class="chapter">
       <h2 id="start-heading">你想从哪里开始？</h2>
-      <a href="/agents/">如何交给 AI 复核 →</a>
+      <a href="/boards/">评估板 · {boards.length} 个型号 →</a>
     </div>
     <div class="steps">
       {steps.map((item,i)=>

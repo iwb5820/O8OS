@@ -1,4 +1,4 @@
-import { resources, sections, pdfs, designs, designGroups } from '../../data/resources.js'
+import { boards, resources, sections, pdfs, designs, designGroups } from '../../data/resources.js'
 import { modules } from '../../data/modules.js'
 import { indexEntry } from '../../data/catalog.js'
 import { labels } from '../../data/terms.js'
@@ -9,6 +9,7 @@ export function GET() {
     data:'/'+m.id+'.json',markdown:'/'+m.id+'.md', ...labels(m),
   }))
   return Response.json({version:1,blocks,sections,designGroups,
+    boards:boards.map(({id,title,href,pdfs})=>({id,title,href,pdfs})),
     designs:designs.map(({id,title,href,groups,parts})=>({id,title,href,groups,parts})),
     pdfs:pdfs.map(({id,title,href})=>({id,title,href})),items:resources.map(indexEntry),knowledge:'/knowledge/index.json'})
 }
