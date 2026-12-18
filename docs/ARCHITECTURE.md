@@ -26,6 +26,7 @@ dist/ → Cloudflare Workers 静态资源
 
 ## 浏览与数据
 
+- /chips/ 单独加载 /chips/index.json 中的芯片搜索摘要，由全站结果筛出。详情页从板卡及方案索引汇总，板卡 PDF 不直接挂到芯片。/designs/power/ 在本页用 src/client/power.js 按原厂参数筛选，条件写入网址。/tools/ 复用资源条目和导出，默认只跳转原站。
 - 首页和 /search/ 通过 src/client/search.js 共用 /knowledge/search.json 的公开摘要。首页用 suggestions.js 预览前 5 项，全站搜索用 library.js 组合筛选，每页最多 24 条。/blocks/ 显示电路图与器件，旧筛选链接保留参数转到 /search/。/designs/ 与 /resources/ 通过 Collection.astro 输出原站链接，collection.js 按查询参数在本地筛选，每页最多 20 条。
 - /boards/ 使用搜索页的板卡筛选模式。chip 匹配原厂器件型号，linked 匹配文献节点，categories 匹配资料类型。仅有关联数据的板卡生成详情。/boards/短名.md 和 /boards/短名.json 来自同一份公开记录，详情的复制按钮复用 Markdown。
 - /resources/ 首屏静态输出 20 份文献。/resources/documents.json 提供轻量列表，浏览器只渲染当前页。厂商和文献类型分组由 src/data/documents.js 统一定义。/resources/index.json 仍保留原厂 href，detail 指向站内详情。

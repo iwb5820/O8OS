@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 原厂参考设计 | content/designs/厂商.json | designs 命名空间，按厂商、应用或平台检索，同一方案可归多组 |
 | 可独立说明的电路 | content/blocks/短名/index.md，可选同目录 schematic.svg | blocks 使用短名，编号是稳定身份 |
+| 芯片型号 | 从原厂板卡 partLinks、参考设计 devices 生成 | chips 按厂商和完整型号建档，uses-chip 指向芯片 |
 | 器件类别或具体订货号 | content/components/短名.json | components 使用短名 |
 | PDF 直链 | content/pdfs/短名.json，只填 title 和 url | 可单独发布，pdfs 中写短名 |
 | 文献的某个版本 | content/sources/短名.json | citations 中写 id 和 locator，可选 page 和 purpose |

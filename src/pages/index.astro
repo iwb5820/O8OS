@@ -1,18 +1,19 @@
 ---
 import Frame from '../layouts/Frame.astro'
-import { boards, pdfs, designs } from '../data/resources.js'
-import { modules } from '../data/modules.js'
+import { pdfs, designs, chips, resources } from '../data/resources.js'
+import { isTool } from '../data/tools.js'
 import HomeSearch from '../components/HomeSearch.astro'
 import Chip from '../components/Chip.astro'
 import '../styles/home.css'
 
+const toolCount=resources.filter(item=>isTool(item.section)).length
 const steps = [
   {label:'参考设计', count:designs.length+' 项', en:'DESIGNS', href:'/designs/',
    copy:'按应用或芯片平台找方案。选中感兴趣的设计，直达原厂页面。', link:'查找方案'},
-  {label:'评估板', count:boards.length+' 个', en:'BOARDS', href:'/boards/',
-   copy:'按芯片型号查板卡，找配套手册、PCB 文件和仿真模型。', link:'查板卡资料'},
-  {label:'电路库', count:modules.length+' 个', en:'CIRCUITS', href:'/blocks/',
-   copy:'对照原理图修改电路参数，把公式、读数和适用条件一起复制给 AI。', link:'看图复算'},
+  {label:'芯片库', count:chips.length+' 款', en:'CHIPS', href:'/chips/',
+   copy:'输入型号，查关联的原厂方案和板卡，再找手册、PCB 文件和模型。', link:'查芯片资料'},
+  {label:'工具箱', count:toolCount+' 项', en:'TOOLS', href:'/tools/',
+   copy:'用原厂工具设计电源、仿真功率损耗，也可以打开站内电路示例复算。', link:'打开工具箱'},
   {label:'文献库', count:pdfs.length+' 份', en:'DOCUMENTS', href:'/resources/',
    copy:'查数据手册和应用笔记，从文献反查使用它的评估板。', link:'查找文献'},
 ]
@@ -26,9 +27,9 @@ const steps = [
         O8OS &nbsp;/&nbsp; HARDWARE REFERENCE
       </div>
       <h1 id="intro">看懂电路，<br/>也让 <span>AI</span> 读懂。</h1>
-      <p>按型号找原厂方案、评估板和应用笔记。<br/>看原理图、复算参数，把设计条件交给 AI 复核。</p>
+      <p>按参数找方案，按芯片查评估板和原厂文献。<br/>用专业工具复算，把设计资料交给 AI 复核。</p>
       <div class="actions">
-        <a class="primary" href="/designs/">浏览参考设计 <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
+        <a class="primary" href="/designs/power/">按参数选电源 <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
         <a class="secondary" href="#start">如何使用 <svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 1V16M3 10L9 16L15 10"/></svg></a>
       </div>
     </div>

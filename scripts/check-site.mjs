@@ -48,7 +48,7 @@ for(const block of index.blocks){
   assert.ok(llms.includes('/'+block.id+'.md'))
 }
 const sitemap=read('sitemap.xml')
-for(const route of ['boards','designs','search','resources','blocks'])assert.ok(sitemap.includes('/'+route+'/</loc>'))
+for(const route of ['boards','designs','search','resources','blocks','chips','tools','designs/power'])assert.ok(sitemap.includes('/'+route+'/</loc>'))
 assert.equal(new Set(index.designs.map(d=>d.href)).size,index.designs.length)
 assert.equal(new Set(index.boards.map(b=>b.href)).size,index.boards.length)
 for(const board of index.boards){
@@ -75,6 +75,27 @@ for(const board of index.boards){
     for(const [,url] of board.partLinks)assert.ok(page.includes(url))
   }
   for(const id of board.pdfs)assert.ok(graph.edges.some(edge=>edge.from==='boards:'+board.id&&edge.to==='pdfs:'+id))
+}
+const power=read('designs/power/index.html')
+const tools=read('tools/index.html')
+for(const d of index.designs.filter(d=>d.power)){
+  assert.ok(power.includes('id="'+d.id+'"')&&power.includes(d.power.source))
+}
+for(const item of index.items.filter(i=>['calculators','simulation'].includes(i.section))){
+  assert.ok(tools.includes(item.source)&&tools.includes(item.href))
+  assert.ok(read(item.href.slice(1)+'index.html').includes(item.source))
+}
+assert.deepEqual(JSON.parse(read('chips/index.json')),search.filter(item=>item.section==='chips'))
+const byKey=new Map(search.map(i=>[i.key,i]))
+for(const chip of index.chips){
+  const record=byKey.get('chips:'+chip.id)
+  const page=read(chip.href.slice(1)+'index.html')
+  assert.ok(record.neighbors.length)
+  for(const key of record.neighbors){
+    const item=byKey.get(key)
+    assert.ok(item.neighbors.includes(record.key))
+    assert.ok(page.includes(item.detail??item.href))
+  }
 }
 const designs=read('designs/index.html')
 for(const item of index.designs){

@@ -4,12 +4,12 @@ import Collection from '../../components/Collection.astro'
 import { boards, designs, designGroups } from '../../data/resources.js'
 ---
 <Frame title="参考设计" description="按应用和芯片平台筛选原厂参考设计，查找电源、汽车电子、电池管理和 FPGA 方案。">
-  <div class="board-entry"><a href="/boards/">英飞凌评估板 · {boards.length} 个型号 →</a></div>
+  <div class="board-entry"><a href="/designs/power/">按输入、输出和电流选电源 →</a><a href="/boards/">英飞凌评估板 · {boards.length} 个型号 →</a></div>
   <Collection title="参考设计" kicker="01　/　REFERENCE DESIGNS"
     hint="按应用或芯片平台筛选，点击标题打开原厂方案页。"
     placeholder="搜方案或型号，如 MP2731、Zynq"
     items={designs} groups={designGroups}/>
 </Frame>
 <style>
- .board-entry{text-align:right;margin-top:18px;font-size:14px;color:var(--signal)}
+ .board-entry{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:24px;font-size:15px;color:var(--signal)}
 </style>

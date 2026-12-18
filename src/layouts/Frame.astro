@@ -2,9 +2,11 @@
 import '../styles/site.css'
 const { title, description, home = false } = Astro.props
 const pages = [
-  ['/', '首页'], ['/designs/', '参考设计'], ['/boards/', '评估板'], ['/blocks/', '电路库'], ['/resources/', '文献库'], ['/agents/', 'AI 指南']
+  ['/designs/', '参考设计'], ['/chips/', '芯片库'], ['/boards/', '评估板'],
+  ['/resources/', '文献库'], ['/tools/', '工具箱'], ['/blocks/', '电路库'], ['/agents/', 'AI 指南']
 ]
 const current = Astro.url.pathname
+const selected=Astro.props.section??current
 const pageTitle=home ? 'O8OS · 电路参考库' : title+' · O8OS'
 const canonical=new URL(current,'https://o8os.com').href
 ---
@@ -31,7 +33,7 @@ const canonical=new URL(current,'https://o8os.com').href
         </svg>O8OS
       </a>
       <nav aria-label="网站导航">
-        {pages.map(([href,label])=><a href={href} aria-current={current===href?'page':undefined} class:list={{active:href==='/'?home:current.startsWith(href)}}>{label}</a>)}
+        {pages.map(([href,label])=><a href={href} aria-current={current===href?'page':undefined} class:list={{active:selected.startsWith(href)}}>{label}</a>)}
       </nav>
       {home ? <a class="jump-search" href="/knowledge/" aria-label="知识分类">
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">

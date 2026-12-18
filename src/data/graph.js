@@ -27,6 +27,8 @@ export function buildGraph(entries,sectionTitles) {
     }else reverse.set(from,nodes.get(from))
   }
   for(const item of entries){
+    for(const id of item.boardIds??[])connect('boards:'+id,item.key,'uses-chip')
+    for(const id of item.designIds??[])connect('designs:'+id,item.key,'uses-chip')
     for(const id of item.blocks??[])connect(item.key,'circuits:'+id,'uses-block')
     for(const id of item.pdfs??[])connect(item.key,'pdfs:'+id,'links-pdf')
     for(const id of item.components??[])connect(item.key,'components:'+id,'uses-part')
@@ -36,7 +38,7 @@ export function buildGraph(entries,sectionTitles) {
   const links=item=>[...adjacent.get(item.key).values()]
   const results=entries.map(item=>{
     const {key,summary}=item
-    const extras=[item.id,sectionTitles[item.section],item.en,item.category,item.formula,item.wiring,
+    const extras=[item.id,sectionTitles[item.section],item.en,item.category,item.formula,item.wiring,item.power?.topology,item.power?.kind,
       item.parts?.join(' '),...(item.assets??[]).map(a=>a.type+' '+a.title),item.note,item.limit,item.code,item.inputs?.join(' '),item.source,...(item.files??[]).map(file=>file.title),
       ...(item.citations??[]).flatMap(c=>[c.locator,c.purpose]),...termsOf(item)]
     if(item.section==='pdfs'){

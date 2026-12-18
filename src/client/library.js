@@ -119,8 +119,8 @@ search.onkeydown=e=>{
 }
 window.addEventListener('popstate',()=>{restore();render(false)})
 window.addEventListener('hashchange',()=>{if(location.hash==='#search')search.focus()})
-loadIndex(titles).then(data=>{
-  for(const item of data)if(['boards','pdfs'].includes(item.section))related.set(item.key,item)
+loadIndex(titles,el('library').dataset.index).then(data=>{
+  for(const item of data)if(['chips','boards','pdfs'].includes(item.section))related.set(item.key,item)
   const scope=el('library').dataset.scope
   records=scope?data.filter(item=>item.section===scope):data
   document.querySelector('.facets').hidden=false

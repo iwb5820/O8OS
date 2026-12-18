@@ -9,7 +9,7 @@ export function getStaticPaths(){
   const add=(artifact,body,type='application/json')=>{
     paths.push({params:{artifact},props:{body:typeof body==='string'?body:JSON.stringify(body),type}})
   }
-  const llms=['# O8OS','','[资源目录](/resources/index.json) · [分类和关联](/knowledge/index.json)','']
+  const llms=['# O8OS','','[按条件筛选电源](/designs/power/) · [芯片库](/chips/) · [工具箱](/tools/)','[资源目录](/resources/index.json) · [分类和关联](/knowledge/index.json)','']
   for(const m of [...modules,...resources]){
     const base=m.section==='circuits'?m.id:'resources/'+m.id
     if(base==='resources/index')throw Error('资源短名 index 与目录冲突')
@@ -34,6 +34,7 @@ export function getStaticPaths(){
   add('llms.txt',llms.join('\n')+'\n','text/plain')
   add('knowledge/index.json',{version:1,taxonomy,nodes:graph.nodes,edges:graph.edges,components,references})
   add('knowledge/search.json',graph.results)
+  add('chips/index.json',graph.results.filter(item=>item.section==='chips'))
   return paths
 }
 

@@ -1,5 +1,7 @@
 ---
 import Frame from '../../layouts/Frame.astro'
+import { isTool,embedFor } from '../../data/tools.js'
+import ToolEmbed from '../../components/ToolEmbed.astro'
 import Relations from '../../components/Relations.astro'
 import {resources,sections,graph} from '../../data/resources.js'
 import {fileTypes} from '../../data/catalog.js'
@@ -9,17 +11,20 @@ export function getStaticPaths(){
 }
 const {item}=Astro.props
 const {Content}=item
+const tool=isTool(item.section)
+const frame=embedFor(item)
 const context=markdown(item,graph.links(item))
 ---
-<Frame title={item.title} description={item.summary}>
+<Frame section={tool?'/tools/':undefined} title={item.title} description={item.summary}>
   <div class="lead resource">
-    <a class="mono" href={'/resources/#'+item.section}>资源目录　/　{sections[item.section]}</a>
+    <a class="mono" href={(tool?'/tools/#':'/resources/#')+item.section}>{tool?'工程工具箱':'资源目录'}　/　{sections[item.section]}</a>
     <h1>{item.title}</h1>
     <p>{item.summary}</p>
   </div>
   <div class="resource-layout">
     <article class="resource">
       {item.source && <a class="origin" target="_blank" href={item.source} rel="noreferrer">访问原站 · {new URL(item.source).hostname} ↗</a>}
+      {frame && <ToolEmbed url={frame} title={item.title}/>}
       {item.files.length>0 && <section class="files">
         <h2>工程文件</h2>
         {item.files.map(file=><a href={file.url} target="_blank" rel="noreferrer">

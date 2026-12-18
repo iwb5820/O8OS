@@ -2,12 +2,14 @@
 import Frame from '../../layouts/Frame.astro'
 import Collection from '../../components/Collection.astro'
 import { documents, pdfGroups } from '../../data/documents.js'
+import { isTool } from '../../data/tools.js'
 import { groups, references } from '../../data/resources.js'
 
-const directory=[...groups,{id:'sources',title:'引用文献',items:references}]
+const directory=[...groups.filter(group=>!isTool(group.id)),{id:'sources',title:'引用文献',items:references}]
 ---
 <Frame title="文献库" description="按编号或标题检索手册和应用笔记，直接阅读原厂 PDF。">
   <script is:inline>
+    if (/^#(simulation|calculators)$/.test(location.hash)) location.replace('/tools/'+location.hash)
     if (/^#(circuits|components)$/.test(location.hash)) location.replace('/blocks/'+location.hash)
   </script>
   <Collection title="文献库" kicker="03　/　DOCUMENTS"

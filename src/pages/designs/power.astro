@@ -1,0 +1,113 @@
+---
+import Frame from '../../layouts/Frame.astro'
+import {designs} from '../../data/resources.js'
+import {chipId} from '../../data/chips.js'
+import {powerLabels} from '../../client/power.js'
+import {termName} from '../../data/terms.js'
+const profiles=designs.filter(d=>d.power)
+const fields=[['vin','输入电压','V','48'],['vout','输出电压','V','12'],['amps','最小输出电流','A','15'],['watts','最小输出功率','W','180']]
+const hints=['输入','输出','电流上限','功率']
+---
+<Frame title="电源方案筛选" description="按交流或直流输入、输出电压、电流、功率和隔离要求查找原厂电源参考设计。">
+  <div class="lead">
+    <a class="mono" href="/designs/">← 参考设计　/　POWER SELECTOR</a>
+    <h1>电源方案筛选</h1>
+    <p>已整理 {profiles.length} 项方案的参数，条件可留空。<a href="/designs/">全部 {designs.length} 项参考设计 →</a></p>
+  </div>
+  <form id="power" autocomplete="off">
+    <label>输入类型<select name="kind"><option value="">不限</option><option value="DC">直流 DC</option><option value="AC">交流 AC</option></select></label>
+    {fields.map(([key,title,unit,hint])=><label>{title}
+      <span><input type="number" min="0" step="any" name={key} placeholder={'如 '+hint} inputmode="decimal"/><b>{unit}</b></span>
+    </label>)}
+    <label>隔离要求<select name="isolation"><option value="">不限</option><option value="yes">隔离</option><option value="no">非隔离</option></select></label>
+    <div class="examples">
+      <span>常用条件</span>
+      <a href="?kind=DC&vin=48&vout=12&amps=15">48 V → 12 V / 15 A</a>
+      <a href="?kind=DC&vin=24&vout=5&amps=3">24 V → 5 V / 3 A</a>
+      <a href="?kind=AC&isolation=yes">交流隔离电源</a>
+      <button id="reset-power" type="button">清空条件</button>
+    </div>
+    <div id="notice" role="status" hidden></div>
+  </form>
+  <noscript>启用 JavaScript 即可按参数筛选。下方列出所有已收录参数的方案。</noscript>
+  <section>
+    <div class="line top">
+      <h2 aria-live="polite" id="total">{profiles.length} 项方案</h2>
+      <div class="share">
+        <span id="status" role="status"></span>
+        <button id="copy-power" type="button">复制给 AI</button>
+        <button id="copy-link" type="button">复制筛选链接</button>
+        <a href="/tools/">计算与仿真 →</a>
+      </div>
+    </div>
+    <textarea id="power-context" aria-label="电源筛选清单" rows="7" hidden readonly></textarea>
+    <div class="columns caption" aria-hidden="true">
+      <span>原厂方案 / 关联芯片</span>{hints.map(h=><span>{h}</span>)}<span>参数出处</span>
+    </div>
+    {profiles.map(d=><article class="columns" id={d.id} data-power={JSON.stringify(d.power)}>
+      <div>
+        <div class="meta">{termName('vendors',d.vendors[0])} · {d.power.topology}{d.power.isolation==='yes'?' · 隔离':d.power.isolation==='no'?' · 非隔离':''}</div>
+        <h3><a href={d.href} target="_blank" rel="noreferrer">{d.title} ↗</a></h3>
+        <div class="devices">{d.devices.map(model=><a href={'/chips/'+chipId(d.vendors[0],model)+'/'}>{model}</a>)}</div>
+      </div>
+      {powerLabels(d.power).map((label,i)=><div class="value"><small>{hints[i]}</small>{label}</div>)}
+      <a href={d.power.source} class="source" target="_blank" rel="noreferrer">原厂表格 ↗</a>
+    </article>)}
+    <div id="none" hidden>
+      <h3>暂时没有匹配的方案</h3>
+      <p>可以减少条件，或<a href="/designs/">浏览尚未整理参数的设计</a>。</p>
+    </div>
+  </section>
+  <p class="help">这里只按原厂表格初筛。缺失字段（—）不参与相应条件的匹配，多路输出不合并电流。不同电压下的可用电流、功率和温升需回到原厂核对，本站未实测。</p>
+</Frame>
+<script>
+  import '../../client/power-page.js'
+</script>
+<style>
+ .lead p,.help{max-width:none}
+ .lead p a{white-space:nowrap}
+ .lead p a,.source,.devices a,.share a,#none a{color:var(--signal)}
+ form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;padding:24px;background:#f5f7fa;border:1px solid #dce2eb;border-radius:8px}
+ form label{margin:0;font-family:inherit;display:grid;gap:8px;grid-template-columns:minmax(0,1fr);font-size:14px;font-weight:600}
+ label span{position:relative}
+ select,input{width:100%;border:1px solid #aeb7c4;background:white;font:16px var(--mono);color:inherit;padding:10px;min-height:44px;border-radius:4px}
+ form input[type=number]{width:100%;padding-right:34px;appearance:textfield}
+ input::-webkit-inner-spin-button{appearance:none}
+ label b{position:absolute;right:12px;top:11px;font-weight:400;color:var(--muted)}
+ .examples,.share,.devices{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px}
+ .examples,#notice{grid-column:1/-1;color:var(--muted)}
+ .examples a{border-bottom:1px dashed #a1acc1;color:var(--ink)}
+ .examples a:hover{color:var(--signal);text-decoration:none}
+ button{background:transparent;border:none;padding:0;color:var(--signal);min-height:32px}
+ .examples button{margin-left:auto}
+ #notice,.help{font-size:14px}
+ #notice{color:#854804}
+ textarea{width:100%;margin-top:14px}
+ .top{margin-top:34px;padding-bottom:12px;border-bottom:2px solid;flex-wrap:wrap}
+ .columns{display:grid;align-items:center;grid-template-columns:2.6fr 1fr 1fr .8fr .8fr 6em;gap:14px;font-size:14px}
+ .caption{color:var(--muted);padding:14px 0;background:white;border-bottom:1px solid var(--line)}
+ article{padding:20px 0;border-bottom:1px solid var(--line);scroll-margin-top:18px}
+ article:target{background:#f0f5ff}
+ h3{margin:6px 0;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+ .devices{gap:4px 12px;font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+ .meta,#status{color:var(--muted);font-size:13px}
+ .value{font:15px/1.6 var(--mono)}
+ .value small{display:none;font:13px/1.6 system-ui;color:var(--muted)}
+ #none{padding:34px 0;border-bottom:1px solid var(--line)}
+ @media(max-width:930px){
+   form{grid-template-columns:repeat(3,minmax(0,1fr))}
+   .caption{display:none}
+   article.columns{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+   article>div:first-child,.source{grid-column:1/-1}
+   .value small{display:block}
+ }
+ @media(max-width:580px){
+   form{margin-top:20px;padding:14px;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+   .examples{gap:8px 14px}
+   .examples span,.share span:empty{display:none}
+   .top{gap:6px}
+   .top h2{font-size:18px}
+   article.columns{grid-template-columns:1fr 1fr}
+   .lead h1{font-size:32px}
+ }
+</style>

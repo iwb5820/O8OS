@@ -110,7 +110,9 @@ locator 是给读者看的定位文字，可写章节、印刷页码、图号或
 
 ## 工具接入顺序
 
-等你提供目标项目或参考资料。先确认用途与缺口，再评估维护状态、许可、参数单位、输入数据去向和可复现算例。优先使用原站链接或项目已有的接口。只有确有集成需求时才评估嵌入、适配、版本固定和异常回退。目前只提供外链和出处，不加载第三方运行时代码。
+目前只收录 [MPS 设计工具](https://www.monolithicpower.cn/cn/design-tools/design-tools.html)和[英飞凌 IPOSIM](https://www.infineon.cn/design-resources/simulation-modeling/iposim-infineon-power-simulation-tool-plecs)，在 content/resources/tools/ 维护。新来源由用户指定。工具箱与全站搜索共用条目，原站在新标签页打开。确认供应商允许嵌入并复核其专用地址后，才在 src/data/tools.js 的 approvedFrames 按条目短名登记同源 HTTPS 地址。条目页需点击才加载沙箱框架，关闭即卸载，原站链接始终可用。当前登记表为空。
+
+先确认用途与缺口，再评估维护状态、许可、参数单位、输入数据去向和可复现算例。优先使用原站链接或项目已有的接口。只有确有集成需求时才评估嵌入、适配、版本固定和异常回退。目前只提供外链和出处，不加载第三方运行时代码。
 
 既有三个基础电路保留原计算示例。电路详情的相关资源入口与资源详情的相关电路入口由 blocks 生成。新资源索引使用 /resources/index.json，原 /llms.txt 和旧版电路数据保持兼容。
 
@@ -121,6 +123,13 @@ locator 是给读者看的定位文字，可写章节、印刷页码、图号或
 1. 从厂商公开目录定位具体方案页。MPS 的入口为[应用参考设计](https://www.monolithicpower.cn/cn/design-tools/application-reference-designs.html)和[合作伙伴参考设计](https://www.monolithicpower.cn/cn/design-tools/reference-design-partners.html)。有二级目录时优先取具体方案。器件购买页、登录表单、下载包和报告不单独计作设计。
 2. 用分类字典中的厂商短名填 `vendor`。在 `groups` 记录分组名称、应用或平台类型、官方目录地址和涉及的技术领域。条目使用稳定的 `id`、标题、原厂 HTTPS 地址和一个或多个分组。可选 `parts` 收录目录明确列出的相关型号或参考编号。
 3. 按原厂规范网址合并跨组记录，去掉跟踪参数。标题相同时补上目录中的平台或供电分组。核对官方站点地图、抽查落地页，检查 `/designs/`、全站搜索和 `/resources/index.json`。收录链接不代表 O8OS 已验证电路或获得转载工程文件的权利。
+
+## 芯片与电源筛选
+
+- 方案的 parts 可含参考编号。另在 devices 逐项填写经原厂确认的芯片型号，须为 parts 的子集。板卡用料沿用原厂型号与器件链接。src/data/chips.js 以厂商与完整型号识别，不合并封装后缀，路径冲突会中止构建。板卡配套 PDF 仅说明关联关系。
+- power 为可选字段。group 对应本方案的原厂分组，使用该组 source 作为参数出处。kind 填 AC 或 DC，topology 记录拓扑。input 以 V 记录闭区间。原厂只写全电压范围时填 universal 为 true，不推断上下限。
+- outputs 为明确输出电压列表，range 为连续区间，multi 表示未逐路列出，三者择一。amps 和 watts 分别以 A 和 W 记输出电流上限及功率，isolation 仅在明确时填 yes 或 no。多路或多档电流无法配对时省略 amps。电压、电流和功率是方案级初筛依据，不能代替对同一工况的核查。
+- 缺失字段不匹配对应条件。实例如 [MPS 汽车参考设计表](https://www.monolithicpower.cn/cn/design-tools/application-reference-designs/automotive.html) 和 [AC/DC 参考设计表](https://www.monolithicpower.cn/cn/design-tools/application-reference-designs/ac-dc-reference-designs.html)。新增批次后运行 npm test 与 npm run check:site，复核来源、档位、边界与空结果。
 
 ## 评估板与配套资料
 

@@ -16,8 +16,8 @@ export function searchRecords(records,terms){
   return groups.flat()
 }
 
-export async function loadIndex(titles) {
-  const response=await fetch('/knowledge/search.json')
+export async function loadIndex(titles,url='/knowledge/search.json') {
+  const response=await fetch(url)
   if(!response.ok) throw Error('Index unavailable')
   const data=await response.json()
   return data.map(item=>({

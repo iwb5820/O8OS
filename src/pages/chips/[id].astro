@@ -1,0 +1,79 @@
+---
+import Frame from '../../layouts/Frame.astro'
+import PdfLink from '../../components/PdfLink.astro'
+import { chips,boards,designs,pdfs } from '../../data/resources.js'
+import { termName } from '../../data/terms.js'
+import { powerLabels, describePower } from '../../client/power.js'
+
+export function getStaticPaths(){
+  const byId=rows=>new Map(rows.map(item=>[item.id,item]))
+  const boardMap=byId(boards),designMap=byId(designs),docMap=byId(pdfs)
+  return chips.map(chip=>{
+    const kits=chip.boardIds.map(id=>boardMap.get(id))
+    const examples=chip.designIds.map(id=>designMap.get(id))
+    const documents=[...new Set(kits.flatMap(b=>b.pdfs))].map(id=>docMap.get(id))
+    return {params:{id:chip.id},props:{chip,kits,examples,documents}}
+  })
+}
+const {chip,kits,examples,documents}=Astro.props
+const vendor=termName('vendors',chip.vendors[0])
+const context=[
+  vendor+' · '+chip.title,
+  'https://o8os.com'+chip.href,
+  chip.source&&'原厂器件页 '+chip.source,
+  '以下为原厂关联记录。整板参数不能当作芯片规格，板卡资料也可能涉及其他器件。请回到原文核对，注明依据和未知项。',
+  ...examples.flatMap(d=>[d.title+' '+d.href,d.power&&describePower(d.power),d.power&&'参数出处 '+d.power.source]),
+  ...kits.map(b=>b.title+' · '+b.pdfs.length+' 份配套 PDF · '+b.href+' · 资料清单 https://o8os.com/boards/'+b.id+'.md')
+].filter(Boolean).join('\n')
+---
+<Frame title={chip.title+' 芯片资料'} description={chip.title+' · '+chip.summary}>
+  <div class="lead">
+    <a class="mono" href="/chips/">← 芯片库　/　{vendor}</a>
+    <h1>{chip.title}</h1>
+    <div class="links">
+      <button type="button" id="copy-chip">复制给 AI</button>
+      {chip.source && <a href={chip.source} target="_blank" rel="noreferrer">原厂器件页 ↗</a>}
+      <a href={'/search/?q='+encodeURIComponent(chip.title)}>全站搜索该型号 →</a>
+      {documents.length>0 && <a href="#pdfs">板卡配套 PDF · {documents.length} ↓</a>}
+      <span role="status" id="copied"></span>
+    </div>
+    <textarea id="chip-context" aria-label="芯片关联清单" rows="7" hidden readonly>{context}</textarea>
+  </div>
+  {examples.length>0 && <section>
+    <h2>参考设计 <small>{examples.length}</small></h2>
+    <p>以下参数来自整套参考设计，芯片的工作范围请查阅原厂数据手册。</p>
+    {examples.map(d=><div class="entry">
+      <a target="_blank" rel="noreferrer" href={d.href}>{d.title} ↗</a>
+      {d.power && <a class="params" href={'/designs/power/#'+d.id}>{d.power.topology} · {powerLabels(d.power).slice(0,2).join(' → ')}　查看参数 →</a>}
+    </div>)}
+  </section>}
+  {kits.length>0 && <section>
+    <h2>关联评估板 <small>{kits.length}</small></h2>
+    {kits.map(b=><a class="entry" href={b.detail??b.href}>
+      <b>{b.title}</b><span>{b.summary} →</span>
+    </a>)}
+  </section>}
+  {documents.length>0 && <section id="pdfs">
+    <h2>板卡配套 PDF <small>{documents.length}</small></h2>
+    <p>汇总自上方评估板，可能涉及整板或其他器件。请按文献标题核对适用型号。</p>
+    {documents.map(item=><PdfLink item={item}/>)}
+  </section>}
+  <script>
+    import {copyText} from '../../client/clipboard.js'
+    const field=document.querySelector<HTMLTextAreaElement>('#chip-context')!
+    document.getElementById('copy-chip')!.onclick=()=>copyText(field.value,field,document.getElementById('copied'))
+  </script>
+</Frame>
+<style>
+ .lead{overflow-wrap:anywhere}
+ .lead h1{font-size:clamp(26px,5vw,40px)}
+ #copy-chip{color:white;background:var(--ink)}
+ textarea{margin-top:14px;width:100%}
+ .links,.entry{display:flex;align-items:center;flex-wrap:wrap;gap:10px 26px;font-size:15px}
+ .links a,.params,.entry:hover b{color:var(--signal)}
+ section{margin:38px 0}
+ h2{border-bottom:2px solid;padding-bottom:12px}
+ small{font:15px var(--mono);color:var(--muted);margin-left:8px}
+ .entry{justify-content:space-between;gap:5px 16px;border-bottom:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}
+ .entry span{font-size:14px;color:var(--muted)}
+</style>

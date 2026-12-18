@@ -5,9 +5,12 @@ import Frame from '../layouts/Frame.astro'
   <div class="lead">
     <div class="mono">O8OS　/　AI GUIDE</div>
     <h1>用原厂资料和计算条件提问</h1>
-    <p>从评估板或电路详情复制资料，粘贴到你常用的 AI 对话中。网站不会自动把你的参数发送给 AI。</p>
+    <p>从芯片、评估板、电路详情或电源筛选页复制资料，粘贴到你常用的 AI 对话中。网站不会自动把你的参数发送给 AI。</p>
   </div>
   <article class="instructions">
+    <h2>比较电源参考设计</h2>
+    <p>打开<a href="/designs/power/?kind=DC&vin=48&vout=12&amps=15">48 V 转 12 V、至少 15 A 的示例</a>，按需要调整条件。点击「复制给 AI」带走当前条件、匹配的方案和参数出处。也可以从<a href="/chips/mps-mpq2908a/">芯片页</a>复制该型号的关联清单。</p>
+    <blockquote>请对照原厂资料，列出候选方案的输入范围和输出能力。指出哪些条件能同时满足，哪些还缺少散热、负载或测试条件。请区分整板数据和芯片规格。</blockquote>
     <h2>查评估板资料</h2>
     <p>打开 <a href="/boards/infineon-eval-iso1h811g/">EVAL-ISO1H811G</a>，点击「复制给 AI」。清单中有原厂链接和访问提示。文档标题可以帮助定位资料，具体参数要回到原文核对。</p>
     <blockquote>请按这份清单说明哪些文档能回答我的问题。把实际读到的内容标出文件名和页码，无法打开的资料单独列出。</blockquote>

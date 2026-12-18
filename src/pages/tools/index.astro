@@ -1,0 +1,54 @@
+---
+import Frame from '../../layouts/Frame.astro'
+import { groups } from '../../data/resources.js'
+import { modules } from '../../data/modules.js'
+import { isTool,embedFor } from '../../data/tools.js'
+const sections=groups.filter(group=>isTool(group.id)&&group.items.length)
+---
+<Frame title="工程工具箱" description="使用 MPS 和英飞凌的电源设计与仿真工具，查找站内原理图、计算示例和评估板。">
+  <div class="lead">
+    <div class="mono">O8OS　/　ENGINEERING TOOLS</div>
+    <h1>工程工具箱</h1>
+    <p>点击工具名称查看使用说明，或直接打开原厂平台。站内参数不会随链接发送。</p>
+    <div class="quick">
+      <a href="/designs/power/">按参数选电源 →</a>
+      <a href="/boards/?categories=仿真模型">找板卡仿真模型 →</a>
+      <a href="#circuits">站内复算 ↓</a>
+    </div>
+  </div>
+  {sections.map(group=><section id={group.id}>
+    <div class="line"><h2>{group.title}</h2><span class="mono">{group.items.length} 项</span></div>
+    {group.items.map(item=><div class="tool">
+      <div>
+        <a class="title" href={item.href}>{item.title} →</a>
+        <p>{item.summary}</p>
+      </div>
+      <span class="mono">{new URL(item.source).hostname}</span>
+      <div class="open">
+        {embedFor(item)&&<a href={item.href}>站内使用 →</a>}
+        <a target="_blank" rel="noreferrer" href={item.source}>打开原站 ↗</a>
+      </div>
+    </div>)}
+  </section>)}
+  <section id="circuits">
+    <div class="line"><h2>站内复算</h2><span class="mono">示例 · 未实测</span></div>
+    <div class="quick">{modules.map(item=><a href={item.href}>{item.name} →</a>)}</div>
+  </section>
+</Frame>
+<style>
+ .quick,.open{display:flex;flex-wrap:wrap;gap:12px 26px;color:var(--signal);font-size:15px}
+ section{margin-top:44px}
+ .line{padding-bottom:12px;border-bottom:2px solid}
+ .tool{display:grid;grid-template-columns:minmax(0,1fr) 15rem auto;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+ .title{font-size:18px;font-weight:600}
+ .title:hover{color:var(--signal)}
+ .tool p{margin:4px 0 0;font-size:15px}
+ .tool .mono{overflow-wrap:anywhere}
+ #circuits .quick{margin-top:20px}
+ @media(max-width:760px){
+   .tool{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+   .tool>div:first-child{grid-column:1/-1}
+   .tool .mono{font-size:12px}
+   .quick{gap:10px 16px;font-size:14px}
+ }
+</style>

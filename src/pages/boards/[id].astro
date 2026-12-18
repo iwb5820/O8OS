@@ -1,5 +1,6 @@
 ---
 import { boardRecord,boardMarkdown } from '../../data/board-export.js'
+import { chipId } from '../../data/chips.js'
 import { partLookup } from '../../data/boards.js'
 import Frame from '../../layouts/Frame.astro'
 import PdfLink from '../../components/PdfLink.astro'
@@ -41,7 +42,8 @@ const base='/boards/'+board.id
       <p>来自英飞凌板卡物料清单，完整用料请以原厂文件为准。</p>
       <div class="parts">{parts.map(([name,url])=>
         <div class="part">
-          <a href={url} target="_blank" rel="noreferrer">{name} ↗</a>
+          <a href={'/chips/'+chipId(board.vendors[0],name)+'/'}>{name} →</a>
+          <a class="same" href={url} target="_blank" rel="noreferrer">原厂器件页 ↗</a>
           {partLookup.get(name).length>1 &&
             <a class="same" href={'/boards/?chip='+encodeURIComponent(name)}>同款器件的板卡 · {partLookup.get(name).length} →</a>}
         </div>)}</div>
